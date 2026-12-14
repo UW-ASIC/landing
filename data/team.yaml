@@ -22,34 +22,33 @@ directors:
     github: ""
     linkedin: ""
 
-technical_leads:
-  - id: tech-lead
-    role: Technical lead
-    name: ""
-    github: ""
-    linkedin: ""
-
-subteams:
+# Two branches under the directors. Each has a technical lead and the subteam leads under them;
+# add more entries under `subteams` for more subteam leads.
+branches:
   - name: Digital
-    leads:
-      - id: digital-lead
-        role: Digital subteam lead
+    lead:
+      id: tech-lead-digital
+      role: "Technical lead: Digital"
+      name: ""
+      github: ""
+      linkedin: ""
+    subteams:
+      - id: digital-subteam-lead
+        role: Subteam lead
         name: ""
         github: ""
         linkedin: ""
         projects: []
   - name: Analog
-    leads:
-      - id: analog-lead
-        role: Analog subteam lead
-        name: ""
-        github: ""
-        linkedin: ""
-        projects: []
-  - name: FPGA
-    leads:
-      - id: fpga-lead
-        role: FPGA subteam lead
+    lead:
+      id: tech-lead-analog
+      role: "Technical lead: Analog"
+      name: ""
+      github: ""
+      linkedin: ""
+    subteams:
+      - id: analog-subteam-lead
+        role: Subteam lead
         name: ""
         github: ""
         linkedin: ""
