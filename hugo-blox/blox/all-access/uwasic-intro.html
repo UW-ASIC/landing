@@ -136,7 +136,7 @@
     b.setProperty('--grid-y', (top + y - 41.1 * k) + 'px');
   }
   /* header sprite: one project's pixel sprite per load (dies at column x, row y light up; two frames alternate) */
-  var S = {"dino":{"name":"Dino Game","f1":[112,240,48,57,63,30,20,4],"f2":[112,240,48,57,63,30,20,16],"period":0.36}}, keys = Object.keys(S), g = hdr.querySelector('#uw-sprite');
+  var S = {"dino":{"name":"Dino Game","f1":[112,240,48,57,63,30,20,4],"f2":[112,240,48,57,63,30,20,16],"period":0.36},"camera-soc":{"name":"Camera SoC","f1":[0,70,126,153,165,165,153,126],"f2":[0,6,126,153,165,165,153,126],"period":1.2},"tiny-tracer":{"name":"Tiny Tracer","f1":[0,60,118,126,60,0,85,170],"f2":[0,60,122,126,60,0,85,170],"period":1.0},"trading-engine":{"name":"Ethernet Trading Engine","f1":[0,1,225,193,161,21,11,255],"f2":[0,1,225,193,169,21,3,255],"period":1.0},"crypto-accelerator":{"name":"Crypto Accelerator","f1":[0,0,56,68,68,254,238,254],"f2":[0,0,56,68,4,254,238,254],"period":1.4}}, keys = Object.keys(S), g = hdr.querySelector('#uw-sprite');
   if (g && keys.length > 1) {
     var sp = S[keys[Math.floor(Math.random() * keys.length)]], d = ['', '', ''];
     for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
