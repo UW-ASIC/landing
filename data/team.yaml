@@ -1,55 +1,33 @@
-# UWASIC team tree, rendered by hugo-blox/blox/all-access/uwasic-team.html.
+# UWASIC core team, rendered by hugo-blox/blox/all-access/uwasic-team.html (centred, 7 people at most).
 # Fill in names and links; leave a field empty ("") to hide it. An empty name shows as "Name TBA".
-# id: a short handle for each person (will be used to show "Led by" on project pages).
-# projects: slugs of projects this person leads (folder names under content/projects/).
+# Subteam leads are listed on their projects instead: add `leads:` to a project's front matter, e.g.
+#   leads:
+#     - name: "Firstname Lastname"
+#       github: "https://github.com/..."
+#       linkedin: "https://www.linkedin.com/in/..."
 
+core:
+  - role: Director
+    name: ""
+    github: ""
+    linkedin: ""
+  - role: Director
+    name: ""
+    github: ""
+    linkedin: ""
+  - role: "Technical lead: Digital"
+    name: ""
+    github: ""
+    linkedin: ""
+  - role: "Technical lead: Analog"
+    name: ""
+    github: ""
+    linkedin: ""
+
+# Advisors: alumni and faculty who give external feedback; not part of the active team.
+# Shown as one quiet line under the core team, only once at least one name is filled in.
 advisors:
-  - id: advisor
-    role: Faculty advisor
-    name: ""
+  - name: ""
+    affil: ""          # e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
     github: ""
     linkedin: ""
-
-directors:
-  - id: director-1
-    role: Director
-    name: ""
-    github: ""
-    linkedin: ""
-  - id: director-2
-    role: Director
-    name: ""
-    github: ""
-    linkedin: ""
-
-# Two branches under the directors. Each has a technical lead and the subteam leads under them;
-# add more entries under `subteams` for more subteam leads.
-branches:
-  - name: Digital
-    lead:
-      id: tech-lead-digital
-      role: "Technical lead: Digital"
-      name: ""
-      github: ""
-      linkedin: ""
-    subteams:
-      - id: digital-subteam-lead
-        role: Subteam lead
-        name: ""
-        github: ""
-        linkedin: ""
-        projects: []
-  - name: Analog
-    lead:
-      id: tech-lead-analog
-      role: "Technical lead: Analog"
-      name: ""
-      github: ""
-      linkedin: ""
-    subteams:
-      - id: analog-subteam-lead
-        role: Subteam lead
-        name: ""
-        github: ""
-        linkedin: ""
-        projects: []

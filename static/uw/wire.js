@@ -144,6 +144,7 @@
 
   function buildNet(g) {
     var gx = gutterX(g), h = headerRoute(g, gx), c = g.P * 0.2, wide = innerWidth > 860;
+    root.style.setProperty('--net-gx', gx + 'px');   /* the trunk's street, for layouts that tap it */
     var pts = h.pts.concat([[gx, h.y]]), taps = [];
     var groups = [].slice.call(document.querySelectorAll('.uw-projects .pgroup'));
     groups.forEach(function (grp) {
@@ -167,7 +168,12 @@
     if (wide && cards.length === 2) {   /* down the gap between the two cards, into the middle of the Join card's top rule */
       var a = rect(cards[0]), b = rect(cards[1]); xm = (a.r + b.l) / 2;
       var ym = rect(document.querySelector('.uw-projects .more')).t + 0.5;
-      pts.push([pts[pts.length - 1][0], ym], [xm, ym], [xm, yb]);
+      var tm = document.querySelector('.uw-team[data-net="margin"]');
+      if (tm) {   /* the team section keeps its own space: the net passes it in the left street, then crosses over */
+        var tw = rect(tm.querySelector('.wrap')), sl = rect(document.querySelector('.uw-sponsors .sec-lab'));
+        var yx = Math.round((tw.b + sl.t) / 2);
+        pts.push([pts[pts.length - 1][0], ym], [gx, ym], [gx, yx], [xm, yx], [xm, yb]);
+      } else pts.push([pts[pts.length - 1][0], ym], [xm, ym], [xm, yb]);
     } else { xm = null; pts.push([gx, pts[pts.length - 1][1]], [gx, yb], [jc.l + 3, yb]); }
     var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], descend: at(pl, gx, h.y) };
     n.main = Wire(svg, pl);
@@ -175,6 +181,8 @@
       n.vias.push({ el: via(svg, t.v[0], t.v[1], 7), s: s + (wide ? 0 : Math.hypot(t.v[0] - t.pts[0][0], t.v[1] - t.pts[0][1])) });
       n.branches.push({ wire: Wire(svg, poly(t.pts, 0), 'uww-tap'), s: s, f: 0 }); });
     labels().forEach(function (lab) { var t = textRect(lab); n.loads.push({ el: lab, s: sAtY(pl, (t.t + t.b) / 2, n.descend) }); });
+    /* elements tapped off the trunk (data-net-tap) light when the trunk's edge passes them */
+    [].forEach.call(document.querySelectorAll('[data-net-tap]'), function (e) { var t = rect(e); n.loads.push({ el: e, s: sAtY(pl, (t.t + t.b) / 2, n.descend) }); });
     if (xm !== null) {   /* the T into the Join rule: both halves are driven from the junction */
       n.branches.push({ wire: Wire(svg, poly([[xm, yb], [jc.l + 3, yb]], 0)), s: pl.L, f: 0 });
       n.branches.push({ wire: Wire(svg, poly([[xm, yb], [jc.r - 3, yb]], 0)), s: pl.L, f: 0, load: joinCard() });

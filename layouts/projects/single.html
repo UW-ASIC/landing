@@ -34,6 +34,7 @@
       <table class="ds-info">
         <caption>Project information</caption>
         <tr><th>Status</th><td>{{ .Params.status_label }}</td></tr>
+        <tr><th>{{ if gt (len (.Params.leads | default slice)) 1 }}Leads{{ else }}Lead{{ end }}</th><td>{{ with .Params.leads }}{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}{{ $l.name | default "TBA" }} {{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</td></tr>
         <tr><th>Category</th><td>{{ if eq .Params.category "analog" }}Analog &amp; mixed-signal{{ else }}Digital{{ end }}</td></tr>
         <tr><th>Process / platform</th><td>{{ .Params.platform }}</td></tr>
         {{ with .Params.tools }}<tr><th>Toolchain</th><td>{{ delimit . ", " }}</td></tr>{{ end }}

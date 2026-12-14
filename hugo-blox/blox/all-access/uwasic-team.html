@@ -1,33 +1,28 @@
-{{- /* Team tree: directors -> technical lead -> subteam leads, advisor beside the directors. Data: data/team.yaml.
-     Drawn as a routed net: a trunk drops from the directors to the technical lead, then a bus fans out to each subteam. */ -}}
+{{- /* Core team, centred: up to 7 people (directors and technical leads) in one framed band.
+     Subteam leads live on their projects (front matter `leads:`). Advisors: one quiet line, shown once filled in. */ -}}
 {{ $t := site.Data.team }}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
-<div class="uw uw-team">
+<div class="uw uw-team" data-net="margin">
   <div class="wrap">
-    <div class="head">
+    <div class="tm-head">
       <p class="sec-lab">Team</p>
       <h2>The Team</h2>
-      <p class="lede">Directors set the direction, a technical lead for digital and one for analog keep the designs on track, and subteam leads run the projects day to day.</p>
     </div>
-    <div class="tm-tree">
-      <div class="tm-tier tm-top">
-        <div class="tm-group tm-dirs">{{ range $t.directors }}{{ partial "uw/person.html" . }}{{ end }}</div>
-        {{ with $t.advisors }}<div class="tm-group tm-adv"><span class="tm-adv-wire" aria-hidden="true"></span>{{ range . }}{{ partial "uw/person.html" . }}{{ end }}</div>{{ end }}
-      </div>
-      <span class="tm-trunk" aria-hidden="true"></span>
-      <div class="tm-tier tm-subs" style="--n:{{ len $t.branches }}">
-        {{ range $t.branches }}
-        <div class="tm-sub">
-          <span class="tm-drop" aria-hidden="true"><i></i></span>
-          <p class="tm-sub-name">{{ .name }}</p>
-          {{ partial "uw/person.html" .lead }}
-          {{ with .subteams }}
-          <span class="tm-trunk tm-trunk-s" aria-hidden="true"></span>
-          <div class="tm-leaves" style="--n:{{ len . }}">{{ range . }}<div class="tm-leaf">{{ partial "uw/person.html" . }}</div>{{ end }}</div>
-          {{ end }}
-        </div>
-        {{ end }}
-      </div>
-    </div>
+    <ul class="tm-core" style="--n:{{ len (first 7 $t.core) }}">
+      {{- range first 7 $t.core }}
+      <li class="tm-p{{ if not .name }} tba{{ end }}">
+        <span class="tm-role mono">{{ .role }}</span>
+        <span class="tm-name">{{ .name | default "Name TBA" }}</span>
+        {{ partial "uw/links.html" . }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- $adv := where ($t.advisors | default slice) "name" "!=" "" }}
+    {{- with $adv }}
+    <p class="tm-adv"><span class="mono">Advisors</span>
+      {{- range $i, $a := . }}{{ if $i }}<span class="tm-sep" aria-hidden="true">·</span>{{ end }}<span class="tm-a"><b>{{ .name }}</b>{{ with .affil }}<span>{{ . }}</span>{{ end }}{{ partial "uw/links.html" . }}</span>{{ end }}
+    </p>
+    {{- end }}
+    <p class="tm-note">Subteam leads are listed with their projects.</p>
   </div>
 </div>
