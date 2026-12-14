@@ -8,7 +8,7 @@ summary: Our first project, finished in one term. A hardware version of the Chro
 category: digital
 process_tag: "IHP SG13G2"
 concept: false
-topics: ["Digital Design", "Graphics", "Tapeout"]
+topics: ["Hardware Game Logic", "VGA"]
 info:
   - { label: "Process", value: "IHP 130nm (Tiny Tapeout)" }
   - { label: "Submitted", value: "W25" }
