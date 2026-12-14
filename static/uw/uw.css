@@ -254,8 +254,7 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 
 /* ---------- topic chips + filter ---------- */
 .uw .topics{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.uw .topics a{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 'Barlow',sans-serif;color:#BDBDBD;background:#161616;border:1px solid #2A2A2A;border-radius:999px;padding:6px 11px;text-decoration:none}
-.uw .topics a:hover{color:#fff;border-color:#4A4A4A}
+.uw .topics span,.uw .topics a{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 'Barlow',sans-serif;color:#BDBDBD;background:#161616;border:1px solid #2A2A2A;border-radius:999px;padding:6px 11px;text-decoration:none}
 .uw .topics a.on,.uw .topics a[aria-pressed=true]{color:#fff;border-color:var(--red);background:rgba(255,42,31,.1)}
 .uw .topics .tn{font:500 11.5px 'IBM Plex Mono',monospace;color:#8A8A8A}
 .ds-title .topics{margin-top:16px}

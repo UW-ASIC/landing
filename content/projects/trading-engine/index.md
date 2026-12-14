@@ -8,7 +8,7 @@ summary: Built around a custom 10G Ethernet datapath, made entirely from student
 category: digital
 process_tag: "FPGA"
 concept: false
-topics: ["FPGA", "Networking", "10G Ethernet", "Low latency"]
+topics: ["10G Ethernet datapath", "All student-designed IP", "Live market data in hardware"]
 info:
   - { label: "Board", value: "AMD Zynq UltraScale+ RFSoC 4x2" }
   - { label: "Interface", value: "10G Ethernet, QSFP28" }

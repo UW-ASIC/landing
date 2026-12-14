@@ -8,7 +8,7 @@ summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsys
 category: digital
 process_tag: "GF180MCU"
 concept: false
-topics: ["SoC", "Image processing", "RTL", "Physical design"]
+topics: ["Custom ISP", "JPEG encoder", "CPU subsystem", "In-house physical design"]
 info:
   - { label: "Process", value: "GF180MCU PDK" }
   - { label: "Tapeout", value: "wafer.space, targeting F27" }

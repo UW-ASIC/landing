@@ -1,2 +1,2 @@
-{{- /* Topic chips; each links to the projects page filtered to that topic. Context: page */ -}}
-{{- with .Params.topics }}<ul class="topics" aria-label="Topics">{{ range . }}<li><a href="{{ (site.GetPage "/projects").RelPermalink }}?topic={{ . | urlize }}" data-topic="{{ . | urlize }}">{{ . }}</a></li>{{ end }}</ul>{{ end -}}
+{{- /* Key points for a project (3-5), plain labels. Context: page */ -}}
+{{- with .Params.topics }}<ul class="topics" aria-label="Key points">{{ range . }}<li><span>{{ . }}</span></li>{{ end }}</ul>{{ end -}}

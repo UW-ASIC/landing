@@ -8,7 +8,7 @@ summary: A full PAM4 SerDes transceiver that turns 64 parallel lanes at 875 Mb/s
 category: analog
 process_tag: "ASAP7"
 concept: false
-topics: ["Mixed-signal", "SerDes", "PLL", "Verilog-A"]
+topics: ["56 Gb/s PAM4", "40+ student-designed blocks", "14 GHz PLL and CDR", "TX/RX equalization"]
 info:
   - { label: "Process", value: "ASAP7 7nm FinFET PDK" }
   - { label: "Link", value: "64 × 875 Mb/s lanes to 56 Gb/s PAM4" }

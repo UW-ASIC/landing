@@ -8,7 +8,7 @@ summary: A full signal chain of input DACs, sample-and-hold, a capacitor crossba
 category: analog
 process_tag: "SKY130"
 concept: false
-topics: ["Analog", "ML acceleration", "Data converters", "Layout"]
+topics: ["Capacitor crossbar", "SAR ADCs", "Verified −40 to 125 °C"]
 info:
   - { label: "Process", value: "SkyWater SKY130" }
   - { label: "Tapeout", value: "Tiny Tapeout, planned" }
