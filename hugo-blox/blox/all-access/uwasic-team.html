@@ -1,6 +1,10 @@
-{{- /* Core team, centred: up to 7 people (directors and technical leads) in one framed band.
-     Subteam leads live on their projects (front matter `leads:`). Advisors: one quiet line, shown once filled in. */ -}}
-{{ $t := site.Data.team }}
+{{- /* Core team as the signoff page of a tapeout: the directors approve, the technical leads give technical signoff,
+     each name set on its own signature line with a signed mark (red = 1). Advisors sign the external review line
+     below, quieter and dashed: they review, they don't sign off. Data: data/team.yaml (core, advisors). */ -}}
+{{- $t := site.Data.team -}}
+{{- $core := first 7 ($t.core | default slice) -}}
+{{- $dirs := where $core "role" "Director" -}}
+{{- $rest := where $core "role" "!=" "Director" -}}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-team" data-net="margin">
   <div class="wrap">
@@ -8,21 +12,38 @@
       <p class="sec-lab">Team</p>
       <h2>The Team</h2>
     </div>
-    <ul class="tm-core" style="--n:{{ len (first 7 $t.core) }}">
-      {{- range first 7 $t.core }}
-      <li class="tm-p{{ if not .name }} tba{{ end }}">
-        <span class="tm-role mono">{{ .role }}</span>
-        <span class="tm-name">{{ .name | default "Name TBA" }}</span>
-        {{ partial "uw/links.html" . }}
-      </li>
+    <div class="so">
+      <p class="so-doc mono"><span>Tapeout signoff</span><span>UWASIC core team · {{ now.Year }}</span></p>
+      {{- range $g := slice (dict "lab" "Approved" "ps" $dirs) (dict "lab" "Technical signoff" "ps" $rest) }}{{ with $g.ps }}
+      <div class="so-grp">
+        <p class="so-lab mono">{{ $g.lab }}</p>
+        <ul class="so-row" role="list" style="--k:{{ len . }}">
+          {{- range . }}
+          <li class="so-p{{ if not .name }} tba{{ end }}">
+            <span class="so-name">{{ .name | default "Name TBA" }}</span>
+            <span class="so-line" aria-hidden="true"></span>
+            <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}</span>{{ partial "uw/links.html" . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}{{ end }}
+      {{- $adv := where ($t.advisors | default slice) "name" "!=" "" }}
+      {{- with $adv }}
+      <div class="so-grp so-ext">
+        <p class="so-lab mono">External review</p>
+        <ul class="so-row" role="list" style="--k:{{ len . }}">
+          {{- range . }}
+          <li class="so-p">
+            <span class="so-name">{{ .name }}</span>
+            <span class="so-line" aria-hidden="true"></span>
+            <span class="so-meta"><span class="so-role mono">{{ .affil | default "Advisor" }}</span>{{ partial "uw/links.html" . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
       {{- end }}
-    </ul>
-    {{- $adv := where ($t.advisors | default slice) "name" "!=" "" }}
-    {{- with $adv }}
-    <p class="tm-adv"><span class="mono">Advisors</span>
-      {{- range $i, $a := . }}{{ if $i }}<span class="tm-sep" aria-hidden="true">·</span>{{ end }}<span class="tm-a"><b>{{ .name }}</b>{{ with .affil }}<span>{{ . }}</span>{{ end }}{{ partial "uw/links.html" . }}</span>{{ end }}
-    </p>
-    {{- end }}
+    </div>
     <p class="tm-note">Subteam leads are listed with their projects.</p>
   </div>
 </div>

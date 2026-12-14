@@ -282,29 +282,45 @@ html.uwz-open{overflow:hidden}
 .uwz.single .uwz-nav,.uwz.single .uwz-n{display:none}
 @media (max-width:600px){.uwz-stage{padding:12px}.uwz-nav{top:auto;bottom:70px;height:44px}}
 
-/* ---------- core team (centred) ---------- */
+/* ---------- core team: tapeout signoff ---------- */
 .uw-team{padding:clamp(64px,9vw,104px) 0 clamp(32px,4vw,48px);border-top:1px solid #1C1C1C;text-align:center}
-.tm-head{margin-bottom:28px}
+.tm-head{margin-bottom:clamp(24px,3vw,40px)}
 .tm-head .sec-lab{margin-bottom:12px}
 .uw-team h2{font-size:clamp(44px,6vw,68px)}
-.tm-core{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr));max-width:calc(min(var(--n),4) * 240px);
-  background:#121212;border:1px solid #2A2A2A;border-top:2px solid var(--red);border-radius:4px}
-.tm-p{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 16px 20px;border-left:1px solid #222}
-.tm-p:nth-child(4n+1){border-left:0}
-.tm-p:nth-child(n+5){border-top:1px solid #222}
-.tm-role{font-size:12px;color:#9A9A9A;letter-spacing:.04em}
-.tm-name{font:600 25px/1.1 'Barlow Condensed',sans-serif;color:#F2F2F2;overflow-wrap:anywhere}
-.tm-p.tba .tm-name{color:#5E5E5E;font-style:italic;font-weight:500}
 .uw .pl{display:inline-flex;gap:2px}
 .uw .pl a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;color:#A6A6A6}
 .uw .pl a:hover{color:#fff;background:#1E1E1E}
-.tm-adv{margin:22px auto 0;max-width:860px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;color:#BDBDBD;font-size:15px}
-.tm-adv .mono{font-size:12px;color:#8A8A8A;margin-right:6px}
-.tm-a{display:inline-flex;align-items:center;gap:8px}.tm-a b{font-weight:600;color:#E6E6E6}.tm-a span{color:#8A8A8A}
-.tm-sep{color:#444}
-.tm-note{margin:18px 0 0;color:#7A7A7A;font-size:14px}
-@media (max-width:760px){.tm-core{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}.tm-p:nth-child(4n+1){border-left:1px solid #222}.tm-p:nth-child(2n+1){border-left:0}.tm-p:nth-child(n+3){border-top:1px solid #222}}
-@media (max-width:420px){.tm-core{grid-template-columns:minmax(0,1fr)}.tm-p{border-left:0!important}.tm-p:nth-child(n+2){border-top:1px solid #222}}
+.tm-note{margin:24px 0 0;color:#7A7A7A;font-size:14px}
+/* the sheet: no box, just the rules of a signoff page on a dark sheet */
+.so{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,56px) clamp(8px,2vw,20px);background:rgba(14,14,14,.92);border-top:2px solid #3A3A3A;border-bottom:1px solid #2A2A2A}
+.so-doc{display:flex;justify-content:space-between;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid #262626;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7A7A7A}
+.so-doc span:first-child{color:#DADADA}
+.so-grp{padding:clamp(22px,3vw,34px) 0 clamp(18px,2.4vw,28px)}
+.so-grp:last-child{border-bottom:0}
+.so-lab{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A}
+.so-lab::before,.so-lab::after{content:"";flex:1;height:1px;background:#262626}
+.so-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 40px}
+.so-p{display:grid;grid-template-rows:auto 1px auto;flex:0 1 290px;min-width:0;text-align:left}
+/* the name, set on its signature line; the line runs the full field width */
+.so-name{align-self:end;min-height:calc(2 * 1.02em + 8px);display:flex;align-items:flex-end;padding:0 0 8px 2px;font:600 30px/1.02 'Barlow Condensed',sans-serif;color:#F2F2F2;overflow-wrap:break-word}
+.so-line{background:#6E6E6E}
+.so-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;min-height:40px}
+.so-role{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#A6A6A6;letter-spacing:.03em}
+/* signed: a filled mark, red = 1 */
+.so-role i{flex:none;width:9px;height:9px;background:var(--red);box-shadow:0 0 0 2px #0E0E0E,0 0 0 3px #5A2420}
+.so-p .pl a{width:30px;height:30px}
+/* external review: quieter, a dashed line, no signed mark */
+.so-ext .so-name{font:600 19px/1.15 'Barlow',sans-serif;color:#CFCFCF;padding-bottom:6px;min-height:0}
+.so-ext .so-line{background:repeating-linear-gradient(90deg,#4A4A4A 0 4px,transparent 4px 8px)}
+.so-ext .so-p{flex-basis:270px}
+.so-ext{padding-top:clamp(14px,2vw,22px)}
+.so-ext .so-role{color:#7A7A7A}
+.so-ext .so-lab{color:#6E6E6E}
+.so-ext .so-lab::before,.so-ext .so-lab::after{background:repeating-linear-gradient(90deg,#2A2A2A 0 4px,transparent 4px 8px)}
+@media (max-width:560px){.so-row{flex-direction:column;align-items:stretch;gap:18px}.so-p,.so-ext .so-p{flex-basis:auto}.so-name{min-height:0}.so-doc{flex-direction:column;align-items:center;gap:2px}}
+.so-p.tba .so-name{color:#5E5E5E;font-style:italic;font-weight:500}
+.so-p.tba .so-role i{background:#3A3A3A!important;border-color:#3A3A3A!important}
+
 /* project leads (rows + datasheet) */
 .row-facts .lead{grid-column:1/-1;border-top:1px solid #262626}
 .row-facts .lead dd{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
