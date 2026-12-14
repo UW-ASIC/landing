@@ -1,6 +1,6 @@
-<footer class="uw-foot">
+<footer class="uw uw-foot">
   <div class="wrap">
     <span>© {{ now.Year }} UWASIC · University of Waterloo</span>
-    <span><a href="mailto:uwasic.waterloo@gmail.com">uwasic.waterloo@gmail.com</a> · <a href="https://github.com/UW-ASIC">GitHub</a> · <a href="https://discord.gg/rnfTvG9ckY">Discord</a></span>
+    <span class="uw-foot-r"><a href="mailto:{{ site.Params.uwasic.email }}">{{ site.Params.uwasic.email }}</a>{{ partial "uw/social.html" . }}</span>
   </div>
 </footer>

@@ -3,6 +3,8 @@
   <div class="links">
     <a href="{{ "/#about" | relURL }}">About</a>
     <a href="{{ (site.GetPage "/projects").RelPermalink }}">Projects</a>
+    <a href="{{ "/#sponsors" | relURL }}">Sponsors</a>
     <a href="{{ "/#join-us" | relURL }}">Join</a>
+    {{ partial "uw/social.html" . }}
   </div>
 </nav>

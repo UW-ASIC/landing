@@ -53,3 +53,11 @@ footer:
 locale:
   date_format: 'Jan 2, 2006'
   time_format: '3:04 PM'
+
+# UWASIC site: social links (icons show in the nav and footer; an empty value hides that icon)
+uwasic:
+  social:
+    github: "https://github.com/UW-ASIC"
+    linkedin: ""
+    discord: "https://discord.gg/rnfTvG9ckY"
+  email: "uwasic.waterloo@gmail.com"

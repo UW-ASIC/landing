@@ -77,6 +77,13 @@ sections:
   #     spacing:
   #       # Reduce bottom spacing so the testimonial appears vertically centered between sections
   #       padding: ["6rem", 0, 0, 0]
+  - block: uwasic-sponsors
+    id: sponsors
+    design:
+      spacing:
+        padding: [0, 0, 0, 0]
+        margin: [0, 0, 0, 0]
+
   - block: cta-card
     id: join-us
     content:
