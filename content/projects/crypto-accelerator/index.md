@@ -12,6 +12,7 @@ platform: SkyWater SKY130 PDK
 tools: [Yosys, OpenROAD, Verilator, Cocotb]
 preview: layout.jpg
 block: block.jpg
+block_dark: true
 block_caption: Top level, with the AES and SHA cores on a shared data bus, the control unit and the memory interface between the host CPU and external memory.
 gallery:
   - { src: layout.jpg, caption: "Layout." }

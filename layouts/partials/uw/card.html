@@ -1,0 +1,13 @@
+{{- /* Project card: real image, mark code, status, name, one line, platform. Context: the project page. */ -}}
+{{- $p := . -}}
+{{- $img := "" -}}
+{{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $img = .Fill "800x500 Center webp q82" }}{{ end }}{{ end -}}
+<a class="card" href="{{ $p.RelPermalink }}">
+  <span class="card-top"><span class="mono">{{ $p.Params.mark }}</span><span class="st {{ $p.Params.status }}"><i></i>{{ $p.Params.status_label }}</span></span>
+  <span class="card-img">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}</span>
+  <span class="card-body">
+    <span class="card-name">{{ $p.Title }}</span>
+    <span class="card-tag">{{ $p.Params.tagline }}</span>
+    <span class="card-meta">{{ $p.Params.platform }}{{ with $p.Params.date_code }} · {{ . }}{{ end }}</span>
+  </span>
+</a>

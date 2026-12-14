@@ -12,6 +12,7 @@ platform: IHP 130nm PDK
 tools: [Yosys, OpenROAD, Verilator, Cocotb]
 preview: render.jpg
 block: block.jpg
+block_dark: true
 block_caption: Architecture, with the ray tracing unit, execution unit and functional units (ALU, multiplier, CORDIC, LUT), the SRAM scene data and the accumulator.
 gallery:
   - { src: render.jpg, caption: "A ray-traced test scene." }

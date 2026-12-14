@@ -1,34 +1,12 @@
-{{- /* UWASIC projects: IC-package cards in a horizontal scroller, one per page in content/projects */ -}}
+{{- /* UWASIC projects: a grid of project cards, one per page in content/projects */ -}}
 {{ $sec := site.GetPage "/projects" }}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-projects">
-  <div class="wrap head">
-    <div>
+  <div class="wrap">
+    <div class="head">
       <h2>Projects</h2>
-      <p class="lede">Taped-out silicon, chips on the way to tapeout, and FPGA systems. Pick a package to open its block design and details.</p>
+      <p class="lede">Taped-out silicon, chips on the way to tapeout, and FPGA systems, designed by students from architecture to bring-up.</p>
     </div>
-    <div class="ctl" aria-label="Scroll projects">
-      <button type="button" data-dir="-1" aria-label="Previous projects">←</button>
-      <button type="button" data-dir="1" aria-label="Next projects">→</button>
-    </div>
-  </div>
-  <div class="track" tabindex="0" aria-label="Projects">
-    {{ range $sec.Pages.ByWeight }}{{ partial "uw/chip.html" . }}{{ end }}
-  </div>
-  <div class="wrap foot">
-    <span>{{ len $sec.Pages }} projects across digital, analog and FPGA</span>
-    <a href="{{ $sec.RelPermalink }}">See all projects as a grid →</a>
+    <div class="cards">{{ range $sec.Pages.ByWeight }}{{ partial "uw/card.html" . }}{{ end }}</div>
   </div>
 </div>
-<script>
-{
-  const root = document.currentScript.previousElementSibling;
-  const track = root.querySelector('.track');
-  const [prev, next] = root.querySelectorAll('.ctl button');
-  const step = () => (track.firstElementChild?.getBoundingClientRect().width || 300) + 26;
-  const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
-  root.querySelectorAll('.ctl button').forEach(b => b.addEventListener('click', () => track.scrollBy({ left: step() * b.dataset.dir, behavior: 'smooth' })));
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' }); } });
-  track.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
-}
-</script>
