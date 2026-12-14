@@ -91,7 +91,8 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 @media (max-width:860px){.row .bus{--x:28px}
   .row .bus-v{top:0;bottom:auto;height:var(--pad)}
   .row .bus-tap,.row .bus-jog,.row .bus-pin{display:none}
-  .row .bus-via{top:-4px}}
+  .row .bus-via{top:-4px}
+  .row.flip .bus{--x:28px}.uw-projects .row:last-of-type .bus .bus-pin{display:none}}
 @media (prefers-reduced-motion:reduce){.row-frame img,.row h3 a,.row-vis,.bus i{transition:none}.row-vis:hover .row-frame img{transform:none}}
 .uw-projects .more{margin:8px 0 0;padding-top:24px;border-top:1px solid #222}
 .uw-projects .more a{font-weight:600;text-decoration:none;font-size:18px}.uw-projects .more a:hover{color:var(--red)}
