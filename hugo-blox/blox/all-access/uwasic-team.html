@@ -1,6 +1,6 @@
 {{- /* Team, set like a signed sheet: Directors, then Project leads (picked up from each project's project_leads),
      each name on its own line with a mark (red once filled in). Advisors below, quieter and dashed.
-     Data: data/team.yaml (directors, advisors) and content/projects/*/index.md (project_leads). */ -}}
+     Data: data/team.yaml (directors, advisors) and each project's index.md (project_leads). */ -}}
 {{- $t := site.Data.team -}}
 {{- $dirs := slice -}}{{- range ($t.directors | default slice) }}{{ $dirs = $dirs | append (merge . (dict "role" "Director")) }}{{ end -}}
 {{- /* project leads: one slot per lead listed on a project; active featured projects without one show a TBA slot */ -}}
