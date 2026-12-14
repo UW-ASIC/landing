@@ -1,6 +1,6 @@
 # UWASIC team tree, rendered by hugo-blox/blox/all-access/uwasic-team.html.
 # Fill in names and links; leave a field empty ("") to hide it. An empty name shows as "Name TBA".
-# id: a short handle, used by project pages to show "Led by" (add `leads: [id, ...]` to a project's front matter).
+# id: a short handle for each person (will be used to show "Led by" on project pages).
 # projects: slugs of projects this person leads (folder names under content/projects/).
 
 advisors:
