@@ -9,11 +9,11 @@ category: digital
 process_tag: "IHP SG13G2"
 concept: false
 topics: ["RTL", "Graphics", "VGA", "Tapeout"]
+info:
+  - { label: "Process", value: "IHP 130nm (Tiny Tapeout)" }
+  - { label: "Submitted", value: "W25" }
+  - { label: "Silicon", value: "Validated and demoed S26" }
 status: taped-out
-status_label: Taped out · Validated
-date_code: S26
-domain: [Digital, Graphics]
-platform: Tiny Tapeout (IHP)
 preview: layout.jpg
 block: block.jpg
 block_caption: Game architecture, with the game state and player physics, obstacle and background managers, sprite ROMs and renderers, collision detection, and the VGA, audio and controller interfaces.
@@ -21,10 +21,6 @@ sim: true
 gallery:
   - { src: game.jpg, caption: "The game running." }
   - { src: layout.jpg, caption: "Layout." }
-highlights:
-  - Made the Chrome Dino game in ASIC for Tiny Tapeout's DemoScene competition
-  - UWASIC's first project, finished in one term
-  - Submitted in W25; taped out, successfully validated and demoed in S26
 links:
   - { label: GitHub, url: "https://github.com/UW-ASIC/Dino" }
   - { label: Tiny Tapeout page, url: "https://tinytapeout.com/runs/ttihp25a/tt_um_uwasic_dinogame" }

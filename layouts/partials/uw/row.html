@@ -15,9 +15,7 @@
     <p class="row-desc">{{ $p.Params.summary }}</p>
     {{ partial "uw/topics.html" $p }}
     <dl class="row-facts">
-      <div><dt>Process</dt><dd>{{ $p.Params.platform }}</dd></div>
-      {{ with $p.Params.domain }}<div><dt>Area</dt><dd>{{ delimit (first 2 .) ", " }}</dd></div>{{ end }}
-      {{ with $p.Params.date_code }}<div><dt>{{ if eq $p.Params.status "taped-out" }}Silicon{{ else }}Target{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ partial "uw/info.html" (dict "p" $p "n" 3) }}
       <div class="lead"><dt>{{ if gt (len ($p.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $p.Params.project_leads }}{{ range . }}<span>{{ .name | default "TBA" }}</span>{{ partial "uw/links.html" . }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
     </dl>
     <div class="row-links">

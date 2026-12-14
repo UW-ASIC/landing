@@ -5,46 +5,27 @@
 </head>
 <body class="uw" style="margin:0">
 <a id="uw-base" href="{{ "/" | relURL }}" hidden tabindex="-1"></a>
-{{ $pages := (site.GetPage "/projects").Pages.ByWeight }}
-{{ $i := 0 }}{{ range $k, $v := $pages }}{{ if eq $v.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
-{{ $n := len $pages }}
-{{ $prev := index $pages (mod (add $i (sub $n 1)) $n) }}{{ $next := index $pages (mod (add $i 1) $n) }}
 <div class="wrap">
 {{ partial "uw/nav.html" . }}
 <a class="ds-back" href="{{ (site.GetPage "/projects").RelPermalink }}"><span aria-hidden="true">←</span> All projects</a>
 
 <article class="ds">
-  <header class="ds-bar">
-    <span class="mono ds-mark">{{ .Params.mark }}</span>
-    <span class="ds-bar-r"><span class="mono ds-sheet">Sheet {{ add $i 1 }} of {{ $n }}</span>{{ partial "uw/tags.html" . }}</span>
-  </header>
   <div class="ds-title">
+    <div class="ds-tags">{{ partial "uw/tags.html" . }}</div>
     <h1>{{ .Title }}</h1>
     {{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}
     {{ partial "uw/topics.html" . }}
   </div>
 
-  <div class="ds-cols">
-    <div class="ds-main">
-      {{ with .Params.highlights }}<section class="ds-sec"><h2>Features</h2><ul class="ds-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></section>{{ end }}
-      {{ with .Params.relevance }}<section class="ds-sec"><h2>Applications</h2><p>{{ . }}</p></section>{{ end }}
-      {{ with .Params.summary }}<section class="ds-sec"><h2>Description</h2><p>{{ . }}</p></section>{{ end }}
-    </div>
-    <aside class="ds-side">
-      <table class="ds-info">
-        <caption>Project information</caption>
-        <tr><th>Status</th><td>{{ .Params.status_label }}</td></tr>
-        <tr><th>{{ if gt (len (.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</th><td>{{ with .Params.project_leads }}{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}{{ $l.name | default "TBA" }} {{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</td></tr>
-        {{ with .Params.subteam_leads }}<tr><th>Subteam leads</th><td><ul class="ds-leads">{{ range . }}<li><span class="mono">{{ .subteam }}</span> {{ .name | default "TBA" }} {{ partial "uw/links.html" . }}</li>{{ end }}</ul></td></tr>{{ end }}
-        <tr><th>Category</th><td>{{ if eq .Params.category "analog" }}Analog &amp; mixed-signal{{ else }}Digital{{ end }}</td></tr>
-        <tr><th>Process / platform</th><td>{{ .Params.platform }}</td></tr>
-        {{ with .Params.tools }}<tr><th>Toolchain</th><td>{{ delimit . ", " }}</td></tr>{{ end }}
-        {{ with .Params.domain }}<tr><th>Area</th><td>{{ delimit . ", " }}</td></tr>{{ end }}
-        {{ with .Params.date_code }}<tr><th>Date code</th><td>{{ . }}</td></tr>{{ end }}
-      </table>
-      {{ with .Params.links }}<div class="ds-links">{{ range . }}<a class="btn btn-ghost" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div>{{ end }}
-    </aside>
-  </div>
+  <section class="ds-sec ds-full" aria-labelledby="pi">
+    <h2 id="pi">Project information</h2>
+    <dl class="ds-info2">
+      {{ partial "uw/info.html" (dict "p" . "n" 0) }}
+      <div><dt>{{ if gt (len (.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with .Params.project_leads }}{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}{{ $l.name | default "TBA" }} {{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">—</span>{{ end }}</dd></div>
+      {{ with .Params.subteam_leads }}<div class="wide"><dt>Subteam leads</dt><dd><ul class="ds-leads">{{ range . }}<li><span class="mono">{{ .subteam }}</span> {{ .name | default "TBA" }} {{ partial "uw/links.html" . }}</li>{{ end }}</ul></dd></div>{{ end }}
+    </dl>
+    {{ with .Params.links }}<div class="ds-links">{{ range . }}<a class="btn btn-ghost" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div>{{ end }}
+  </section>
 
   {{ $fig := 0 }}
   <section class="ds-sec ds-full" aria-labelledby="bd">
@@ -60,6 +41,8 @@
       <div class="ds-empty"><strong>Block diagram coming soon</strong><span>The block-level architecture for {{ .Title }} will be published here as the design progresses.</span></div>
     {{ end }}
   </section>
+
+  {{ with .Params.summary }}<section class="ds-sec ds-full" aria-labelledby="ds"><h2 id="ds">Description</h2><p class="ds-desc">{{ . }}</p></section>{{ end }}
 
   {{ if .Params.sim }}
 <section class="ds-sec ds-full" aria-labelledby="simh">
@@ -122,9 +105,9 @@
   </section>
   {{ end }}
 
-  <nav class="ds-pn" aria-label="Other projects">
-    <a href="{{ $prev.RelPermalink }}"><span>Previous</span><b>{{ $prev.Title }}</b></a>
-    <a class="r" href="{{ $next.RelPermalink }}"><span>Next</span><b>{{ $next.Title }}</b></a>
+  <nav class="ds-end" aria-label="More">
+    <a class="btn btn-ghost" href="{{ (site.GetPage "/projects").RelPermalink }}"><span aria-hidden="true">←</span> See all projects</a>
+    <a class="btn btn-ghost" href="{{ "/" | relURL }}">Back to main page</a>
   </nav>
 </article>
 </div>

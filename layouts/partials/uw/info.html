@@ -1,0 +1,4 @@
+{{- /* Project information items from front matter `info` (label/value). Empty values show a placeholder.
+     Context: dict "p" page "n" max items (0 = all) "tag" element ("dl-row" for rows, "table" for the project page) */ -}}
+{{- $items := .p.Params.info | default slice -}}{{ if gt (.n | default 0) 0 }}{{ $items = first .n $items }}{{ end -}}
+{{- range $items }}<div><dt>{{ .label }}</dt><dd>{{ with .value }}{{ . }}{{ else }}<span class="lead-tba">—</span>{{ end }}</dd></div>{{ end -}}

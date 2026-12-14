@@ -9,19 +9,15 @@ category: analog
 process_tag: "SKY130"
 concept: false
 topics: ["Analog", "ML acceleration", "Data converters", "Layout"]
+info:
+  - { label: "Process", value: "SkyWater SKY130" }
+  - { label: "Tapeout", value: "Tiny Tapeout, planned" }
+  - { label: "Toolchain", value: "" }
 status: in-progress
-status_label: Layout underway
-date_code: ""
-domain: [Analog]
-platform: SkyWater SKY130
 preview: layout.jpg
 block: ""
 gallery:
   - { src: layout.jpg, caption: "Layout in progress." }
-highlights:
-  - Full signal chain — input DACs, sample-and-hold, capacitor crossbar, SAR ADCs and StrongARM comparators
-  - Transistor-level schematics of the core blocks pass simulation across process corners, from -40 °C to 125 °C
-  - Layout underway, with tapeout planned on Tiny Tapeout
 links:
   - { label: GitHub, url: "https://github.com/UW-ASIC/Matrix-Vector-Multiplier" }
 milestones:
