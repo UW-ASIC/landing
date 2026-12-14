@@ -8,7 +8,7 @@ summary: A programmable ray tracer that does division, square roots and trig fun
 category: digital
 process_tag: "IHP SG13G2"
 concept: false
-topics: ["Digital Design", "Graphics Hardware", "Fixed-Point Arithmetic"]
+topics: ["Graphical Rendering"]
 info:
   - { label: "Process", value: "IHP 130nm PDK" }
   - { label: "Tapeout", value: "Tiny Tapeout, scheduled S27" }
