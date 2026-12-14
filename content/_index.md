@@ -19,27 +19,13 @@ sections:
       spacing:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
-  - block: features
+  - block: uwasic-about
     id: about
     design:
       spacing:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
-      # For full-screen, add `min-h-screen` below
-      background:
-        color: "bg-primary-700"
-    content:
-      title: Why Join Us?
-      items:
-        - name: Bridge the Academia-Industry Gap
-          icon: cpu-chip
-          description: Get hands-on experience with professional-grade ASIC/FPGA tools and workflows. Build a project portfolio that stands out in internships and job applications
-        - name: Low Risk, High Reward
-          icon: bolt
-          description: Learn chip design fundamentals and workflows without needing graduate-level specialization
-        - name: Grow Your Network
-          icon: user-group
-          description: Connect with industry mentors, alumni, and peers passionate about hardware
+
   - block: uwasic-projects
     id: projects
     design:
