@@ -1,43 +1,17 @@
-{{- /* Sponsors: how support is used, the four tiers and a contact line. All from the sponsorship package. */ -}}
+{{- /* Sponsors teaser: no tiers or package details on the public site; interested companies email us. */ -}}
 {{ $email := site.Params.uwasic.email }}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-sponsors">
   <div class="wrap">
-    <div class="sp-head">
-      <h2>Sponsor UWASIC</h2>
-      <p class="lede">Sponsors fund the silicon. Every contribution goes into tapeouts, test equipment, FPGAs, toolchain licences and the servers our design flows run on.</p>
-    </div>
-
-    <ul class="sp-ways">
-      <li><b>Funding</b><span>ASIC tapeouts, testing equipment, FPGAs, licensing and server infrastructure.</span></li>
-      <li><b>Toolchain licensing</b><span>EDA tools for simulation, verification, synthesis, timing analysis and physical design.</span></li>
-      <li><b>In-kind</b><span>FPGAs, server hardware, lab equipment and more.</span></li>
-      <li><b>Events and mentorship</b><span>Workshops, trainings and competitions, and mentoring members across FPGA and ASIC domains.</span></li>
-    </ul>
-
-    <div class="sp-table-wrap">
-      <table class="sp-table">
-        <caption>Sponsorship tiers</caption>
-        <thead><tr><th scope="col"><span class="sr">Benefit</span></th>
-          <th scope="col" class="t1">Golden Sample<span>CAD 10,000+</span></th>
-          <th scope="col">Premium Bin<span>CAD 5,000</span></th>
-          <th scope="col">Performance Bin<span>CAD 1,000</span></th>
-          <th scope="col">Baseline Bin<span>CAD 500</span></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Logo on apparel, slides and banners</th><td class="t1">X-large, focal point</td><td>Large, prominent</td><td>Medium</td><td>Small</td></tr>
-          <tr><th scope="row">Logo on website</th><td class="t1">Home page</td><td>Home page</td><td>Home page</td><td>Sponsors page</td></tr>
-          <tr><th scope="row">Logo on project hardware</th><td class="t1">Large</td><td>Medium</td><td>Small</td><td class="no">—</td></tr>
-          <tr><th scope="row">Profile on sponsors page</th><td class="t1">Long</td><td>Medium</td><td>Short</td><td class="no">—</td></tr>
-          <tr><th scope="row">Exposure and recruitment at our events</th><td class="t1 yes">Included</td><td class="yes">Included</td><td>By arrangement</td><td>By arrangement</td></tr>
-          <tr><th scope="row">Sponsor-defined, named UWASIC project</th><td class="t1 yes">Included, large scale</td><td class="yes">Included</td><td class="no">—</td><td class="no">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="sp-cta">
-      <p>We coordinate every contribution before accepting it, and we're open to custom partnerships: technical talks, event demos, recruiting or a sponsor-defined project.</p>
-      <a class="btn btn-red" href="mailto:{{ $email }}?subject=UWASIC%20sponsorship">Talk to us about sponsoring</a>
-      <span class="sp-mail">{{ $email }}</span>
+    <div class="sp-band">
+      <div class="sp-copy">
+        <h2>Sponsor UWASIC</h2>
+        <p class="lede">Sponsors put student designs into silicon. If your company wants to back the next tapeout, get in front of our members or shape a project with us, we'd like to hear from you.</p>
+      </div>
+      <div class="sp-act">
+        <a class="btn btn-red" href="mailto:{{ $email }}?subject=UWASIC%20sponsorship">Contact us about sponsoring</a>
+        <span class="sp-mail">{{ $email }}</span>
+      </div>
     </div>
   </div>
 </div>
