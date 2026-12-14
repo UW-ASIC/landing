@@ -1,0 +1,11 @@
+{{- /* Projects split into Digital and Analog portions. Context: dict "pages" (already filtered/sorted) */ -}}
+{{- $n := 0 -}}
+{{- range $g := slice (dict "k" "digital" "t" "Digital" "s" "RTL to GDS on open PDKs, plus FPGA systems.") (dict "k" "analog" "t" "Analog & mixed-signal" "s" "Custom circuits, from SerDes front-ends to compute in the analog domain.") -}}
+{{- $ps := where $.pages "Params.category" $g.k -}}
+{{- if $ps }}
+<section class="pgroup pgroup-{{ $g.k }}" aria-labelledby="pg-{{ $g.k }}">
+  <div class="pgroup-head"><h3 id="pg-{{ $g.k }}">{{ $g.t }}</h3><span class="pgroup-n mono">{{ len $ps }} {{ if eq (len $ps) 1 }}project{{ else }}projects{{ end }}</span><p>{{ $g.s }}</p></div>
+  {{- range $i, $p := $ps }}{{ $n = add $n 1 }}{{ partial "uw/row.html" (dict "p" $p "n" $n "flip" (eq (mod $i 2) 1)) }}{{ end }}
+</section>
+{{- end }}
+{{- end -}}

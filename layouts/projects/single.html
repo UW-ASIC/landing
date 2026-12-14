@@ -16,7 +16,7 @@
 <article class="ds">
   <header class="ds-bar">
     <span class="mono ds-mark">{{ .Params.mark }}</span>
-    <span class="ds-bar-r"><span class="mono ds-sheet">Sheet {{ add $i 1 }} of {{ $n }}</span><span class="st {{ .Params.status }}"><i></i>{{ .Params.status_label }}</span></span>
+    <span class="ds-bar-r"><span class="mono ds-sheet">Sheet {{ add $i 1 }} of {{ $n }}</span>{{ partial "uw/tags.html" . }}</span>
   </header>
   <div class="ds-title">
     <h1>{{ .Title }}</h1>
@@ -33,6 +33,7 @@
       <table class="ds-info">
         <caption>Project information</caption>
         <tr><th>Status</th><td>{{ .Params.status_label }}</td></tr>
+        <tr><th>Category</th><td>{{ if eq .Params.category "analog" }}Analog &amp; mixed-signal{{ else }}Digital{{ end }}</td></tr>
         <tr><th>Process / platform</th><td>{{ .Params.platform }}</td></tr>
         {{ with .Params.tools }}<tr><th>Toolchain</th><td>{{ delimit . ", " }}</td></tr>{{ end }}
         {{ with .Params.domain }}<tr><th>Area</th><td>{{ delimit . ", " }}</td></tr>{{ end }}

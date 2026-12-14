@@ -7,8 +7,7 @@
       <h2>Projects</h2>
       <p class="lede">What we're designing now, and the silicon we've already taped out.</p>
     </div>
-    {{ $i := 0 }}
-    {{ range where $sec.Pages.ByWeight "Params.featured" true }}{{ $i = add $i 1 }}{{ partial "uw/row.html" (dict "p" . "n" $i) }}{{ end }}
+    {{ partial "uw/groups.html" (dict "pages" (where $sec.Pages.ByWeight "Params.featured" true)) }}
     <p class="more"><a href="{{ $sec.RelPermalink }}">All {{ len $sec.Pages }} projects <span aria-hidden="true">→</span></a></p>
   </div>
 </div>

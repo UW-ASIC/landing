@@ -5,6 +5,9 @@ weight: 10
 mark: CAM-SOC
 tagline: A full packaged camera, built around our own chip.
 summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsystem and image encoding on chip, with live display, photo capture to SD card and a gallery of previous shots.
+category: digital
+process_tag: "GF180MCU"
+concept: false
 status: in-progress
 status_label: In progress
 date_code: F27

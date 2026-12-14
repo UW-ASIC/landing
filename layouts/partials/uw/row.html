@@ -7,9 +7,9 @@
 {{- $kind := "" -}}
 {{- with $p.Params.preview }}{{ $kind = index (dict "block.jpg" "Block diagram" "layout.jpg" "Layout" "render.jpg" "Render" "game.jpg" "Gameplay") . }}{{ end -}}
 {{- $sheet := and (eq $p.Params.preview "block.jpg") (not $p.Params.block_dark) -}}
-<article class="row{{ if eq (mod .n 2) 0 }} flip{{ end }}">
+<article class="row{{ if .flip }} flip{{ end }}">
   <div class="row-text">
-    <div class="row-label"><span class="row-n mono">P{{ printf "%02d" .n }}</span><span class="st {{ $p.Params.status }}"><i></i>{{ $p.Params.status_label }}</span></div>
+    <div class="row-label"><span class="row-n mono">P{{ printf "%02d" .n }}</span>{{ partial "uw/tags.html" $p }}</div>
     <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     <p class="row-sub">{{ $p.Params.tagline }}</p>
     <p class="row-desc">{{ $p.Params.summary }}</p>

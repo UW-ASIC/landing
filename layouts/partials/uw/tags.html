@@ -1,0 +1,7 @@
+{{- /* Project tags: status (taped out / in progress), process (FPGA or PDK name), optional concept. Context: page */ -}}
+{{- $st := .Params.status -}}
+<span class="tags">
+  <span class="st {{ $st }}"><i></i>{{ index (dict "taped-out" "Taped out" "in-progress" "In progress" "earlier" "Earlier work") $st | default $st }}</span>
+  {{- with .Params.process_tag }}<span class="tag tag-proc{{ if eq . "FPGA" }} fpga{{ end }}">{{ . }}</span>{{ end }}
+  {{- if .Params.concept }}<span class="tag tag-concept">Concept</span>{{ end }}
+</span>
