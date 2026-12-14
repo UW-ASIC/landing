@@ -1,0 +1,31 @@
+{{- /* Team tree: directors -> technical lead -> subteam leads, advisor beside the directors. Data: data/team.yaml.
+     Drawn as a routed net: a trunk drops from the directors to the technical lead, then a bus fans out to each subteam. */ -}}
+{{ $t := site.Data.team }}
+<link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
+<div class="uw uw-team">
+  <div class="wrap">
+    <div class="head">
+      <p class="sec-lab">Team</p>
+      <h2>Who runs UWASIC</h2>
+      <p class="lede">Directors set the direction, the technical lead keeps the designs on track, and subteam leads run the projects day to day.</p>
+    </div>
+    <div class="tm-tree">
+      <div class="tm-tier tm-top">
+        <div class="tm-group tm-dirs">{{ range $t.directors }}{{ partial "uw/person.html" . }}{{ end }}</div>
+        {{ with $t.advisors }}<div class="tm-group tm-adv"><span class="tm-adv-wire" aria-hidden="true"></span>{{ range . }}{{ partial "uw/person.html" . }}{{ end }}</div>{{ end }}
+      </div>
+      <span class="tm-trunk" aria-hidden="true"></span>
+      <div class="tm-tier tm-mid">{{ range $t.technical_leads }}{{ partial "uw/person.html" . }}{{ end }}</div>
+      <span class="tm-trunk" aria-hidden="true"></span>
+      <div class="tm-tier tm-subs" style="--n:{{ len $t.subteams }}">
+        {{ range $t.subteams }}
+        <div class="tm-sub">
+          <span class="tm-drop" aria-hidden="true"><i></i></span>
+          <p class="tm-sub-name">{{ .name }}</p>
+          {{ range .leads }}{{ partial "uw/person.html" . }}{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>

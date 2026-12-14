@@ -1,0 +1,56 @@
+# UWASIC team tree, rendered by hugo-blox/blox/all-access/uwasic-team.html.
+# Fill in names and links; leave a field empty ("") to hide it. An empty name shows as "Name TBA".
+# id: a short handle, used by project pages to show "Led by" (add `leads: [id, ...]` to a project's front matter).
+# projects: slugs of projects this person leads (folder names under content/projects/).
+
+advisors:
+  - id: advisor
+    role: Faculty advisor
+    name: ""
+    github: ""
+    linkedin: ""
+
+directors:
+  - id: director-1
+    role: Director
+    name: ""
+    github: ""
+    linkedin: ""
+  - id: director-2
+    role: Director
+    name: ""
+    github: ""
+    linkedin: ""
+
+technical_leads:
+  - id: tech-lead
+    role: Technical lead
+    name: ""
+    github: ""
+    linkedin: ""
+
+subteams:
+  - name: Digital
+    leads:
+      - id: digital-lead
+        role: Digital subteam lead
+        name: ""
+        github: ""
+        linkedin: ""
+        projects: []
+  - name: Analog
+    leads:
+      - id: analog-lead
+        role: Analog subteam lead
+        name: ""
+        github: ""
+        linkedin: ""
+        projects: []
+  - name: FPGA
+    leads:
+      - id: fpga-lead
+        role: FPGA subteam lead
+        name: ""
+        github: ""
+        linkedin: ""
+        projects: []

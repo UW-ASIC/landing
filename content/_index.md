@@ -33,6 +33,13 @@ sections:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
 
+  - block: uwasic-team
+    id: team
+    design:
+      spacing:
+        padding: [0, 0, 0, 0]
+        margin: [0, 0, 0, 0]
+
   # - block: form
 
   # - block: cta-image-paragraph
