@@ -25,22 +25,31 @@
 .uw .st.in-progress i{background:transparent;box-shadow:inset 0 0 0 2px var(--red)}
 .uw .st.earlier i{background:var(--dim)}
 
-/* ---------- project cards ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
-.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid #262626;border-top:2px solid #333;border-radius:4px;overflow:hidden;transition:border-color .2s}
-.card:hover,.card:focus-visible{border-color:#4A4A4A;border-top-color:var(--red)}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid #222;font-size:13px;color:var(--muted)}
-.card-top .mono{font-size:13px;letter-spacing:.04em;color:#CFCFCF}
-.card-img{display:block;aspect-ratio:16/10;background:#0B0B0B;border-bottom:1px solid #222}
-.card-img img{display:block;width:100%;height:100%;object-fit:cover}
-.card-body{display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px}
-.card-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.05}
-.card-tag{color:#CFCFCF;font-size:16px;line-height:1.4}
-.card-meta{color:var(--muted);font-size:14px;margin-top:4px}
+/* ---------- project rows (home + /projects/) ---------- */
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(36px,5vw,56px) 0;border-top:1px solid #222}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr)}.row-vis{order:-1}}
+.row-label{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.row-label .mono{font-size:14px;color:var(--muted);letter-spacing:.04em}
+.row h3{font-size:clamp(34px,4vw,46px)}
+.row h3 a{text-decoration:none}.row h3 a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--red)}
+.row-sub{margin:8px 0 0;font-size:19px;color:#E4E4E4;line-height:1.35}
+.row-desc{margin:14px 0 0;color:#B8B8B8;max-width:58ch}
+.row-meta{margin:14px 0 0;color:var(--muted);font-size:15px}
+.row-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.row-links a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.row-links a:first-child{color:var(--red)}
+.row-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.row-vis{position:relative;display:block;height:clamp(240px,32vw,440px);background:#F4F4F0;border:1px solid #262626;border-radius:3px;overflow:hidden}
+.row-vis.dark{background:#0B0B0B}
+.row-vis img{display:block;width:100%;height:100%;object-fit:contain;padding:clamp(10px,1.6vw,20px)}
+.row-vis.dark img{object-fit:cover;padding:0}
+.row-cap{position:absolute;left:10px;bottom:10px;font-size:12px;color:#DADADA;background:rgba(14,14,14,.82);padding:4px 8px;border-radius:2px}
+.uw-projects .more{margin:8px 0 0;padding-top:24px;border-top:1px solid #222}
+.uw-projects .more a{font-weight:600;text-decoration:none;font-size:18px}.uw-projects .more a:hover{color:var(--red)}
 
 /* ---------- projects section (home) ---------- */
 .uw-projects{padding:clamp(64px,9vw,104px) 0 clamp(56px,8vw,96px);border-top:1px solid #1C1C1C}
-.uw-projects .head{margin-bottom:32px}
+.uw-projects .head{margin-bottom:28px}
 .uw-projects h2,.list-head h1{font-size:clamp(38px,5vw,52px)}
 .uw .lede{color:#CFCFCF;max-width:60ch;margin:10px 0 0;font-size:18px}
 .list-head{padding:clamp(24px,5vw,48px) 0 32px}
@@ -110,4 +119,4 @@
 .sim select,.sim input{font:inherit;font-size:16px;color:var(--ink);background:#1A1A1A;border:1px solid #3A3A3A;border-radius:4px;min-height:40px;padding:0 8px}
 .sim input[type=range]{accent-color:var(--red);padding:0}
 
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+

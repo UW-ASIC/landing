@@ -1,12 +1,14 @@
-{{- /* UWASIC projects: a grid of project cards, one per page in content/projects */ -}}
+{{- /* UWASIC projects, after uwhpc.com: the work leads, the format just backs it. Home shows projects with featured: true. */ -}}
 {{ $sec := site.GetPage "/projects" }}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-projects">
   <div class="wrap">
     <div class="head">
       <h2>Projects</h2>
-      <p class="lede">Taped-out silicon, chips on the way to tapeout, and FPGA systems, designed by students from architecture to bring-up.</p>
+      <p class="lede">What we're designing now, and the silicon we've already taped out.</p>
     </div>
-    <div class="cards">{{ range $sec.Pages.ByWeight }}{{ partial "uw/card.html" . }}{{ end }}</div>
+    {{ $i := 0 }}
+    {{ range where $sec.Pages.ByWeight "Params.featured" true }}{{ $i = add $i 1 }}{{ partial "uw/row.html" (dict "p" . "n" $i) }}{{ end }}
+    <p class="more"><a href="{{ $sec.RelPermalink }}">All {{ len $sec.Pages }} projects <span aria-hidden="true">→</span></a></p>
   </div>
 </div>

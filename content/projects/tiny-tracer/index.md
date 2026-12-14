@@ -1,5 +1,6 @@
 ---
 title: Tiny Tracer
+featured: true
 weight: 20
 mark: TT-TRACER
 tagline: The first programmable ray tracer on Tiny Tapeout.

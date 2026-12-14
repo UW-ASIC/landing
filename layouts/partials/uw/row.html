@@ -1,0 +1,24 @@
+{{- /* One project, UWHPC-style: label + status, title, subtitle, short description, links | the work itself. Context: dict "p" page "n" index */ -}}
+{{- $p := .p -}}
+{{- $img := "" -}}{{- $src := "" -}}
+{{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $src = . }}{{ $img = .Resize "1400x webp q85" }}{{ end }}{{ end -}}
+{{- $kind := "" -}}
+{{- with $p.Params.preview }}{{ $kind = index (dict "block.jpg" "Block diagram" "layout.jpg" "Layout" "render.jpg" "Render" "game.jpg" "Gameplay") . }}{{ end -}}
+{{- $dark := or (ne $p.Params.preview "block.jpg") $p.Params.block_dark -}}
+<article class="row">
+  <div class="row-text">
+    <div class="row-label"><span class="mono">P{{ printf "%02d" .n }}</span><span class="st {{ $p.Params.status }}"><i></i>{{ $p.Params.status_label }}</span></div>
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="row-sub">{{ $p.Params.tagline }}</p>
+    <p class="row-desc">{{ $p.Params.summary }}</p>
+    <p class="row-meta">{{ $p.Params.platform }}{{ with $p.Params.date_code }} · {{ . }}{{ end }}</p>
+    <div class="row-links">
+      <a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>
+      {{ range first 1 ($p.Params.links | default slice) }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
+    </div>
+  </div>
+  <a class="row-vis{{ if $dark }} dark{{ end }}" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}: {{ $kind }}">
+    {{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}
+    <span class="row-cap mono">{{ $kind }}</span>
+  </a>
+</article>

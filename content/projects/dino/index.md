@@ -1,5 +1,6 @@
 ---
 title: Dino Game
+featured: true
 weight: 80
 mark: DINO
 tagline: The Chrome Dino game, as a chip. UWASIC's first project.

@@ -1,5 +1,6 @@
 ---
 title: Ethernet Trading Engine
+featured: true
 weight: 30
 mark: TRADE-10G
 tagline: The first student-designed low-latency trading engine.

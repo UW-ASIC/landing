@@ -1,5 +1,6 @@
 ---
 title: Camera SoC
+featured: true
 weight: 10
 mark: CAM-SOC
 tagline: A full packaged camera, built around our own chip.

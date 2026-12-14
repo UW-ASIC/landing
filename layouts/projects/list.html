@@ -6,9 +6,9 @@
 {{ partial "uw/nav.html" . }}
 <header class="list-head">
   <h1>Projects</h1>
-  <p class="lede">Taped-out silicon, chips on the way to tapeout, and FPGA systems, designed by students from architecture to bring-up.</p>
+  <p class="lede">What we're designing now, and the silicon we've already taped out.</p>
 </header>
-<div class="cards">{{ range .Pages.ByWeight }}{{ partial "uw/card.html" . }}{{ end }}</div>
+{{ range $i, $p := .Pages.ByWeight }}{{ partial "uw/row.html" (dict "p" $p "n" (add $i 1)) }}{{ end }}
 </div>
 {{ partial "uw/foot.html" . }}
 </body>
