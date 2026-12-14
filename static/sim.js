@@ -1,3 +1,5 @@
+// resolve gates.wasm next to this script, so the simulator works from any page
+const SIM_BASE = (document.currentScript && document.currentScript.src) || location.href;
 function prepareWASM(instance) {
     const type2class = {
         uint8_t: Uint8Array,
@@ -49,7 +51,7 @@ const W = 640+PAD*2, H = 480+PAD*2;
 
 class VGASimulator {
     static async init(glsl) {
-        const wasm = await WebAssembly.instantiateStreaming(fetch('gates.wasm'));
+        const wasm = await WebAssembly.instantiateStreaming(fetch(new URL('gates.wasm', SIM_BASE)));
         return new VGASimulator(glsl, wasm);
     }
 

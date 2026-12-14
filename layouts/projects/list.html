@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>{{ partial "uw/head.html" . }}</head>
+<body class="uw" style="margin:0">
+<div class="wrap">
+{{ partial "uw/nav.html" . }}
+<header class="pj-hero" style="grid-template-columns:minmax(0,1fr)">
+  <div>
+    <h1>Projects</h1>
+    <p class="tagline" style="max-width:52ch">Student-designed chips and FPGA systems, from architecture to taped-out silicon. Open a package for its block design and details.</p>
+  </div>
+</header>
+<div class="pj-grid">{{ range .Pages.ByWeight }}{{ partial "uw/chip.html" . }}{{ end }}</div>
+</div>
+{{ partial "uw/foot.html" . }}
+</body>
+</html>

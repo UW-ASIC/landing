@@ -1,0 +1,17 @@
+{{- /* IC-package card for one project page. Context: the project page. Optional: .Scratch "big" not used. */ -}}
+{{- $p := . -}}
+{{- $img := "" -}}
+{{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $img = .Fill "720x495 Center webp q82" }}{{ end }}{{ end -}}
+<a class="chip" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}: {{ $p.Params.status_label }}">
+  <span class="pins x" aria-hidden="true"></span><span class="pins y" aria-hidden="true"></span>
+  <span class="body">
+    <span class="die">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}</span>
+    <span class="marks">
+      <span class="name">{{ $p.Title }}</span>
+      <span class="line"><span>{{ $p.Params.mark }}</span><span>{{ $p.Params.date_code }}</span></span>
+      <span class="line"><span>{{ $p.Params.platform }}</span></span>
+    </span>
+    <span class="tag {{ $p.Params.status }}"><i></i>{{ $p.Params.status_label }}</span>
+    <span class="open">Open project <span aria-hidden="true">→</span></span>
+  </span>
+</a>

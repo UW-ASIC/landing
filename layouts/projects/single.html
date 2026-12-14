@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{ partial "uw/head.html" . }}
+</head>
+<body class="uw" style="margin:0">
+<a id="uw-base" href="{{ "/" | relURL }}" hidden tabindex="-1"></a>
+<div class="wrap">
+{{ partial "uw/nav.html" . }}
+
+<header class="pj-hero">
+  <div>
+    <a class="pj-back" href="{{ (site.GetPage "/projects").RelPermalink }}"><span aria-hidden="true">←</span> All projects</a>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+    {{ with .Params.summary }}<p class="summary">{{ . }}</p>{{ end }}
+    <div class="row">
+      {{ range .Params.links }}<a class="btn btn-ghost" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
+    </div>
+  </div>
+  {{ partial "uw/chip.html" . }}
+</header>
+
+<dl class="specs">
+  <div><dt>Status</dt><dd>{{ .Params.status_label }}{{ with .Params.date_code }} · {{ . }}{{ end }}</dd></div>
+  <div><dt>Platform</dt><dd>{{ .Params.platform }}</dd></div>
+  <div><dt>Area</dt><dd>{{ delimit (.Params.domain | default (slice "—")) ", " }}</dd></div>
+  {{ with .Params.tools }}<div><dt>Toolchain</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+</dl>
+
+<section class="pj-sec" aria-labelledby="bd">
+  <h2 id="bd">Block design</h2>
+  {{ $b := "" }}{{ with .Params.block }}{{ $b = $.Resources.GetMatch . }}{{ end }}
+  {{ with $b }}
+    {{ $w := cond (gt .Width 1800) (.Resize "1800x webp q88") (.Resize (printf "%dx webp q90" .Width)) }}
+    <figure style="margin:0">
+      <a class="diagram{{ if in (slice "tiny-tracer" "crypto-accelerator") $.File.ContentBaseName }} dark{{ end }}" href="{{ .RelPermalink }}" aria-label="Open the full-size block diagram">
+        <img src="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}" alt="Block diagram of {{ $.Title }}">
+      </a>
+      {{ with $.Params.block_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ else }}
+    <div class="placeholder">
+      <div><strong>Block design coming soon</strong>
+      <span>The block-level architecture and design notes for {{ .Title }} will be published here as the project progresses.</span></div>
+    </div>
+  {{ end }}
+</section>
+
+{{ if .Params.sim }}
+<section class="pj-sec" aria-labelledby="simh">
+  <h2 id="simh">Run it</h2>
+  <p class="sub">The taped-out circuit, simulated gate by gate in your browser from its layout. Speed it up to watch the game play.</p>
+  <div class="sim">
+    <canvas id="c" width="1344" height="699"></canvas>
+    <div class="bar">
+      <label>Speed <span id="speed_display" class="mono">2^11</span> <input id="speed" type="range" min="-5" max="17" value="11"></label>
+      <label>Show <select id="show_select"><option value="circuit+screen">Circuit + screen</option><option value="screen">Screen</option><option value="circuit">Circuit</option></select></label>
+    </div>
+  </div>
+  <script src="{{ "swissgl.js" | relURL }}"></script>
+  <script src="{{ "sim.js" | relURL }}"></script>
+  <script>
+  var glsl;  /* sim.js reads this global */
+  {
+    const $ = q => document.querySelector(q);
+    const base = new URL(document.getElementById('uw-base').href);
+    glsl = SwissGL($('#c'));
+    let sim, skip = 0;
+    async function init() {
+      sim = await VGASimulator.init(glsl);
+      const r = await fetch(new URL('gds/10_tt_um_uwasic_dinogame.json', base));
+      sim.load_circuit(await r.json());
+      glsl.loop(frame);
+    }
+    function frame() {
+      glsl.adjustCanvas();
+      const sp = $('#speed').value, n = Math.pow(2, sp);
+      $('#speed_display').textContent = '2^' + sp;
+      if (n >= 1) { for (let i = 0; i < n; ++i) sim.step(() => {}); }
+      else if (skip <= 0) { sim.step(() => {}); skip = 1 / n - 1; } else skip--;
+      const show = $('#show_select').value;
+      if (show === 'circuit') sim.draw_circuit(n);
+      else if (show === 'screen') sim.draw_screen(n);
+      else { sim.draw_circuit(n); sim.draw_screen(n, 0.6); }
+    }
+    init();
+  }
+  </script>
+</section>
+{{ end }}
+
+{{ with .Params.highlights }}
+<section class="pj-sec" aria-labelledby="hlh">
+  <h2 id="hlh">Highlights</h2>
+  <ul class="hl">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+</section>
+{{ end }}
+
+{{ with .Params.milestones }}
+<section class="pj-sec" aria-labelledby="msh">
+  <h2 id="msh">Timeline</h2>
+  <ol class="ms">{{ range . }}<li{{ if .done }} class="done"{{ end }}><b>{{ .term }}</b>{{ .text }}</li>{{ end }}</ol>
+</section>
+{{ end }}
+
+{{ with .Params.relevance }}
+<section class="pj-sec" aria-labelledby="rlh">
+  <h2 id="rlh">Where this shows up in industry</h2>
+  <p class="rel">{{ . }}</p>
+</section>
+{{ end }}
+
+{{ with .Params.gallery }}
+<section class="pj-sec" aria-labelledby="glh">
+  <h2 id="glh">Gallery</h2>
+  <div class="gal">
+  {{ range . }}{{ $cap := .caption }}{{ with $.Resources.GetMatch .src }}{{ $g := .Resize "1200x webp q85" }}
+    <figure><a href="{{ .RelPermalink }}"><img src="{{ $g.RelPermalink }}" width="{{ $g.Width }}" height="{{ $g.Height }}" alt="{{ $cap }}" loading="lazy"></a><figcaption>{{ $cap }}</figcaption></figure>
+  {{ end }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $pages := (site.GetPage "/projects").Pages.ByWeight }}
+{{ $i := 0 }}{{ range $k, $v := $pages }}{{ if eq $v.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+{{ $next := index $pages (mod (add $i 1) (len $pages)) }}
+<section class="pj-sec" aria-labelledby="nxh" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+  <h2 id="nxh" style="margin:0">Next: {{ $next.Title }}</h2>
+  <a class="btn btn-red" href="{{ $next.RelPermalink }}">Open {{ $next.Title }} <span aria-hidden="true">→</span></a>
+</section>
+</div>
+{{ partial "uw/foot.html" . }}
+</body>
+</html>

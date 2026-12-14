@@ -1,0 +1,8 @@
+<nav class="uw-nav" aria-label="Main">
+  <a class="home" href="{{ "/" | relURL }}" aria-label="UWASIC home">{{ partial "uw/die.html" . }}</a>
+  <div class="links">
+    <a href="{{ "/#about" | relURL }}">About</a>
+    <a href="{{ (site.GetPage "/projects").RelPermalink }}">Projects</a>
+    <a href="{{ "/#join-us" | relURL }}">Join</a>
+  </div>
+</nav>

@@ -1,0 +1,8 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}">
+<meta property="og:title" content="{{ .Title }} | {{ site.Title }}">
+<meta property="og:description" content="{{ with .Params.tagline }}{{ . }}{{ end }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
