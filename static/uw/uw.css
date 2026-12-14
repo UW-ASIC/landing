@@ -7,8 +7,12 @@
 @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2')}
 
+ /* the header's die grid continues behind the whole site; the intro header sets --grid-* so the cells line up */
+html{background:#0E0E0E}
+body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52.35' height='52.35' viewBox='0 0 52.35 52.35'%3E%3Crect width='46.4' height='46.4' rx='3' fill='%23171717'/%3E%3Cpath d='M1 6.5H45.4M1 45.9H45.4' stroke='%23222222' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-size:var(--grid-p,52.35px) var(--grid-p,52.35px);background-position:var(--grid-x,calc(50% - 1209.5px)) var(--grid-y,-41.1px)}
 .uw{--bg:#0E0E0E;--panel:#141414;--line:#262626;--ink:#F2F2F2;--muted:#A6A6A6;--dim:#6E6E6E;--red:#FF2A1F;--cta:#D40000;
-  background:var(--bg);color:var(--ink);font:400 17px/1.55 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  color:var(--ink);font:400 17px/1.55 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .uw *,.uw *::before,.uw *::after{box-sizing:border-box;min-width:0}
 .uw a{color:inherit}
 .uw h1,.uw h2,.uw h3{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:.005em}

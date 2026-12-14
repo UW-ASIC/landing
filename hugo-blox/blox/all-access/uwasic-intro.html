@@ -129,6 +129,11 @@
     var P = 52.35 * k;
     hdr.style.backgroundSize = P + 'px ' + P + 'px';
     hdr.style.backgroundPosition = (x - 9.5 * k) + 'px ' + (y - 41.1 * k) + 'px';
+    /* the same grid runs behind the rest of the page (static/uw/uw.css reads these) */
+    var b = document.body.style, top = h.top + window.scrollY;
+    b.setProperty('--grid-p', P + 'px');
+    b.setProperty('--grid-x', (h.left + x - 9.5 * k) + 'px');
+    b.setProperty('--grid-y', (top + y - 41.1 * k) + 'px');
   }
   pin(); window.addEventListener('resize', pin);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
