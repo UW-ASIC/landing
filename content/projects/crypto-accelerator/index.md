@@ -1,5 +1,6 @@
 ---
 title: Crypto Accelerator
+featured: true
 weight: 70
 mark: AES-SHA
 tagline: A scalable AES / SHA-256 encryption accelerator in silicon.
