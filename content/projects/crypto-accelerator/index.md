@@ -8,7 +8,7 @@ summary: A scalable cryptographic accelerator for AES and SHA-256 encryption, fo
 category: digital
 process_tag: "SKY130"
 concept: false
-topics: ["Digital Design", "Hardware Security", "Tapeout"]
+topics: ["Hardware Security", "Hashing Algorithms"]
 info:
   - { label: "Process", value: "SkyWater SKY130 PDK" }
   - { label: "Algorithms", value: "AES, SHA-256" }
