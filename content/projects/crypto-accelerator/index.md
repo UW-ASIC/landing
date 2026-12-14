@@ -7,6 +7,7 @@ summary: A scalable cryptographic accelerator for AES and SHA-256 encryption, fo
 category: digital
 process_tag: "SKY130"
 concept: false
+topics: ["RTL", "Security", "Verification", "Physical design"]
 status: taped-out
 status_label: Taped out
 date_code: ""

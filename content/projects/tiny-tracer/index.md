@@ -8,6 +8,7 @@ summary: A programmable ray tracer that does division, square roots and trig fun
 category: digital
 process_tag: "IHP SG13G2"
 concept: false
+topics: ["RTL", "Graphics", "Fixed-point math", "CORDIC", "Verification"]
 status: in-progress
 status_label: Tapeout S27
 date_code: S27

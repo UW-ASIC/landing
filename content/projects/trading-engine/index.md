@@ -8,6 +8,7 @@ summary: Built around a custom 10G Ethernet datapath, made entirely from student
 category: digital
 process_tag: "FPGA"
 concept: false
+topics: ["FPGA", "Networking", "10G Ethernet", "Low latency"]
 status: in-progress
 status_label: In progress
 date_code: S26

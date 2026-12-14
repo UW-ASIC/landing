@@ -8,6 +8,7 @@ summary: A full signal chain of input DACs, sample-and-hold, a capacitor crossba
 category: analog
 process_tag: "SKY130"
 concept: false
+topics: ["Analog", "ML acceleration", "Data converters", "Layout"]
 status: in-progress
 status_label: Layout underway
 date_code: ""

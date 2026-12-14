@@ -8,6 +8,7 @@ summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsys
 category: digital
 process_tag: "GF180MCU"
 concept: false
+topics: ["SoC", "Image processing", "RTL", "Physical design"]
 status: in-progress
 status_label: In progress
 date_code: F27

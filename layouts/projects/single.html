@@ -21,6 +21,7 @@
   <div class="ds-title">
     <h1>{{ .Title }}</h1>
     {{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}
+    {{ partial "uw/topics.html" . }}
   </div>
 
   <div class="ds-cols">
@@ -126,5 +127,6 @@
 </article>
 </div>
 {{ partial "uw/foot.html" . }}
+<script src="{{ "uw/zoom.js" | relURL }}" defer></script>
 </body>
 </html>

@@ -6,10 +6,53 @@
 {{ partial "uw/nav.html" . }}
 <header class="list-head">
   <h1>Projects</h1>
-  <p class="lede">What we're designing now, and the silicon we've already taped out.</p>
+  <p class="lede">Our past tapeouts and FPGA systems, and the latest work in progress.</p>
+  {{- $counts := dict -}}
+  {{- range .Pages }}{{ range .Params.topics }}{{ $counts = merge $counts (dict (. | urlize) (add (index $counts (. | urlize) | default 0) 1)) }}{{ end }}{{ end -}}
+  {{- $names := dict -}}
+  {{- range .Pages }}{{ range .Params.topics }}{{ $names = merge $names (dict (. | urlize) .) }}{{ end }}{{ end -}}
+  <div class="tfilter" role="group" aria-label="Filter by topic">
+    <span class="tfilter-l mono">Filter by topic</span>
+    <ul class="topics">
+      <li><a href="?" data-topic="" aria-pressed="true">All</a></li>
+      {{- $list := slice }}{{ range $k, $v := $counts }}{{ $list = $list | append (dict "k" $k "n" $v "name" (index $names $k)) }}{{ end }}
+      {{- range sort (sort $list "name") "n" "desc" }}<li><a href="?topic={{ .k }}" data-topic="{{ .k }}" aria-pressed="false">{{ .name }} <span class="tn">{{ .n }}</span></a></li>{{ end }}
+    </ul>
+    <p class="tfilter-s" aria-live="polite"></p>
+  </div>
 </header>
 {{ partial "uw/groups.html" (dict "pages" .Pages.ByWeight) }}
 </div>
 {{ partial "uw/foot.html" . }}
+<script>
+(function () {
+  var bar = document.querySelector('.tfilter'); if (!bar) return;
+  var names = {}; bar.querySelectorAll('[data-topic]').forEach(function (a) { names[a.dataset.topic] = a.childNodes[0].textContent.trim(); });
+  document.querySelectorAll('.row .topics a').forEach(function (a) { names[a.dataset.topic] = names[a.dataset.topic] || a.textContent; });
+  function apply(t) {
+    var shown = 0;
+    document.querySelectorAll('.pgroup').forEach(function (g) {
+      var n = 0;
+      g.querySelectorAll('.row').forEach(function (r) {
+        var on = !t || (' ' + r.dataset.topics).indexOf(' ' + t + ' ') >= 0;
+        r.hidden = !on; if (on) { r.classList.toggle('flip', n % 2 === 1); n++; }
+        r.querySelectorAll('.topics a').forEach(function (a) { a.classList.toggle('on', a.dataset.topic === t); });
+      });
+      g.hidden = !n; shown += n;
+      var c = g.querySelector('.pgroup-n'); if (c) c.textContent = n + (n === 1 ? ' project' : ' projects');
+    });
+    bar.querySelectorAll('[data-topic]').forEach(function (a) { a.setAttribute('aria-pressed', String(a.dataset.topic === t)); });
+    bar.querySelector('.tfilter-s').textContent = t ? 'Showing ' + shown + (shown === 1 ? ' project' : ' projects') + ' in ' + (names[t] || t) + '.' : '';
+  }
+  function cur() { try { return new URLSearchParams(location.search).get('topic') || ''; } catch (e) { return ''; } }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-topic]'); if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); var t = a.dataset.topic === cur() ? '' : a.dataset.topic;
+    try { history.replaceState(null, '', t ? '?topic=' + t : location.pathname); } catch (err) {}
+    apply(t); if (a.closest('.row')) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  apply(cur());
+})();
+</script>
 </body>
 </html>

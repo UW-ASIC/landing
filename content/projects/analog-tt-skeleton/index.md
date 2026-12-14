@@ -7,6 +7,7 @@ summary: Adding a PLL and a bandgap reference that could be routed through the T
 category: analog
 process_tag: "Tiny Tapeout"
 concept: false
+topics: ["Analog", "PLL", "Bandgap reference", "Tapeout"]
 status: earlier
 status_label: Earlier analog work
 date_code: ""

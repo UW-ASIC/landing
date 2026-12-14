@@ -8,6 +8,7 @@ summary: A full PAM4 SerDes transceiver that turns 64 parallel lanes at 875 Mb/s
 category: analog
 process_tag: "ASAP7"
 concept: false
+topics: ["Mixed-signal", "SerDes", "PLL", "Verilog-A"]
 status: in-progress
 status_label: In progress
 date_code: F26

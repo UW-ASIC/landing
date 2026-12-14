@@ -1,18 +1,19 @@
 {{- /* One project, UWHPC-style: label + status, title, subtitle, short description, key facts, links | the work itself.
      Variant A "bus": one routed wire runs down the gutter between text and work, taps each visual through a via,
-     and jogs across the row rule with 45-degree chamfers to the next gutter. Context: dict "p" page "n" index */ -}}
+     and jogs across the row rule with 45-degree chamfers to the next gutter. Context: dict "p" page, "code" (D01/A01), "flip" */ -}}
 {{- $p := .p -}}
 {{- $img := "" -}}
 {{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $img = .Resize "1400x webp q85" }}{{ end }}{{ end -}}
 {{- $kind := "" -}}
 {{- with $p.Params.preview }}{{ $kind = index (dict "block.jpg" "Block diagram" "layout.jpg" "Layout" "render.jpg" "Render" "game.jpg" "Gameplay") . }}{{ end -}}
 {{- $sheet := and (eq $p.Params.preview "block.jpg") (not $p.Params.block_dark) -}}
-<article class="row{{ if .flip }} flip{{ end }}">
+<article class="row{{ if .flip }} flip{{ end }}" data-topics="{{ range $p.Params.topics }}{{ . | urlize }} {{ end }}">
   <div class="row-text">
-    <div class="row-label"><span class="row-n mono">P{{ printf "%02d" .n }}</span>{{ partial "uw/tags.html" $p }}</div>
+    <div class="row-label"><span class="row-n mono">{{ .code }}</span>{{ partial "uw/tags.html" $p }}</div>
     <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     <p class="row-sub">{{ $p.Params.tagline }}</p>
     <p class="row-desc">{{ $p.Params.summary }}</p>
+    {{ partial "uw/topics.html" $p }}
     <dl class="row-facts">
       <div><dt>Process</dt><dd>{{ $p.Params.platform }}</dd></div>
       {{ with $p.Params.domain }}<div><dt>Area</dt><dd>{{ delimit (first 2 .) ", " }}</dd></div>{{ end }}
@@ -20,6 +21,7 @@
     </dl>
     <div class="row-links">
       <a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>
+      {{ if $p.Params.sim }}<a href="{{ $p.RelPermalink }}#simh">Play it in your browser <span aria-hidden="true">▸</span></a>{{ end }}
       {{ range first 1 ($p.Params.links | default slice) }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
     </div>
   </div>
