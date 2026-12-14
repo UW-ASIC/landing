@@ -18,7 +18,7 @@
       <div><dt>Process</dt><dd>{{ $p.Params.platform }}</dd></div>
       {{ with $p.Params.domain }}<div><dt>Area</dt><dd>{{ delimit (first 2 .) ", " }}</dd></div>{{ end }}
       {{ with $p.Params.date_code }}<div><dt>{{ if eq $p.Params.status "taped-out" }}Silicon{{ else }}Target{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
-      <div class="lead"><dt>{{ if gt (len ($p.Params.leads | default slice)) 1 }}Leads{{ else }}Lead{{ end }}</dt><dd>{{ with $p.Params.leads }}{{ range $i, $l := . }}<span>{{ $l.name | default "TBA" }}</span>{{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
+      <div class="lead"><dt>{{ if gt (len ($p.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $p.Params.project_leads }}{{ range . }}<span>{{ .name | default "TBA" }}</span>{{ partial "uw/links.html" . }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
     </dl>
     <div class="row-links">
       <a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>

@@ -2,9 +2,13 @@
      each name set on its own signature line with a signed mark (red = 1). Advisors sign the external review line
      below, quieter and dashed: they review, they don't sign off. Data: data/team.yaml (core, advisors). */ -}}
 {{- $t := site.Data.team -}}
-{{- $core := first 7 ($t.core | default slice) -}}
-{{- $dirs := where $core "role" "Director" -}}
-{{- $rest := where $core "role" "!=" "Director" -}}
+{{- $dirs := slice -}}{{- range ($t.directors | default slice) }}{{ $dirs = $dirs | append (merge . (dict "role" "Director")) }}{{ end -}}
+{{- /* project leads: one slot per lead listed on a project; active featured projects without one show a TBA slot */ -}}
+{{- $rest := slice -}}
+{{- range (site.GetPage "/projects").Pages.ByWeight }}{{ $pg := . }}
+  {{- with $pg.Params.project_leads }}{{ range . }}{{ $rest = $rest | append (merge . (dict "role" "Project lead" "proj" $pg.Title "url" $pg.RelPermalink)) }}{{ end }}
+  {{- else }}{{ if and $pg.Params.featured (eq $pg.Params.status "in-progress") }}{{ $rest = $rest | append (dict "name" "" "role" "Project lead" "proj" $pg.Title "url" $pg.RelPermalink) }}{{ end }}{{ end }}
+{{- end -}}
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-team" data-net="margin">
   <div class="wrap">
@@ -22,7 +26,7 @@
           <li class="so-p{{ if not .name }} tba{{ end }}">
             <span class="so-name">{{ .name | default "Name TBA" }}</span>
             <span class="so-line" aria-hidden="true"></span>
-            <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}</span>{{ partial "uw/links.html" . }}</span>
+            <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}{{ $u := .url }}{{ with .proj }}<a class="so-proj" href="{{ $u }}">{{ . }}</a>{{ end }}</span>{{ partial "uw/links.html" . }}</span>
           </li>
           {{- end }}
         </ul>

@@ -1,31 +1,29 @@
-# UWASIC core team, rendered by hugo-blox/blox/all-access/uwasic-team.html (centred, 7 people at most).
-# Fill in names and links; leave a field empty ("") to hide it. An empty name shows as "Name TBA".
-# Subteam leads are listed on their projects instead: add `leads:` to a project's front matter, e.g.
-#   leads:
+# UWASIC team, rendered by hugo-blox/blox/all-access/uwasic-team.html as a tapeout signoff sheet.
+# Hierarchy (Lead Info Session, F26): Directors -> Project lead(s), per project -> Subteam leads -> Members.
+#
+# Directors and advisors go here. Project leads and subteam leads go on their project
+# (content/projects/<slug>/index.md), and the Team section picks the project leads up from there:
+#   project_leads:
 #     - name: "Firstname Lastname"
 #       github: "https://github.com/..."
 #       linkedin: "https://www.linkedin.com/in/..."
+#   subteam_leads:
+#     - name: "Firstname Lastname"
+#       subteam: "ISP"            # the subteam they lead
+#       github: ""
+#       linkedin: ""
+# Leave a field empty ("") to hide it. An empty name shows as "Name TBA".
 
-core:
-  - role: Director
-    name: ""
+directors:
+  - name: ""
     github: ""
     linkedin: ""
-  - role: Director
-    name: ""
-    github: ""
-    linkedin: ""
-  - role: "Technical lead: Digital"
-    name: ""
-    github: ""
-    linkedin: ""
-  - role: "Technical lead: Analog"
-    name: ""
+  - name: ""
     github: ""
     linkedin: ""
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
-# Shown as one quiet line under the core team, only once at least one name is filled in.
+# Shown under "External review" only once at least one name is filled in.
 advisors:
   - name: ""
     affil: ""          # e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
