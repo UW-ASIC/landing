@@ -1,4 +1,6 @@
-{{- /* One project, UWHPC-style: label + status, title, subtitle, short description, key facts, links | the work itself. Context: dict "p" page "n" index */ -}}
+{{- /* One project, UWHPC-style: label + status, title, subtitle, short description, key facts, links | the work itself.
+     Variant A "bus": one routed wire runs down the gutter between text and work, taps each visual through a via,
+     and jogs across the row rule with 45-degree chamfers to the next gutter. Context: dict "p" page "n" index */ -}}
 {{- $p := .p -}}
 {{- $img := "" -}}
 {{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $img = .Resize "1400x webp q85" }}{{ end }}{{ end -}}
@@ -24,6 +26,9 @@
   <a class="row-vis{{ if $sheet }} sheet{{ end }}" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}: {{ $kind }}">
     <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}</span>
     <span class="row-read mono"><span>{{ $kind }}</span><span>{{ $p.Params.mark }}</span></span>
-    <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
   </a>
+  <span class="bus" aria-hidden="true">
+    <i class="bus-v"></i><i class="bus-tap"></i><i class="bus-via"></i><i class="bus-pin"></i>
+    <span class="bus-jog"><svg class="j1" viewBox="0 0 16 16" width="16" height="16"><path d="M.5 0V1L15 15.5H16"/></svg><i></i><svg class="j2" viewBox="0 0 16 16" width="16" height="16"><path d="M0 .5H1L15.5 15V16"/></svg></span>
+  </span>
 </article>

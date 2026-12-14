@@ -26,7 +26,10 @@
 .uw .st.earlier i{background:var(--dim)}
 
 /* ---------- project rows (home + /projects/) ---------- */
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,64px);align-items:center;padding:clamp(44px,6vw,72px) 0;border-top:1px solid #1F1F1F}
+/* Variant A, "bus": the row rules stay faint; one routed wire runs down the gutter, taps each visual through a via,
+   and jogs to the next gutter along the row rule with 45-degree chamfers. Frames stay minimal. */
+.row{--g:clamp(28px,4.5vw,64px);--xa:calc((100% - var(--g)) * 5 / 12 + var(--g) / 2);--xb:calc((100% - var(--g)) * 7 / 12 + var(--g) / 2);
+  --pad:clamp(44px,6vw,72px);position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);align-items:center;padding:var(--pad) 0;border-top:1px solid #1F1F1F}
 .row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .row.flip .row-vis{order:-1}
 @media (max-width:860px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row-vis,.row.flip .row-vis{order:-1}}
@@ -48,7 +51,7 @@
 .row-links a:first-child{color:var(--red)}
 .row-links a:hover{text-decoration:underline;text-underline-offset:4px}
 /* the work: a dark plate on the die grid; light diagrams sit on it as a printed sheet */
-.row-vis{position:relative;display:flex;flex-direction:column;background:#101010;border:1px solid #262626;border-radius:4px;
+.row-vis{position:relative;z-index:1;display:flex;flex-direction:column;background:#101010;border:1px solid #2A2A2A;border-radius:2px;
   background-image:radial-gradient(circle,#232323 1px,transparent 1.3px);background-size:18px 18px;text-decoration:none;transition:border-color .25s}
 .row-frame{display:block;height:clamp(240px,31vw,430px);overflow:hidden}
 .row-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -56,12 +59,36 @@
 .row-vis.sheet img{object-fit:contain;background:#F4F4F0;border-radius:2px;box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);padding:clamp(8px,1.2vw,14px)}
 .row-read{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid #222;background:#0C0C0C;font-size:12px;color:var(--muted);letter-spacing:.04em}
 .row-read span:first-child{color:#CFCFCF}
-.tick{position:absolute;width:10px;height:10px;border-color:#5A5A5A;border-style:solid;pointer-events:none;transition:border-color .25s}
-.tick.tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.tick.tr{right:-1px;top:-1px;border-width:2px 2px 0 0}
-.tick.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px}.tick.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
-.row-vis:hover{border-color:#3A3A3A}.row-vis:hover .tick{border-color:var(--red)}
+.row-vis:hover{border-color:#4A4A4A}
 .row-vis:hover .row-frame img{transform:scale(1.025)}
-@media (prefers-reduced-motion:reduce){.row-frame img,.row h3 a,.tick{transition:none}.row-vis:hover .row-frame img{transform:none}}
+/* the bus: drawn on the row's own geometry, so it follows the alternating gutter at any desktop width */
+.bus{position:absolute;inset:0;z-index:1;pointer-events:none;--x:var(--xa);--w:#454545}
+.row.flip .bus{--x:var(--xb)}
+.bus i{position:absolute;display:block;background:var(--w);transition:background-color .25s,border-color .25s}
+.bus-v{left:calc(var(--x) - .5px);width:1px;top:15px;bottom:15px}
+.bus-tap{left:var(--x);width:calc(var(--g) / 2);top:calc(50% - .5px);height:1px}
+.row.flip .bus-tap{left:calc(var(--x) - var(--g) / 2)}
+.bus .bus-via,.bus .bus-pin{width:7px;height:7px;left:calc(var(--x) - 3.5px);top:calc(50% - 3.5px);background:var(--bg);border:1px solid var(--w)}
+.bus .bus-pin{display:none;width:9px;height:9px;left:calc(var(--x) - 4.5px);top:-5px}
+.row:first-of-type .bus-v{top:0}.row:first-of-type .bus-pin{display:block}
+.row:last-of-type .bus-v{bottom:50%}
+.uw-projects .row:last-of-type .bus-v{bottom:-8px}
+.uw-projects .row:last-of-type .bus-pin{display:block;top:auto;bottom:-13.5px}
+.bus-jog{position:absolute;top:calc(100% - 15px);height:31px;left:calc(var(--xa) - .5px);width:calc(var(--xb) - var(--xa) + 1px);color:#454545}
+.row.flip .bus-jog{transform:scaleX(-1)}
+.row:last-of-type .bus-jog{display:none}
+.bus-jog svg{position:absolute;display:block;overflow:visible}
+.bus-jog .j1{left:0;top:0}.bus-jog .j2{right:0;top:15px}
+.bus-jog path{fill:none;stroke:currentColor;stroke-width:1}
+.bus-jog i{left:15px;right:15px;top:15px;height:1px;background:currentColor}
+/* hover: the row's own net lights from the rule to the work */
+.row:hover .bus{--w:var(--red)}
+/* stacked: the row rule is the bus and each visual drops off it through a via */
+@media (max-width:860px){.row .bus{--x:28px}
+  .row .bus-v{top:0;bottom:auto;height:var(--pad)}
+  .row .bus-tap,.row .bus-jog,.row .bus-pin{display:none}
+  .row .bus-via{top:-4px}}
+@media (prefers-reduced-motion:reduce){.row-frame img,.row h3 a,.row-vis,.bus i{transition:none}.row-vis:hover .row-frame img{transform:none}}
 .uw-projects .more{margin:8px 0 0;padding-top:24px;border-top:1px solid #222}
 .uw-projects .more a{font-weight:600;text-decoration:none;font-size:18px}.uw-projects .more a:hover{color:var(--red)}
 
