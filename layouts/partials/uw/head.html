@@ -4,5 +4,5 @@
 <meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}">
 <meta property="og:title" content="{{ .Title }} | {{ site.Title }}">
 <meta property="og:description" content="{{ with .Params.tagline }}{{ . }}{{ end }}">
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}?v={{ readFile "static/favicon.svg" | sha256 | truncate 12 "" }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">

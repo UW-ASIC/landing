@@ -45,10 +45,10 @@
   function headerRoute(g, side) {
     var st = stubTop(), x = Math.round(st.x);
     var tagEl = [].find.call(hdr.querySelectorAll('div'), function (d) { return d.textContent.trim() === 'UNIVERSITY OF WATERLOO'; });
-    var tagR = textRect(tagEl), obs = [tagR], nav = rect(hdr.querySelector('nav'));
+    var tagR = textRect(tagEl), obs = [tagR], navHeight = document.querySelector('.uw-nav').offsetHeight;
     [].forEach.call(hdr.querySelectorAll('.lt, #uw-sprite'), function (e) { var b = artBox(e); if (b) obs.push(b); });
     for (var n = g.nh(st.y); n > 0; n--) {
-      var y = g.hy(n); if (y > st.y - g.P * 0.9 || y > tagR.t - 6) continue; if (y < nav.b + 6) break;   /* turn only above the UNIVERSITY OF WATERLOO line */
+      var y = g.hy(n); if (y > st.y - g.P * 0.9 || y > tagR.t - 6) continue; if (y < navHeight + 6) break;   /* turn only above the UNIVERSITY OF WATERLOO line */
       var run = side < x ? seg(side, y, x - 8, y) : seg(x + 8, y, side, y);
       var climb = seg(x, y, x, st.y - 1), ok = true;
       obs.forEach(function (o) { if (hit(run, o, 6) || (st.y - y > 3 && hit(climb, o, 4))) ok = false; });

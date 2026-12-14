@@ -155,17 +155,35 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 .uw-social{display:inline-flex;align-items:center;gap:2px}
 .uw-social a{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:4px;color:#BDBDBD;padding:0!important}
 .uw-social a:hover{color:#fff;background:#1C1C1C}
-.uw-nav .links{align-items:center}
 .uw-foot-r{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-@media (max-width:700px){nav .uw-social{display:none}nav.ui > div > div{gap:0 16px!important}.uw-nav{flex-wrap:wrap;row-gap:4px}.uw-nav .links{width:100%;gap:0 16px}}
-@media (max-width:380px){nav.ui > div > div{gap:0 11px!important;font-size:15px!important}.uw-nav .links{gap:0 11px;font-size:15px}}
 
-/* ---------- site chrome for project pages ---------- */
-.uw-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+/* ---------- shared navigation ---------- */
+html{--nav-height:88px;scroll-padding-top:var(--nav-height)}
+.uw-nav{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.97);border-bottom:1px solid var(--line);box-sizing:border-box}
+.page-wrapper .uw-nav{position:fixed;inset:0 0 auto}
+.uw-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:calc(var(--nav-height) - 1px)}
 .uw-nav .home{display:flex;align-items:center;gap:12px;text-decoration:none}
 .uw-nav .home svg{width:52px;height:52px;display:block}
-.uw-nav .links{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:500}
-.uw-nav .links a{text-decoration:none;color:#CFCFCF;padding:10px 2px}.uw-nav .links a:hover{color:#fff}
+.uw-nav .links{display:flex;align-items:center;gap:6px 26px;font-weight:500}
+.uw-nav .links a{text-decoration:none;color:#CFCFCF;padding:10px 2px}
+.uw-nav .links a:hover{color:#fff}
+.nav-toggle{display:none;background:none;color:inherit;border:0;cursor:pointer;width:44px;height:44px}
+.nav-toggle span{width:24px;height:2px;background:currentColor}
+@media(max-width:900px){
+  html{--nav-height:68px}
+  .uw-nav .home svg{width:44px;height:44px}
+  .uw-nav.interactive .nav-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .nav-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+  .uw-nav.interactive .nav-toggle[aria-expanded=false] + .links{display:none}
+  .uw-nav .links{flex-wrap:wrap;gap:0 12px}
+  .uw-nav.interactive .links{position:absolute;inset:100% 0 auto;display:grid;gap:0;background:#141414;
+    padding:8px clamp(16px,4vw,40px) 16px;max-height:calc(100dvh - var(--nav-height));overflow:auto;
+    border-bottom:1px solid #343434;box-shadow:0 12px 24px #0005}
+  .uw-nav .links > a{border-bottom:1px solid var(--line)}
+  .uw-nav .uw-social{padding-top:8px;gap:10px}
+}
 .uw-foot{border-top:1px solid #1C1C1C;margin-top:64px;padding:36px 0 48px;color:var(--muted);font-size:15px}
 .uw-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 .uw-foot a{color:#DADADA}
@@ -330,7 +348,6 @@ html.uwz-open{overflow:hidden}
 .so-role{flex-wrap:wrap;row-gap:4px}.so-proj{flex-basis:100%;padding-left:17px;color:#CFCFCF;text-decoration:underline;text-decoration-color:#444;text-underline-offset:2px}.so-proj:hover{color:#fff}
 
 
-@media (max-width:430px){nav.ui a.navlink[href="#about"],.uw-nav .links a[href$="#about"]{display:none}}
 
 /* ---------- project page v2 ---------- */
 .ds-tags{margin-bottom:14px}

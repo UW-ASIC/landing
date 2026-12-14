@@ -1,11 +1,63 @@
-<nav class="uw-nav" aria-label="Main">
-  <a class="home" href="{{ "/" | relURL }}" aria-label="UWASIC home">{{ partial "uw/die.html" . }}{{ partial "uw/wordtext.html" . }}</a>
-  <div class="links">
-    <a href="{{ "/#about" | relURL }}">About</a>
-    <a href="{{ (site.GetPage "/projects").RelPermalink }}">Projects</a>
-    <a href="{{ "/#team" | relURL }}">Team</a>
-    <a href="{{ "/#sponsors" | relURL }}">Sponsorship</a>
-    <a href="{{ "/#join-us" | relURL }}">Join</a>
-    {{ partial "uw/social.html" . }}
+<nav class="uw uw-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="{{ site.Home.RelPermalink }}" aria-label="UWASIC home">{{ partial "uw/die.html" . }}{{ partial "uw/wordtext.html" . }}</a>
+    <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="{{ site.Home.RelPermalink }}#about">About</a>
+      <a href="{{ if .IsHome }}#projects{{ else }}{{ (site.GetPage "/projects").RelPermalink }}{{ end }}">Projects</a>
+      <a href="{{ site.Home.RelPermalink }}#team">Team</a>
+      <a href="{{ site.Home.RelPermalink }}#sponsors">Sponsorship</a>
+      <a href="{{ site.Home.RelPermalink }}#join-us">Join</a>
+      {{ partial "uw/social.html" . }}
+    </div>
   </div>
 </nav>
+<script>
+(() => {
+  const nav = document.querySelector('.uw-nav');
+  {{ if .IsHome }}
+  if (!scrollY && !location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    // Preserve the navbar height for the wire route while the intro plays.
+    nav.style.visibility = 'hidden';
+    const reveal = () => {
+      nav.style.visibility = '';
+      window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => { if (scrollY > 0) reveal(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      const fades = Array.from(document.querySelectorAll('#uw-intro .ui'))
+        .flatMap(el => el.getAnimations().map(animation => animation.finished));
+      Promise.allSettled(fades).then(() => {
+        if (nav.style.visibility !== 'hidden') return;
+        reveal();
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          nav.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+        }
+      });
+    });
+  }
+  {{ end }}
+  const toggle = nav.querySelector('.nav-toggle');
+  const mobile = matchMedia('(max-width: 900px)');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) || event.target.closest('a')) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      close();
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener('change', close);
+  nav.classList.add('interactive');
+})();
+</script>
