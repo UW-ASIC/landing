@@ -160,7 +160,7 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 
 /* ---------- site chrome for project pages ---------- */
 .uw-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.uw-nav .home{display:flex;align-items:center}
+.uw-nav .home{display:flex;align-items:center;gap:12px;text-decoration:none}
 .uw-nav .home svg{width:52px;height:52px;display:block}
 .uw-nav .links{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:500}
 .uw-nav .links a{text-decoration:none;color:#CFCFCF;padding:10px 2px}.uw-nav .links a:hover{color:#fff}
@@ -224,3 +224,7 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 .sim input[type=range]{accent-color:var(--red);padding:0}
 
 
+
+/* nav wordmark text beside the die mark: UWASIC with SI (silicon) in red */
+.uw-wt{font:600 26px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#F2F2F2;white-space:nowrap}
+.uw-wt b{font-weight:600;color:var(--red,#FF2A1F)}
