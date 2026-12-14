@@ -84,21 +84,12 @@ sections:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
 
-  - block: cta-card
+  - block: uwasic-join
     id: join-us
-    content:
-      title: Ready to Join?
-      text: "We're looking for passionate students interested in hardware design, ASIC development, and digital systems. <br><br>
-      Please join the Discord and complete the onboarding!"
-      button:
-        text: Join Our Discord
-        url: https://discord.gg/rnfTvG9ckY
-        
     design:
-      card:
-        # Card background color (CSS class)
-        css_class: "bg-primary-700"
-        css_style: ""
+      spacing:
+        padding: [0, 0, 0, 0]
+        margin: [0, 0, 0, 0]
 
 ---
 
