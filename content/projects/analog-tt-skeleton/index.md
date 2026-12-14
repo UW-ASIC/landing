@@ -7,7 +7,7 @@ summary: Adding a PLL and a bandgap reference that could be routed through the T
 category: analog
 process_tag: "Tiny Tapeout"
 concept: false
-topics: ["PLL", "Bandgap reference", "Faster Tiny Tapeout clocks"]
+topics: ["Analog Design", "Clocking", "Tapeout"]
 info:
   - { label: "Platform", value: "Tiny Tapeout" }
   - { label: "Blocks", value: "PLL, bandgap reference" }
