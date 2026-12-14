@@ -9,7 +9,6 @@
   {{- with $pg.Params.project_leads }}{{ range . }}{{ $rest = $rest | append (merge . (dict "role" "Project lead" "proj" $pg.Title "url" $pg.RelPermalink)) }}{{ end }}
   {{- else }}{{ if and $pg.Params.featured (eq $pg.Params.status "in-progress") }}{{ $rest = $rest | append (dict "name" "" "role" "Project lead" "proj" $pg.Title "url" $pg.RelPermalink) }}{{ end }}{{ end }}
 {{- end -}}
-<link rel="stylesheet" href="{{ "uw/uw.css" | relURL }}">
 <div class="uw uw-team" data-net="margin">
   <div class="wrap">
     <div class="tm-head">
