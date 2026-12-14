@@ -3,42 +3,24 @@ title: 'Home'
 date: 2023-10-24
 type: landing
 
+# the intro block carries its own nav
+header:
+  navbar:
+    enable: false
+
 design:
   # Default section spacing
   spacing: "6rem"
 
 sections:
-  - block: hero
-    content:
-      title: Design Chips. Build the Future
-      text: "UWASIC is a student design team at the University of Waterloo dedicated to exploring the world of ASIC and FPGA development. <br><br> Our mission is to bridge the gap between academic learning and industry practice, preparing the next generation of chip designers"
-      primary_action:
-        text: Join Us
-        url: /#join-us
-        icon: user-plus
-      # secondary_action:
-      #   text: Sponsorships
-      #   url: /sponsors
-      # announcement:
-      #   text: "Applications are open for the S25 Term!"
-      #   link:
-      #     text: "Read more about the team"
-      #     url: "/blog/"
+  - block: uwasic-intro
+    id: top
     design:
       spacing:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
-      # For full-screen, add `min-h-screen` below
-      css_class: "dark"
-      background:
-        color: "red"
-        image:
-          # Add your image background to `assets/media/`.
-          filename: bg-triangles.svg
-          filters:
-            brightness: 0.5
   - block: features
-    id: features
+    id: about
     design:
       spacing:
         padding: [0, 0, 0, 0]
@@ -59,6 +41,7 @@ sections:
           icon: user-group
           description: Connect with industry mentors, alumni, and peers passionate about hardware
   - block: markdown
+    id: projects
     class: "text-center"
     design:
       spacing:
