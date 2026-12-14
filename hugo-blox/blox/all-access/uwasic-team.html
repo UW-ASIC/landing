@@ -1,6 +1,6 @@
-{{- /* Core team as the signoff page of a tapeout: the directors approve, the technical leads give technical signoff,
-     each name set on its own signature line with a signed mark (red = 1). Advisors sign the external review line
-     below, quieter and dashed: they review, they don't sign off. Data: data/team.yaml (core, advisors). */ -}}
+{{- /* Team, set like a signed sheet: Directors, then Project leads (picked up from each project's project_leads),
+     each name on its own line with a mark (red once filled in). Advisors below, quieter and dashed.
+     Data: data/team.yaml (directors, advisors) and content/projects/*/index.md (project_leads). */ -}}
 {{- $t := site.Data.team -}}
 {{- $dirs := slice -}}{{- range ($t.directors | default slice) }}{{ $dirs = $dirs | append (merge . (dict "role" "Director")) }}{{ end -}}
 {{- /* project leads: one slot per lead listed on a project; active featured projects without one show a TBA slot */ -}}
@@ -17,8 +17,8 @@
       <h2>The Team</h2>
     </div>
     <div class="so">
-      <p class="so-doc mono"><span>Tapeout signoff</span><span>UWASIC core team · {{ now.Year }}</span></p>
-      {{- range $g := slice (dict "lab" "Approved" "ps" $dirs) (dict "lab" "Technical signoff" "ps" $rest) }}{{ with $g.ps }}
+      <p class="so-doc mono"><span>UWASIC leads</span><span>{{ now.Year }}</span></p>
+      {{- range $g := slice (dict "lab" "Directors" "ps" $dirs) (dict "lab" "Project leads" "ps" $rest) }}{{ with $g.ps }}
       <div class="so-grp">
         <p class="so-lab mono">{{ $g.lab }}</p>
         <ul class="so-row" role="list" style="--k:{{ len . }}">
@@ -35,7 +35,7 @@
       {{- $adv := where ($t.advisors | default slice) "name" "!=" "" }}
       {{- with $adv }}
       <div class="so-grp so-ext">
-        <p class="so-lab mono">External review</p>
+        <p class="so-lab mono">Advisors</p>
         <ul class="so-row" role="list" style="--k:{{ len . }}">
           {{- range . }}
           <li class="so-p">
