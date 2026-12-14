@@ -12,7 +12,7 @@
     <div class="row-label"><span class="row-n mono">{{ .code }}</span>{{ partial "uw/tags.html" $p }}</div>
     <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
     <p class="row-sub">{{ $p.Params.tagline }}</p>
-    <p class="row-desc">{{ $p.Params.summary }}</p>
+    <p class="row-desc">{{ $p.RawSummary }}</p>
     {{ partial "uw/topics.html" $p }}
     <dl class="row-facts">
       {{ partial "uw/info.html" (dict "p" $p "n" 3) }}

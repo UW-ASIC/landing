@@ -1,6 +1,6 @@
 title: UWASIC
 baseURL: https://uwasic.com/
-languageCode: en-us
+locale: en-US
 removePathAccents: true
 summaryLength: 30
 enableEmoji: true
@@ -13,6 +13,11 @@ outputs:
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
-  quality: 95
+  jpeg:
+    quality: 95
+  webp:
+    quality: 95
+  avif:
+    quality: 95
   anchor: smart
 timeout: 600000

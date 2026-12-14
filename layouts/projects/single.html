@@ -42,7 +42,7 @@
     {{ end }}
   </section>
 
-  {{ with .Params.summary }}<section class="ds-sec ds-full" aria-labelledby="ds"><h2 id="ds">Description</h2><p class="ds-desc">{{ . }}</p></section>{{ end }}
+  {{ with .RawSummary }}<section class="ds-sec ds-full" aria-labelledby="ds"><h2 id="ds">Description</h2><p class="ds-desc">{{ . }}</p></section>{{ end }}
 
   {{ if .Params.sim }}
 <section class="ds-sec ds-full" aria-labelledby="simh">

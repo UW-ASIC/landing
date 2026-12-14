@@ -1,6 +1,6 @@
 # UWASIC website
 
-Use Hugo Extended 0.136.5, the version pinned in GitHub Pages and Netlify.
+Use Hugo 0.172.3, the version pinned in GitHub Pages and Netlify.
 Run `hugo server` for a local preview or `hugo --minify` to build into `public/`.
 
 - Edit the homepage layout in `layouts/index.html` and its sections in `layouts/partials/home/`.
