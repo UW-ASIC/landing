@@ -63,6 +63,19 @@
   background-size: 52.35px 52.35px; background-position: calc(50% - 1209.5px) -41.1px }
 .uw-intro .uw-art { position: absolute; left: calc(50% - 1200px); top: 0; width: 2400px; height: 840px; display: block; transform-origin: 0 0 }
 @media (max-width: 700px) { .uw-intro { height: auto; min-height: 640px; padding-bottom: 48px } }
+.uw-fact { position: absolute; left: 0; top: 0; z-index: 5; opacity: 0; animation: fadein 1.2s ease-out 3.95s forwards; display: none }
+.uw-fact.on { display: block }
+.uw-fact-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #4A4A4A; background: #141414; color: #BDBDBD;
+  font: italic 600 13px/1 Georgia, 'Times New Roman', serif; padding: 0; cursor: pointer; display: grid; place-items: center; position: relative }
+.uw-fact-btn::before { content: ""; position: absolute; inset: -11px } /* 44px target */
+.uw-fact-btn:hover, .uw-fact-btn[aria-expanded="true"] { color: #fff; border-color: #8A8A8A; background: #1E1E1E }
+.uw-fact-btn:focus-visible { outline: 2px solid #FF2A1F; outline-offset: 3px }
+.uw-fact-note { position: absolute; right: 0; top: 32px; width: 280px; background: #151515; border: 1px solid #333; border-radius: 6px;
+  padding: 12px 14px; font: 14.5px/1.45 'Barlow', system-ui, sans-serif; color: #D6D6D6; box-shadow: 0 12px 32px rgba(0,0,0,.55) }
+.uw-fact-note b { color: #fff; font-weight: 600 }
+.uw-fact-note a { color: #FF2A1F; text-decoration: underline; text-underline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .uw-fact { animation: none; opacity: 1 } }
+
 </style>
 <header id="uw-intro" class="uw-intro" style="position: relative;">
 
@@ -113,7 +126,7 @@
 </div>
 </div>
 </div>
-</header>
+<div class="uw-fact" id="uw-fact"><button type="button" class="uw-fact-btn" aria-expanded="false" aria-controls="uw-fact-note" aria-label="Fun fact about the Dino">i</button><div class="uw-fact-note" id="uw-fact-note" role="note" hidden><b>Fun fact:</b> the startup netlist (and this animation) commemorate the team's first tapeout, <a href="{{ (site.GetPage "/projects/dino").RelPermalink }}">the Dino Game</a> on Tiny Tapeout!</div></div></header>
 <script>
 (function () {
   /* pin the 2400x840 artwork so the animated wordmark sits exactly on the HTML logo slot (wordmark origin in the
@@ -134,6 +147,14 @@
     b.setProperty('--grid-p', P + 'px');
     b.setProperty('--grid-x', (h.left + x - 9.5 * k) + 'px');
     b.setProperty('--grid-y', (top + y - 41.1 * k) + 'px');
+    /* info button at the Dino's bottom-right die corner (art coords 1664.0, 587.0: the street corner just right of its back foot), hidden if off screen */
+    var f = document.getElementById('uw-fact');
+    if (f) {
+      var fx = x + 1664.0 * k - 11, fy = y + 587.0 * k - 11;
+      var ok = fx > 8 && fx + 30 < h.width && fy > 0 && fy + 30 < h.height;
+      f.classList.toggle('on', ok);
+      f.style.transform = 'translate(' + fx + 'px,' + fy + 'px)';
+    }
   }
   /* header sprite: one project's pixel sprite per load (dies at column x, row y light up; two frames alternate) */
   var S = {"dino":{"name":"Dino Game","f1":[112,240,48,57,63,30,20,4],"f2":[112,240,48,57,63,30,20,16],"period":0.36}}, keys = Object.keys(S), g = hdr.querySelector('#uw-sprite');
@@ -157,6 +178,14 @@
     });
     g.setAttribute('data-sprite', sp.name || '');
   }
+  (function () {
+    var f = document.getElementById('uw-fact'); if (!f) return;
+    var btn = f.querySelector('.uw-fact-btn'), note = f.querySelector('.uw-fact-note');
+    function set(open) { btn.setAttribute('aria-expanded', open); note.hidden = !open; }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(note.hidden); });
+    document.addEventListener('click', function (e) { if (!f.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); } });
+  })();
   pin(); window.addEventListener('resize', pin);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
 })();
