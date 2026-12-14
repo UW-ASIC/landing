@@ -108,14 +108,17 @@
     var g = el('g', { 'class': 'uww-w ' + (cls || '') }, parent);
     el('path', { d: pl.d, 'class': 'uww-0' }, g);
     var red = el('path', { d: pl.d, 'class': 'uww-1', 'stroke-dasharray': '0 1e6' }, g), heads = [];
+    var tap = cls === 'uww-tap';
+    var fade = tap ? Math.min(12, pl.L / 2) : E;
     for (var i = 0; i < N; i++) heads.push(el('path', { d: pl.d, 'class': 'uww-1', 'stroke-dasharray': '0 1e6', opacity: (1 - (i + 0.5) / N).toFixed(3) }, g));
     var last = -1;
     return { pl: pl, g: g, set: function (f) {
       f = Math.max(0, Math.min(f, pl.L + E)); if (Math.abs(f - last) < 0.25) return; last = f;
-      var a = f - E / 2;
+      // Keep the tap fade behind the tip so it never lights ahead of the junction.
+      var a = f - (tap || f === 0 ? fade : fade / 2);
       red.setAttribute('stroke-dasharray', Math.max(0, Math.min(a, pl.L)).toFixed(2) + ' 1e6');
-      for (var i = 0; i < N; i++) {
-        var s0 = Math.max(0, a + i * E / N), s1 = Math.min(pl.L, a + (i + 1) * E / N);
+      for (var i = 0; i < heads.length; i++) {
+        var s0 = Math.max(0, a + i * fade / N), s1 = Math.min(pl.L, a + (i + 1) * fade / N);
         heads[i].setAttribute('stroke-dasharray', s1 > s0 ? '0 ' + s0.toFixed(2) + ' ' + (s1 - s0).toFixed(2) + ' 1e6' : '0 1e6');
       }
     } };
@@ -176,10 +179,22 @@
       } else pts.push([pts[pts.length - 1][0], ym], [xm, ym], [xm, yb]);
     } else { xm = null; pts.push([gx, pts[pts.length - 1][1]], [gx, yb], [jc.l + 3, yb]); }
     var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], endY: yb, descend: at(pl, gx, h.y) };
+    // Horizontal project runs have no vertical span. Allocate scroll distance
+    // after each turn, then rejoin the midpoint before the next tap or bend.
+    n.turns = [];
+    for (var i = 1; wide && i < pl.P.length - 1; i++) {
+      var a = pl.P[i - 1], b = pl.P[i];
+      if (a[1] !== b[1] || b[1] <= h.y || b[1] > ym) continue;
+      var until = pl.P[Math.min(i + 2, pl.P.length - 1)][1];
+      var nextTap = taps.find(function (t) { return t.y > b[1]; });
+      if (nextTap) until = Math.min(until, nextTap.y);
+      var span = Math.min(72, (until - b[1]) / 2, pl.s[i] - pl.s[i - 1]);
+      if (span > 0) n.turns.push({ y: b[1], start: pl.s[i - 1], end: pl.s[i], span: span });
+    }
     n.main = Wire(svg, pl);
     taps.forEach(function (t) { var s = at(pl, t.pts[0][0], t.pts[0][1]);
       n.vias.push({ el: via(svg, t.v[0], t.v[1], 7), s: s + (wide ? 0 : Math.hypot(t.v[0] - t.pts[0][0], t.v[1] - t.pts[0][1])) });
-      n.branches.push({ wire: Wire(svg, poly(t.pts, 0), 'uww-tap'), s: s, f: 0 }); });
+      n.branches.push({ wire: Wire(svg, poly(t.pts, 0), 'uww-tap'), project: true, s: s, f: 0 }); });
     labels().forEach(function (lab) { var t = textRect(lab); n.loads.push({ el: lab, s: sAtY(pl, (t.t + t.b) / 2, n.descend) }); });
     /* elements tapped off the trunk (data-net-tap) light when the trunk's edge passes them */
     [].forEach.call(document.querySelectorAll('[data-net-tap]'), function (e) { var t = rect(e); n.loads.push({ el: e, s: sAtY(pl, (t.t + t.b) / 2, n.descend) }); });
@@ -232,14 +247,37 @@
     if (MODE === 'rail') return net.pl.L + E;
     // Track the viewport midpoint in document coordinates.
     var view = window.visualViewport;
-    var y = view ? view.pageTop + view.height / 2 : scrollY + innerHeight / 2;
-    return y >= net.endY ? net.pl.L + E : sAtY(net.pl, y, net.descend);
+    var top = view ? view.pageTop : scrollY;
+    var height = view ? view.height : innerHeight;
+    var y = top + height / 2;
+    // On short screens, cover the gap to Join Us over the last half-screen of scrolling.
+    var remaining = root.scrollHeight - top - height;
+    var gap = net.endY - (root.scrollHeight - height / 2);
+    if (remaining <= 1) return net.pl.L + E;
+    if (gap > 0 && remaining < height / 2) y += gap * (1 - remaining / (height / 2));
+    if (y >= net.endY) return net.pl.L + E;
+    if (net.turns) {
+      for (var turn of net.turns) {
+        var dy = y - turn.y;
+        if (dy < 0) break;
+        if (dy <= turn.span) return turn.start + (turn.end - turn.start) * dy / turn.span;
+        if (dy < 2 * turn.span) {
+          y = turn.y + 2 * (dy - turn.span);
+          break;
+        }
+      }
+    }
+    return sAtY(net.pl, y, net.descend);
   }
   function apply(dt) {
     net.main.set(front);
     net.branches.forEach(function (b) {
-      if (front < b.s) b.f = 0;
-      else b.f = settled ? b.wire.pl.L + E : Math.min(b.wire.pl.L + E, b.f + V * dt);
+      var end = b.wire.pl.L + E;
+      b.target = front >= b.s ? end : 0;
+      // Let the trailing fade clear the endpoint so the whole tap becomes solid.
+      if (b.project) b.f = b.target = Math.max(0, Math.min(end, front - b.s));
+      else if (settled || !b.target) b.f = b.target;
+      else b.f = Math.min(b.target, b.f + V * dt);
       b.wire.set(b.f); if (b.load) b.load.classList.toggle('uww-lit', b.f >= b.wire.pl.L);
     });
     net.vias.forEach(function (v) { v.el.classList.toggle('uww-lit', front >= v.s); });
@@ -267,7 +305,7 @@
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     front = readTarget();
     apply(dt);
-    if (net.branches.some(function (b) { return front >= b.s && b.f < b.wire.pl.L + E; })) {
+    if (net.branches.some(function (b) { return b.f !== b.target; })) {
       requestAnimationFrame(tick);
     } else { live = false; last = 0; }
   }
