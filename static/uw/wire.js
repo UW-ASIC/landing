@@ -130,7 +130,7 @@
   function buildTrace(g) {
     var gx = gutterX(g), h = headerRoute(g, gx), jc = rect(joinCard()), c = g.P * 0.2;
     var yb = jc.t + 1, pts = h.pts.concat([[gx, h.y], [gx, yb], [jc.l + 3, yb], [jc.r - 3, yb]]);
-    var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], descend: at(pl, gx, h.y) };
+    var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], endY: yb, descend: at(pl, gx, h.y) };
     n.main = Wire(svg, pl);
     labels().forEach(function (lab) {
       var t = textRect(lab), y = (t.t + t.b) / 2, s = sAtY(pl, y, n.descend);
@@ -175,7 +175,7 @@
         pts.push([pts[pts.length - 1][0], ym], [gx, ym], [gx, yx], [xm, yx], [xm, yb]);
       } else pts.push([pts[pts.length - 1][0], ym], [xm, ym], [xm, yb]);
     } else { xm = null; pts.push([gx, pts[pts.length - 1][1]], [gx, yb], [jc.l + 3, yb]); }
-    var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], descend: at(pl, gx, h.y) };
+    var pl = poly(pts, c), n = { pl: pl, branches: [], vias: [], loads: [], endY: yb, descend: at(pl, gx, h.y) };
     n.main = Wire(svg, pl);
     taps.forEach(function (t) { var s = at(pl, t.pts[0][0], t.pts[0][1]);
       n.vias.push({ el: via(svg, t.v[0], t.v[1], 7), s: s + (wide ? 0 : Math.hypot(t.v[0] - t.pts[0][0], t.v[1] - t.pts[0][1])) });
@@ -226,19 +226,20 @@
   }
 
   /* ---------- drive ---------- */
-  var front = 0, target = 0, t0 = null, last = 0, live = false, settled = RM.matches;
+  var front = 0, last = 0, live = false, settled = RM.matches;
   function readTarget() {
     if (!net) return 0;
     if (MODE === 'rail') return net.pl.L + E;
-    var y = scrollY + innerHeight * 0.62;
-    if (scrollY >= root.scrollHeight - innerHeight - 4) return net.pl.L + E;
-    return sAtY(net.pl, y, net.descend);
+    // Track the viewport midpoint in document coordinates.
+    var view = window.visualViewport;
+    var y = view ? view.pageTop + view.height / 2 : scrollY + innerHeight / 2;
+    return y >= net.endY ? net.pl.L + E : sAtY(net.pl, y, net.descend);
   }
   function apply(dt) {
-    if (settled) front = 1e9;
     net.main.set(front);
     net.branches.forEach(function (b) {
-      if (front >= b.s) b.f = settled ? 1e9 : b.f + V * dt;
+      if (front < b.s) b.f = 0;
+      else b.f = settled ? b.wire.pl.L + E : Math.min(b.wire.pl.L + E, b.f + V * dt);
       b.wire.set(b.f); if (b.load) b.load.classList.toggle('uww-lit', b.f >= b.wire.pl.L);
     });
     net.vias.forEach(function (v) { v.el.classList.toggle('uww-lit', front >= v.s); });
@@ -254,15 +255,21 @@
       rail.m.forEach(function (m) { var y = top + m.p * len; m.el.setAttribute('y', (y - 3.5).toFixed(2)); m.el.classList.toggle('uww-lit', on && p >= m.p - 0.002); });
     }
   }
+  // Sync the trunk immediately, including the first scroll and restored positions.
+  // Only the side branches need animation frames.
+  function sync() {
+    if (!net) return;
+    front = readTarget();
+    apply(0);
+    kick();
+  }
   function tick(now) {
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    if (t0 !== null && now >= t0) {
-      if (!window.__noscroll) target = Math.max(target, readTarget());
-      if (front < target) { var gap = target - front; front += Math.max(V, gap / 0.16) * dt; if (front > target) front = target; }
-    }
+    front = readTarget();
     apply(dt);
-    var busy = front < target || net.branches.some(function (b) { return front >= b.s && b.f < b.wire.pl.L + E; });
-    if (busy || (t0 !== null && now < t0)) requestAnimationFrame(tick); else { live = false; last = 0; }
+    if (net.branches.some(function (b) { return front >= b.s && b.f < b.wire.pl.L + E; })) {
+      requestAnimationFrame(tick);
+    } else { live = false; last = 0; }
   }
   function kick() { if (!live && net) { live = true; requestAnimationFrame(tick); } }
 
@@ -276,26 +283,24 @@
     if (keep) net.branches.forEach(function (b, i) { b.f = keep.b[i] || 0; });
     if (MODE !== 'rail' || !net.blocked) { var st = stubTop(), pw = Math.max(8, Math.min(14, st.w * 0.75));
       net.vias.unshift({ el: el('rect', { x: (st.x - pw / 2).toFixed(2), y: (st.y - pw / 2).toFixed(2), width: pw.toFixed(2), height: pw.toFixed(2), rx: 1.5, 'class': 'uww-via uww-pad' }, svg), s: 0.5 }); }
-    apply(0); kick();
+    sync();
   }
   var pend = false;
   function rebuild() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; build(); }); }
 
   function start() {
     build();
-    /* the gate resolves to 1 when the header's XOR lights; its output edge leaves the stub a gate delay later */
-    var xr = hdr.querySelector('.xr'), an = xr && xr.getAnimations ? xr.getAnimations() : [];
-    /* the conductor shows up just before the gate resolves, so it never sits on top of the netlist animation */
-    if (!settled && an.length) { root.classList.add('uww-pre'); setTimeout(function () { root.classList.remove('uww-pre'); }, 1900); }
-    if (settled || !an.length) { t0 = performance.now(); }
-    else an[0].finished.then(function () { t0 = performance.now() - 250; rebuild(); kick(); });
     addEventListener('load', rebuild);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
-    addEventListener('scroll', kick, { passive: true });
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('pageshow', sync);
+    if (window.visualViewport) {
+      visualViewport.addEventListener('scroll', sync, { passive: true });
+      visualViewport.addEventListener('resize', sync);
+    }
     addEventListener('resize', rebuild);
     new ResizeObserver(rebuild).observe(document.body);
     RM.addEventListener && RM.addEventListener('change', function (e) { settled = e.matches; kick(); });
-    kick();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
