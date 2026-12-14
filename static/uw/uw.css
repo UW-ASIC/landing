@@ -26,31 +26,49 @@
 .uw .st.earlier i{background:var(--dim)}
 
 /* ---------- project rows (home + /projects/) ---------- */
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(36px,5vw,56px) 0;border-top:1px solid #222}
-@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr)}.row-vis{order:-1}}
-.row-label{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-.row-label .mono{font-size:14px;color:var(--muted);letter-spacing:.04em}
-.row h3{font-size:clamp(34px,4vw,46px)}
-.row h3 a{text-decoration:none}.row h3 a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--red)}
-.row-sub{margin:8px 0 0;font-size:19px;color:#E4E4E4;line-height:1.35}
-.row-desc{margin:14px 0 0;color:#B8B8B8;max-width:58ch}
-.row-meta{margin:14px 0 0;color:var(--muted);font-size:15px}
-.row-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,64px);align-items:center;padding:clamp(44px,6vw,72px) 0;border-top:1px solid #1F1F1F}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.row.flip .row-vis{order:-1}
+@media (max-width:860px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row-vis,.row.flip .row-vis{order:-1}}
+.row-label{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.row-n{font-size:14px;font-weight:500;color:var(--red);letter-spacing:.06em}
+.row .st{font-size:13px;color:#CFCFCF;padding:4px 10px 4px 9px;border:1px solid #2E2E2E;border-radius:999px;background:#151515}
+.row h3{font-size:clamp(38px,4.4vw,54px);letter-spacing:-.005em}
+.row h3 a{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.row h3 a:hover{background-size:100% 2px}
+.row-sub{margin:10px 0 0;font-size:20px;color:#EDEDED;line-height:1.3;max-width:34ch}
+.row-desc{margin:14px 0 0;color:#A9A9A9;max-width:56ch;font-size:16px}
+.row-facts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.6fr);margin:20px 0 0;border-top:1px solid #262626;border-bottom:1px solid #262626}
+.row-facts div{padding:10px 14px 10px 0;margin-right:14px;border-right:1px solid #262626}
+.row-facts div:last-child{border-right:0;margin-right:0}
+.row-facts dt{font:500 11.5px 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+.row-facts dd{margin:0;font-size:15px;font-weight:500;color:#E4E4E4}
+.row-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px}
 .row-links a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 .row-links a:first-child{color:var(--red)}
 .row-links a:hover{text-decoration:underline;text-underline-offset:4px}
-.row-vis{position:relative;display:block;height:clamp(240px,32vw,440px);background:#F4F4F0;border:1px solid #262626;border-radius:3px;overflow:hidden}
-.row-vis.dark{background:#0B0B0B}
-.row-vis img{display:block;width:100%;height:100%;object-fit:contain;padding:clamp(10px,1.6vw,20px)}
-.row-vis.dark img{object-fit:cover;padding:0}
-.row-cap{position:absolute;left:10px;bottom:10px;font-size:12px;color:#DADADA;background:rgba(14,14,14,.82);padding:4px 8px;border-radius:2px}
+/* the work: a dark plate on the die grid; light diagrams sit on it as a printed sheet */
+.row-vis{position:relative;display:flex;flex-direction:column;background:#101010;border:1px solid #262626;border-radius:4px;
+  background-image:radial-gradient(circle,#232323 1px,transparent 1.3px);background-size:18px 18px;text-decoration:none;transition:border-color .25s}
+.row-frame{display:block;height:clamp(240px,31vw,430px);overflow:hidden}
+.row-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.row-vis.sheet .row-frame{padding:clamp(16px,2.4vw,30px)}
+.row-vis.sheet img{object-fit:contain;background:#F4F4F0;border-radius:2px;box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);padding:clamp(8px,1.2vw,14px)}
+.row-read{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid #222;background:#0C0C0C;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.row-read span:first-child{color:#CFCFCF}
+.tick{position:absolute;width:10px;height:10px;border-color:#5A5A5A;border-style:solid;pointer-events:none;transition:border-color .25s}
+.tick.tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.tick.tr{right:-1px;top:-1px;border-width:2px 2px 0 0}
+.tick.bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px}.tick.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.row-vis:hover{border-color:#3A3A3A}.row-vis:hover .tick{border-color:var(--red)}
+.row-vis:hover .row-frame img{transform:scale(1.025)}
+@media (prefers-reduced-motion:reduce){.row-frame img,.row h3 a,.tick{transition:none}.row-vis:hover .row-frame img{transform:none}}
 .uw-projects .more{margin:8px 0 0;padding-top:24px;border-top:1px solid #222}
 .uw-projects .more a{font-weight:600;text-decoration:none;font-size:18px}.uw-projects .more a:hover{color:var(--red)}
 
 /* ---------- projects section (home) ---------- */
 .uw-projects{padding:clamp(64px,9vw,104px) 0 clamp(56px,8vw,96px);border-top:1px solid #1C1C1C}
 .uw-projects .head{margin-bottom:28px}
-.uw-projects h2,.list-head h1{font-size:clamp(38px,5vw,52px)}
+.uw-projects h2,.list-head h1{font-size:clamp(44px,6vw,68px)}
 .uw .lede{color:#CFCFCF;max-width:60ch;margin:10px 0 0;font-size:18px}
 .list-head{padding:clamp(24px,5vw,48px) 0 32px}
 
