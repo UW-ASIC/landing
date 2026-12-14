@@ -14,11 +14,16 @@
 #       linkedin: ""
 # Leave a field empty ("") to hide it. An empty name shows as "Name TBA".
 
+# Shown under "Directors". `role` defaults to "Director"; set it for other roles in this group.
 directors:
   - name: ""
     github: ""
     linkedin: ""
   - name: ""
+    github: ""
+    linkedin: ""
+  - name: ""
+    role: "Head of Operations"
     github: ""
     linkedin: ""
 
