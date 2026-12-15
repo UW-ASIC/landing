@@ -6,7 +6,7 @@
     </button>
     <div class="links" id="nav-links">
       <a href="{{ site.Home.RelPermalink }}#about">About</a>
-      <a href="{{ if .IsHome }}#projects{{ else }}{{ (site.GetPage "/projects").RelPermalink }}{{ end }}">Projects</a>
+      <a href="{{ site.Home.RelPermalink }}#projects">Projects</a>
       <a href="{{ site.Home.RelPermalink }}#team">Team</a>
       <a href="{{ site.Home.RelPermalink }}#sponsors">Sponsorship</a>
       <a href="{{ site.Home.RelPermalink }}#join-us">Join</a>

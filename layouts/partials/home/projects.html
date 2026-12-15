@@ -1,4 +1,3 @@
-{{- /* UWASIC projects, after uwhpc.com: the work leads, the format just backs it. Home shows projects with featured: true. */ -}}
 {{ $sec := site.GetPage "/projects" }}
 <div class="uw uw-projects">
   <div class="wrap">
@@ -7,7 +6,6 @@
       <h2>Our digital and analog project portfolio</h2>
       <p class="lede">Our past tapeouts and FPGA systems, and the latest work in progress.</p>
     </div>
-    {{ partial "uw/groups.html" (dict "pages" (where $sec.Pages.ByWeight "Params.featured" true)) }}
-    <p class="more"><a href="{{ $sec.RelPermalink }}">Read more on all {{ len $sec.Pages }} projects <span aria-hidden="true">→</span></a></p>
+    {{ partial "uw/groups.html" (dict "pages" $sec.Pages.ByWeight) }}
   </div>
 </div>

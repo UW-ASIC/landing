@@ -1,15 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head>{{ partial "uw/head.html" . }}</head>
-<body class="uw" style="margin:0">
-{{ partial "uw/nav.html" . }}
-<div class="wrap">
-<header class="list-head">
-  <h1>Projects</h1>
-  <p class="lede">Our past tapeouts and FPGA systems, and the latest work in progress.</p>
-</header>
-{{ partial "uw/groups.html" (dict "pages" .Pages.ByWeight) }}
-</div>
-{{ partial "uw/foot.html" . }}
-</body>
+<head>
+  <meta charset="utf-8">
+  <title>Projects | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ site.Home.Permalink }}#projects">
+  <meta http-equiv="refresh" content="0; url={{ site.Home.RelPermalink }}#projects">
+</head>
+<body><a href="{{ site.Home.RelPermalink }}#projects">View projects</a></body>
 </html>

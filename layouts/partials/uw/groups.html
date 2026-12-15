@@ -4,9 +4,8 @@
 {{- if $ps }}
 <section class="pgroup pgroup-{{ $g.k }}" aria-labelledby="pg-{{ $g.k }}">
   <div class="pgroup-head"><h3 id="pg-{{ $g.k }}">{{ $g.t }}</h3><span class="pgroup-n mono">{{ len $ps }} {{ if eq (len $ps) 1 }}project{{ else }}projects{{ end }}</span><p>{{ $g.s }}</p></div>
-  {{- $all := where (site.GetPage "/projects").Pages.ByWeight "Params.category" $g.k -}}
-  {{- range $i, $p := $ps }}{{ $k := 0 }}{{ range $j, $q := $all }}{{ if eq $q.RelPermalink $p.RelPermalink }}{{ $k = add $j 1 }}{{ end }}{{ end }}
-  {{- partial "uw/row.html" (dict "p" $p "code" (printf "%s%02d" (cond (eq $g.k "digital") "D" "A") $k) "flip" (eq (mod $i 2) 1)) }}{{ end }}
+  {{- range $i, $p := $ps }}
+  {{- partial "uw/row.html" (dict "p" $p "code" (printf "%s%02d" (cond (eq $g.k "digital") "D" "A") (add $i 1)) "flip" (eq (mod $i 2) 1)) }}{{ end }}
 </section>
 {{- end }}
 {{- end -}}

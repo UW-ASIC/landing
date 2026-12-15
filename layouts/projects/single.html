@@ -7,7 +7,7 @@
 <a id="uw-base" href="{{ "/" | relURL }}" hidden tabindex="-1"></a>
 {{ partial "uw/nav.html" . }}
 <div class="wrap">
-<a class="ds-back" href="{{ (site.GetPage "/projects").RelPermalink }}"><span aria-hidden="true">←</span> All projects</a>
+<a class="ds-back" href="{{ site.Home.RelPermalink }}#projects"><span aria-hidden="true">←</span> All projects</a>
 
 <article class="ds">
   <div class="ds-title">
@@ -141,7 +141,7 @@
   {{ end }}
 
   <nav class="ds-end" aria-label="More">
-    <a class="btn btn-ghost" href="{{ (site.GetPage "/projects").RelPermalink }}"><span aria-hidden="true">←</span> See all projects</a>
+    <a class="btn btn-ghost" href="{{ site.Home.RelPermalink }}#projects"><span aria-hidden="true">←</span> See all projects</a>
     <a class="btn btn-ghost" href="{{ "/" | relURL }}">Back to main page</a>
   </nav>
 </article>

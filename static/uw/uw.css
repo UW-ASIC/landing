@@ -109,8 +109,6 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
   .row .bus-via{top:-4px}
   .row.flip .bus{--x:28px}.uw-projects .pgroup:last-of-type .row:last-of-type .bus .bus-pin{display:none}}
 @media (prefers-reduced-motion:reduce){.row-frame img,.row h3 a,.row-vis,.bus i{transition:none}.row-vis:hover .row-frame img{transform:none}}
-.uw-projects .more{margin:8px 0 0;padding-top:24px;border-top:1px solid #222}
-.uw-projects .more a{font-weight:600;text-decoration:none;font-size:18px}.uw-projects .more a:hover{color:var(--red)}
 
 /* ---------- intro (home) ---------- */
 .uw-about{padding:clamp(72px,10vw,128px) 0 clamp(48px,6vw,72px)}
@@ -130,11 +128,11 @@ body.page-wrapper,body.uw{background-color:#0E0E0E!important;background-image:ur
 
 /* ---------- projects section (home) ---------- */
 .uw-projects{padding:clamp(64px,9vw,104px) 0 clamp(56px,8vw,96px);border-top:1px solid #1C1C1C}
+.uw-projects .wrap{border-bottom:1px solid #222}
 .uw-projects .head{margin-bottom:28px}
-.uw-projects h2,.uw-team h2,.list-head h1{font-size:clamp(44px,6vw,68px)}
+.uw-projects h2,.uw-team h2{font-size:clamp(44px,6vw,68px)}
 .page-wrapper .lede{max-width:60ch}
 .uw .lede{color:#CFCFCF;margin:10px 0 0;font-size:18px}
-.list-head{padding:clamp(24px,5vw,48px) 0 32px}
 
 /* ---------- section labels ---------- */
 .uw .sec-lab{font:500 13px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
@@ -369,4 +367,7 @@ html.uwz-open{overflow:hidden}
 .ds-info2 dd{margin:0;color:#E6E6E6;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 .ds-info2 .pl a{width:28px;height:28px}
 .ds-desc{font-size:18px;line-height:1.6;color:#D6D6D6;margin:0}
-.ds-end{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:56px 0 8px;padding-top:24px;border-top:1px solid #262626}
+.ds-end{display:grid;grid-template-columns:repeat(2,minmax(0,190px));justify-content:center;gap:12px;
+  margin-top:22px;padding:24px clamp(18px,3vw,28px);border-top:1px solid #262626}
+.ds-end .btn{justify-content:center;text-align:center}
+@media(max-width:500px){.ds-end{grid-template-columns:minmax(0,300px)}}
