@@ -126,7 +126,8 @@ function parseBlend(s0) {
 parseBlend = memoize(parseBlend);
 
 function compileShader(gl, code, type, program) {
-    code = '#version 300 es\n'+code;
+    const buffers = gl.getParameter(gl.MAX_DRAW_BUFFERS);
+    code = '#version 300 es\n#define SWISSGL_DRAW_BUFFERS '+buffers+'\n'+code;
     const shader = gl.createShader(type);
     gl.shaderSource(shader, code);
     gl.compileShader(shader);
@@ -194,10 +195,18 @@ precision highp usampler2D;
     layout(location = 1) out vec4 FOut1;
     layout(location = 2) out vec4 FOut2;
     layout(location = 3) out vec4 FOut3;
+    #if SWISSGL_DRAW_BUFFERS > 4
     layout(location = 4) out vec4 FOut4;
+    #endif
+    #if SWISSGL_DRAW_BUFFERS > 5
     layout(location = 5) out vec4 FOut5;
+    #endif
+    #if SWISSGL_DRAW_BUFFERS > 6
     layout(location = 6) out vec4 FOut6;
+    #endif
+    #if SWISSGL_DRAW_BUFFERS > 7
     layout(location = 7) out vec4 FOut7;
+    #endif
     ivec2 I;
 #endif
 flat varying ivec3 ID;

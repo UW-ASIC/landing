@@ -8,3 +8,14 @@ Run `hugo server` for a local preview or `hugo --minify` to build into `public/`
 - Edit directors and advisors in `data/team.yaml` and project leads in each project's front matter.
 - Configure contact links in `config/_default/params.yaml`.
 - Shared styles and scripts live in `static/uw/`.
+
+## Dino simulator
+
+Choose a saved cycle and press Skip to jump directly to that position. The 11
+checkpoints span 0 through 100 million cycles in 10-million increments. Selecting
+0 restores the initial circuit and screen. Playback resumes at the selected speed.
+
+Run `node scripts/generate-dino-checkpoints.cjs` with Node.js 22 to regenerate
+`static/dino-checkpoints/` after changing the circuit, simulator logic or WebAssembly.
+The generator is only needed when updating snapshots. Hugo serves them as static files.
+Snapshots assume the demo’s fixed input sequence.

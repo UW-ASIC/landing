@@ -1,5 +1,5 @@
 // resolve gates.wasm next to this script, so the simulator works from any page
-const SIM_BASE = (document.currentScript && document.currentScript.src) || location.href;
+const SIM_BASE = typeof document !== 'undefined' && (document.currentScript?.src || location.href);
 function prepareWASM(instance) {
     const type2class = {
         uint8_t: Uint8Array,
@@ -50,6 +50,9 @@ const PAD = 48;
 const W = 640+PAD*2, H = 480+PAD*2;
 
 class VGASimulator {
+    static checkpointInterval = 10_000_000;
+    static lastCheckpoint = 100_000_000;
+
     static async init(glsl) {
         const wasm = await WebAssembly.instantiateStreaming(fetch(new URL('gates.wasm', SIM_BASE)));
         return new VGASimulator(glsl, wasm);
@@ -73,14 +76,16 @@ class VGASimulator {
     load_circuit(json) {
         this.pins = json.pins;
         this.bbox = json.bbox;
-        this.geom  = {
+        const glsl = this.glsl;
+        this.geom = glsl && {
             rects: array2tex(glsl, json.wire_rects, 'rgba32f', 'rects'),
             infos: array2tex(glsl, json.wire_infos, 'rg32i', 'infos'),
         };
         this.out_wires = Array(8).fill(1).map((_,i)=>this.pins[`uo_out[${i}]`]);
 
         this.screen_row = new Uint8Array(W*4);
-        this.screen = glsl({}, {size:[W,H], tag:'screen'});
+        if (!glsl) this.pixels = new Uint8Array(W*H*4);
+        this.screen = glsl && glsl({}, {size:[W,H], tag:'screen'});
 
         this.ray = [44, 33];
         this.tick = 0;
@@ -99,10 +104,7 @@ class VGASimulator {
         }
         this.main.state.fill(0);
         while (this.main.update_all());
-        // console.time('bench');
-        // for (let i=0; i<100_000; ++i) while(!this.step());
-        // console.timeEnd('bench');
-    }    
+    }
 
     sync_row() {
         const {glsl, ray} = this;
@@ -112,7 +114,7 @@ class VGASimulator {
             FP:`row(UV)`}, this.screen);
     }
 
-    step(rowCallback=()=>{}) {
+    step(rowCallback) {
         const {main, tick, pins, screen_row} = this;
         const clk = tick&1;
         const rst_n = (tick>9) & 1; // ???
@@ -122,7 +124,7 @@ class VGASimulator {
         const prev_vsync = S[vsync];
         main.set_signal(pins.clk, clk);
         main.set_signal(pins.rst_n, rst_n);
-        const cycleDone = main.run_wave()==0;
+        const cycleDone = main.run_wave() === 0;
         this.tick += cycleDone;
 
         let [x, y] = this.ray;
@@ -137,7 +139,8 @@ class VGASimulator {
         }
         if (prev_hsync && S[hsync]==0) {
             x = 0;
-            this.sync_row();
+            if (this.glsl) this.sync_row();
+            else if (y < H) this.pixels.set(screen_row, y * W * 4);
             this.screen_row.fill(0);
             y += 1;
             if (rowCallback) rowCallback(y-33);
@@ -148,6 +151,41 @@ class VGASimulator {
         }
         this.ray = [x, y];
         return cycleDone;
+    }
+
+    async restoreCheckpoint(cycles) {
+        const {checkpointInterval, lastCheckpoint} = VGASimulator;
+        if (!Number.isInteger(cycles) || cycles < 0 || cycles > lastCheckpoint ||
+            cycles % checkpointInterval !== 0) {
+            throw new RangeError('Select a saved checkpoint.');
+        }
+        const url = new URL('dino-checkpoints/' + cycles / 1_000_000 + 'm.bin', SIM_BASE);
+        url.searchParams.set('v', this.checkpointVersion);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Checkpoint unavailable.');
+        const file = await response.blob();
+        if (await file.slice(0, 128).text() !== this.checkpointVersion) {
+            throw new Error('Checkpoint does not match this circuit.');
+        }
+        const stream = file.slice(128).stream().pipeThrough(new DecompressionStream('deflate'));
+        const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+        const {state, queue_end, is_queued} = this.main;
+        const rowStart = 12 + state.length;
+        const screenStart = rowStart + this.screen_row.length;
+        const info = new DataView(bytes.buffer);
+        if (bytes.length !== screenStart + W * H * 4 || info.getUint32(0, true) !== cycles * 2) {
+            throw new Error('Invalid checkpoint.');
+        }
+
+        // Discard the live wave only after the entire snapshot has been verified.
+        queue_end.fill(0);
+        is_queued.fill(0);
+        state.set(bytes.subarray(12, rowStart));
+        this.screen_row.set(bytes.subarray(rowStart, screenStart));
+        this.screen.update([W, H], bytes.subarray(screenStart));
+        this.ray = [info.getUint32(4, true), info.getUint32(8, true)];
+        this.tick = cycles * 2;
+        this.main.cooldown(0);
     }
 
     draw_circuit(speed) {
@@ -199,3 +237,6 @@ class VGASimulator {
             FP:`exp(-dot(XY,XY)*2.0)*vec4(0.9,0.9,0.3,1.0)`}); 
     }
 }
+
+// The offline checkpoint generator runs the same circuit without WebGL.
+if (typeof module !== 'undefined') module.exports = VGASimulator;

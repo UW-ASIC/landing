@@ -241,7 +241,15 @@ html{--nav-height:88px;scroll-padding-top:var(--nav-height)}
 .sim canvas{display:block;width:100%;height:auto;aspect-ratio:1344/699}
 .sim .bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 16px;background:#111;font-size:15px;color:#CFCFCF}
 .sim select,.sim input{font:inherit;font-size:16px;color:var(--ink);background:#1A1A1A;border:1px solid #3A3A3A;border-radius:4px;min-height:40px;padding:0 8px}
-.sim input[type=range]{accent-color:var(--red);padding:0}
+.sim select{padding-bottom:2px}
+.sim .sim-skip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.sim .bar label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;line-height:1.25}
+.sim #speed_display{width:2.25em;text-align:center;font-variant-numeric:tabular-nums}
+.sim .sim-skip output:empty{display:none}
+.sim .sim-skip button{font-family:inherit;cursor:pointer;border:0}
+.sim .sim-skip button:disabled{opacity:.55;cursor:wait}
+.sim .sim-skip output{font-variant-numeric:tabular-nums}
+.sim input[type=range]{accent-color:var(--red);padding:0;margin:0}
 
 
 
