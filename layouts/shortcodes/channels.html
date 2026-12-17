@@ -1,0 +1,8 @@
+{{- /* Contact channels from params.uwasic; empty ones are skipped */ -}}
+{{- $s := site.Params.uwasic.social -}}{{- $e := site.Params.uwasic.email -}}
+<ul class="ch" role="list">
+  {{- with $e }}<li><span class="mono">Email</span><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+  {{- with $s.discord }}<li><span class="mono">Discord</span><a href="{{ . }}" rel="noopener">{{ replace . "https://" "" }}</a></li>{{ end }}
+  {{- with $s.github }}<li><span class="mono">GitHub</span><a href="{{ . }}" rel="noopener">{{ replace . "https://" "" }}</a></li>{{ end }}
+  {{- with $s.linkedin }}<li><span class="mono">LinkedIn</span><a href="{{ . }}" rel="noopener">{{ replace . "https://www." "" }}</a></li>{{ end }}
+</ul>

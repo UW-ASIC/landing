@@ -1,0 +1,9 @@
+{{- /* Sponsor logos from data/sponsors.yaml; placeholder slots while it's empty */ -}}
+{{- $l := (hugo.Data.sponsors | default dict).logos | default slice -}}
+<ul class="sp-logos-row{{ if not $l }} empty{{ end }}" role="list">
+  {{- range $l }}
+  <li>{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}<img src="{{ .logo | relURL }}" alt="{{ .name }}" loading="lazy">{{ if .url }}</a>{{ end }}</li>
+  {{- else }}
+  {{- range seq 4 }}<li class="slot"><span>Sponsor logo</span></li>{{ end }}
+  {{- end }}
+</ul>

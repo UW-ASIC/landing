@@ -128,7 +128,7 @@
   /* ---------- the net for each mode ---------- */
   var svg, net = null;   /* net: { main: Wire, branches: [{wire, s, f, end}], vias: [{el, s}], loads: [{el, s}], target(), end } */
   function labels() { return [].slice.call(document.querySelectorAll('.page-body .sec-lab')); }
-  function joinCard() { return document.querySelector('.uw-join .join-card'); }
+  function joinCard() { return document.querySelector('[data-net-end]') || document.querySelector('.uw-join .join-card'); }
 
   function buildTrace(g) {
     var gx = gutterX(g), h = headerRoute(g, gx), jc = rect(joinCard()), c = g.P * 0.2;
@@ -166,10 +166,9 @@
       });
       pts.push([pts[pts.length - 1][0], rect(rows[rows.length - 1]).b - 0.5]);
     });
-    var sp = document.querySelector('.uw-sponsors .sp-pair'), cards = sp ? sp.querySelectorAll('.sp-card') : [];
     var jc = rect(joinCard()), yb = jc.t + 1, xm;
-    if (wide && cards.length === 2) {   /* down the gap between the two cards, into the middle of the Join card's top rule */
-      var a = rect(cards[0]), b = rect(cards[1]); xm = (a.r + b.l) / 2;
+    if (wide) {   /* down into the middle of the last card's top rule */
+      xm = Math.round((jc.l + jc.r) / 2);
       var ym = rect(document.querySelector('.uw-projects .wrap')).b - 0.5;
       var tm = document.querySelector('.uw-team[data-net="margin"]');
       if (tm) {   /* the team section keeps its own space: the net passes it in the left street, then crosses over */

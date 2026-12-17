@@ -1,6 +1,27 @@
+{{- $s := site.Params.uwasic.social -}}{{- $e := site.Params.uwasic.email -}}
 <footer class="uw uw-foot">
-  <div class="wrap">
-    <span>© {{ now.Year }} UWASIC · University of Waterloo</span>
-    <span class="uw-foot-r"><a href="mailto:{{ site.Params.uwasic.email }}">{{ site.Params.uwasic.email }}</a>{{ partial "uw/social.html" . }}</span>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="home" href="{{ site.Home.RelPermalink }}" aria-label="UWASIC home">{{ partial "uw/die.html" . }}{{ partial "uw/wordtext.html" . }}</a>
+      <p>Student FPGA and ASIC Design Team<br>University of Waterloo</p>
+    </div>
+    <nav class="foot-col" aria-label="Shortcuts">
+      <p class="foot-h mono">Shortcuts</p>
+      <a href="{{ (site.GetPage "/about").RelPermalink }}">About Us</a>
+      <a href="{{ (site.GetPage "/projects").RelPermalink }}">Projects</a>
+      <a href="{{ site.Home.RelPermalink }}#team">The team</a>
+      <a href="{{ (site.GetPage "/join").RelPermalink }}">Join the Team</a>
+      <a href="{{ (site.GetPage "/sponsors").RelPermalink }}">Sponsors</a>
+      <a href="{{ (site.GetPage "/contact").RelPermalink }}">Contact</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h mono">Links</p>
+      {{- with $s.github }}<a href="{{ . }}" rel="noopener">GitHub</a>{{ end }}
+      {{- with $s.linkedin }}<a href="{{ . }}" rel="noopener">LinkedIn</a>{{ end }}
+      {{- with $s.discord }}<a href="{{ . }}" rel="noopener">Discord</a>{{ end }}
+      {{- with $e }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    </div>
+    {{ partial "uw/discord.html" (dict "cls" "foot-qr") }}
   </div>
+  <div class="wrap foot-base"><span>© {{ now.Year }} UWASIC · University of Waterloo</span>{{ partial "uw/social.html" . }}</div>
 </footer>

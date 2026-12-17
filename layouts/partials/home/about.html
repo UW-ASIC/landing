@@ -1,6 +1,7 @@
-{{- /* UWASIC intro: one statement, a short paragraph, a few hard facts (all from the sponsorship package) */ -}}
+{{- /* UWASIC intro: one statement, a short paragraph, and the metrics bar (data/metrics.yaml) */ -}}
 <div class="uw uw-about">
-  <div class="wrap about">
+  <div class="wrap">
+    <div class="about">
     <div class="about-lead">
       <p class="sec-lab">About</p>
       <h2><span class="nb">Student-designed chips,</span> from microarchitecture to bring-up.</h2>
@@ -8,11 +9,9 @@
     <div class="about-body">
       <p>UWASIC is the University of Waterloo's student chip design team. We run year-round ASIC and FPGA projects across digital and analog design, with research and architecture work before any RTL, then design, verification, integration and bring-up, all the way to taped-out silicon.</p>
       <p>Members range from undergrads to master's students. Project leads mentor newcomers through the full design cycle and train them on industry toolchains, so no prior chip design background is needed.</p>
-      <dl class="about-facts">
-        <div><dt>Active members</dt><dd>40+ <span>every term</span></dd></div>
-        <div><dt>Tapeouts</dt><dd>2 <span>via Tiny Tapeout</span></dd></div>
-        <div><dt>Projects</dt><dd>{{ len (site.GetPage "/projects").Pages }} <span>digital, analog and FPGA</span></dd></div>
-      </dl>
+      <a class="more-link" href="{{ (site.GetPage "/about").RelPermalink }}">More about us <span aria-hidden="true">→</span></a>
     </div>
+    </div>
+    {{ partial "uw/metrics.html" . }}
   </div>
 </div>

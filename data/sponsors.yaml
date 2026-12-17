@@ -1,0 +1,5 @@
+# "Our sponsors" logo strip (home page and the Sponsors page).
+# Put logo files in static/uw/sponsors/ (SVG or PNG on a transparent background works best). Example:
+#   - { name: "Company name", logo: "uw/sponsors/company.svg", url: "https://example.com" }
+# While this list is empty, the strip shows placeholder slots.
+logos: []

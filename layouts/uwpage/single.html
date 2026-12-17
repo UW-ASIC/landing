@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>{{ partial "uw/head.html" . }}</head>
+<body class="uw" style="margin:0">
+{{ partial "uw/nav.html" . }}
+<div class="wrap">
+<header class="list-head pg-head">
+  {{ with .Params.label }}<p class="sec-lab">{{ . }}</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+</header>
+<div class="pg-body">
+{{ .Content }}
+</div>
+</div>
+{{ partial "uw/foot.html" . }}
+</body>
+</html>

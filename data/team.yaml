@@ -28,7 +28,7 @@ directors:
     linkedin: ""
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
-# Shown under "External review" only once at least one name is filled in.
+# Shown under "Advisors" only once at least one name is filled in.
 advisors:
   - name: ""
     affil: ""          # e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"

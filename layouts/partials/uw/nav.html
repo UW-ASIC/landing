@@ -5,11 +5,12 @@
       <span></span><span></span><span></span>
     </button>
     <div class="links" id="nav-links">
-      <a href="{{ site.Home.RelPermalink }}#about">About</a>
-      <a href="{{ site.Home.RelPermalink }}#projects">Projects</a>
-      <a href="{{ site.Home.RelPermalink }}#team">Team</a>
-      <a href="{{ site.Home.RelPermalink }}#sponsors">Sponsorship</a>
-      <a href="{{ site.Home.RelPermalink }}#join-us">Join</a>
+      {{- $cur := .RelPermalink }}
+      {{- range slice (dict "t" "Home" "u" site.Home.RelPermalink) (dict "t" "About Us" "p" "/about") (dict "t" "Projects" "p" "/projects") (dict "t" "Join the Team" "p" "/join") (dict "t" "Sponsors" "p" "/sponsors") (dict "t" "Contact" "p" "/contact") }}
+      {{- $u := .u }}{{ with .p }}{{ $u = (site.GetPage .).RelPermalink }}{{ end }}
+      {{- $on := cond (eq $u site.Home.RelPermalink) (eq $cur $u) (hasPrefix $cur (strings.TrimSuffix ".html" $u)) }}
+      <a href="{{ $u }}"{{ if $on }} aria-current="page"{{ end }}>{{ .t }}</a>
+      {{- end }}
       {{ partial "uw/social.html" . }}
     </div>
   </div>
@@ -41,7 +42,7 @@
   }
   {{ end }}
   const toggle = nav.querySelector('.nav-toggle');
-  const mobile = matchMedia('(max-width: 900px)');
+  const mobile = matchMedia('(max-width: 960px)');
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const close = () => toggle.setAttribute('aria-expanded', 'false');
   toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
