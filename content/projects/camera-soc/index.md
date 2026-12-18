@@ -4,7 +4,7 @@ featured: true
 weight: 10
 mark: CAM-SOC
 tagline: A camera system with specialized hardware to minimize CPU overload
-summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsystem and image encoding on chip, with live display, photo capture to SD card and a gallery of previous shots.
+summary: "With custom ISP features and CPU systems design, this will end up packaged into a vintage early-2000s handheld camera, with features to capture media, store it in a gallery, and also open saved data from an SD card. More interesting details to come!"
 category: digital
 process_tag: "Winter 27 - Fall 27"
 concept: false
