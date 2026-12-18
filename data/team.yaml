@@ -23,8 +23,7 @@
 people:
   # Directors
   - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
-  - { name: "Matthew Chen", roles: [director, digital-lead], project: "tiny-tracer", degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
-  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "", email: "" }
+  - { name: "Matthew Chen", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
   - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/gerryjrchen/", email: "" }
   - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "" }
   - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/gusharov/", email: "" }
