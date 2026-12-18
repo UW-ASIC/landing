@@ -30,7 +30,8 @@
     <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}</span>
     <span class="row-read mono"><span>{{ $kind }}</span><span>{{ $p.Params.mark }}</span></span>
   </a>{{ else }}<div class="row-vis{{ if $sheet }} sheet{{ end }}">
-    <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}</span>
+    {{- $full := "" }}{{ with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $full = cond (gt .Width 2400) (.Resize "2400x webp q90") . }}{{ end }}{{ end }}
+    <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async"{{ with $full }} data-full="{{ .RelPermalink }}"{{ end }}>{{ end }}</span>
     <span class="row-read mono"><span>{{ $kind }}</span><span>{{ $p.Params.mark }}</span></span>
   </div>{{ end }}
   <span class="bus" aria-hidden="true">
