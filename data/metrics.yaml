@@ -1,8 +1,8 @@
 # Metrics bar (home page About section and the About Us page).
 # Leave a value empty ("") to show "—". Two are counted from the project pages when left empty:
-#   active_projects -> projects with status: in-progress
+#   total_projects  -> all project pages
 #   taped_out       -> projects with status: taped-out
 total_members: "100+"
 active_members: "40+"
-active_projects: ""
+total_projects: ""
 taped_out: ""

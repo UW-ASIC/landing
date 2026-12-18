@@ -1,10 +1,10 @@
 {{- /* Metrics bar: data/metrics.yaml; empty values show "—", two are counted from the project pages */ -}}
 {{- $m := hugo.Data.metrics | default dict -}}
 {{- $ps := (site.GetPage "/projects").Pages -}}
-{{- $act := $m.active_projects | default (string (len (where $ps "Params.status" "in-progress"))) -}}
+{{- $tot := $m.total_projects | default (string (len $ps)) -}}
 {{- $to := $m.taped_out | default (string (len (where $ps "Params.status" "taped-out"))) -}}
 <dl class="metrics">
-  {{- range slice (dict "k" "Total members" "v" $m.total_members) (dict "k" "Active semester members" "v" $m.active_members) (dict "k" "Active projects" "v" $act) (dict "k" "Taped-out chips" "v" $to) }}
+  {{- range slice (dict "k" "Total members" "v" $m.total_members) (dict "k" "Active semester members" "v" $m.active_members) (dict "k" "Total projects" "v" $tot) (dict "k" "Taped-out chips" "v" $to) }}
   <div><dt>{{ .k }}</dt><dd{{ if not .v }} class="tba"{{ end }}>{{ .v | default "—" }}</dd></div>
   {{- end }}
 </dl>
