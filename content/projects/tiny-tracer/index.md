@@ -3,15 +3,14 @@ title: Tiny Tracer
 featured: true
 weight: 20
 mark: TT-TRACER
-tagline: The first programmable ray tracer on Tiny Tapeout
+tagline: The first programmable ray tracer on Tiny Tapeout!
 summary: A programmable ray tracer that does division, square roots and trig functions in fixed-point arithmetic, built on a custom CORDIC architecture.
 category: digital
-process_tag: "IHP SG13G2"
+process_tag: "Winter 26 - Fall 26"
 concept: false
 topics: ["Graphical Rendering"]
 info:
-  - { label: "Process", value: "IHP 130nm PDK" }
-  - { label: "Tapeout", value: "Tiny Tapeout, scheduled S27" }
+  - { label: "Process / Tapeout", value: "IHP 130nm PDK, Tiny Tapeout, scheduled S27" }
   - { label: "Toolchain", value: "Yosys, OpenROAD, Verilator, Cocotb" }
 status: in-progress
 preview: render.jpg
