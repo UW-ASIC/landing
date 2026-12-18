@@ -459,3 +459,7 @@ body:has(.dc-card) .foot-qr{display:none}
 .list-head h1{font-size:clamp(44px,6vw,68px)}
 .list-head .lede{max-width:60ch;margin-top:12px}
 .pg-head + .pg-body > p:first-child{margin-top:8px}
+/* phones: the eyebrow is wider than the space left of the gate, so the output wire had no clear way up and ran
+   through the tops of the letters. Two lines ("UNIVERSITY OF" / "WATERLOO") end before the gate's output. */
+@media (max-width:600px){#uw-intro .uw-eyebrow{max-width:11em;line-height:1.5}}
+@media (max-width:340px){#uw-intro .uw-eyebrow{font-size:11px!important}}
