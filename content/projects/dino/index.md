@@ -3,7 +3,7 @@ title: Dino Game
 featured: true
 weight: 65
 mark: DINO
-tagline: The Chrome Dino game, as a chip. UWASIC's first project.
+tagline: The Chrome Dino game, as a chip. UWASIC's first project
 summary: Our first project, finished in one term. A hardware version of the Chrome Dino game with VGA graphics and audio, entered in Tiny Tapeout's DemoScene competition. Taped out, then validated and demoed on real silicon.
 category: digital
 process_tag: "IHP SG13G2"

@@ -3,7 +3,7 @@ title: Matrix-Vector Multiplier
 featured: true
 weight: 50
 mark: MVM-CAP
-tagline: An analog matrix math engine that computes with capacitors instead of logic gates.
+tagline: An analog matrix math engine that computes with capacitors instead of logic gates
 summary: A full signal chain of input DACs, sample-and-hold, a capacitor crossbar, SAR ADCs and StrongARM comparators.
 category: analog
 process_tag: "SKY130"

@@ -2,7 +2,7 @@
 title: Join the Team
 type: uwpage
 label: Join
-lede: "Students with a background in digital hardware and ASIC design, or just curious to explore it through our projects, are encouraged to join the Discord and complete the onboarding."
+lede: "Students with a background in digital hardware and ASIC design, or just curious to explore it through our projects, are encouraged to join the Discord and complete the onboarding"
 summary: "How to join UWASIC."
 ---
 

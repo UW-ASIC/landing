@@ -3,7 +3,7 @@ title: Tiny Tracer
 featured: true
 weight: 20
 mark: TT-TRACER
-tagline: The first programmable ray tracer on Tiny Tapeout.
+tagline: The first programmable ray tracer on Tiny Tapeout
 summary: A programmable ray tracer that does division, square roots and trig functions in fixed-point arithmetic, built on a custom CORDIC architecture.
 category: digital
 process_tag: "IHP SG13G2"

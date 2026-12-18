@@ -2,7 +2,7 @@
 title: Tiny Tapeout Analog Skeleton
 weight: 60
 mark: TT-PLL-BG
-tagline: A PLL and bandgap reference for faster Tiny Tapeout designs.
+tagline: A PLL and bandgap reference for faster Tiny Tapeout designs
 summary: Adding a PLL and a bandgap reference that could be routed through the Tiny Tapeout mux, raising the maximum clock that designs on the chip can run at.
 category: analog
 process_tag: "Tiny Tapeout"
