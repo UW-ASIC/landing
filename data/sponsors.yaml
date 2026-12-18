@@ -1,5 +1,9 @@
 # "Our sponsors" logo strip (home page and the Sponsors page).
-# Put logo files in static/uw/sponsors/ (SVG or PNG on a transparent background works best). Example:
-#   - { name: "Company name", logo: "uw/sponsors/company.svg", url: "https://example.com" }
+# Logos live in static/uw/sponsors/ — white on a transparent background, since the site is dark.
+# h = display height in px (optional, default 44), to balance logos of different shapes.
+#   - { name: "Company name", logo: "uw/sponsors/company.png", url: "https://example.com", h: 44 }
 # While this list is empty, the strip shows placeholder slots.
-logos: []
+logos:
+  - { name: "University of Waterloo", logo: "uw/sponsors/waterloo.png", url: "https://uwaterloo.ca/", h: 40 }
+  - { name: "Waterloo Engineering Endowment Foundation (WEEF)", logo: "uw/sponsors/weef.png", url: "https://uwaterloo.ca/engineering-endowment-foundation/", h: 52 }
+  - { name: "IEEE", logo: "uw/sponsors/ieee.png", url: "https://www.ieee.org/", h: 40 }
