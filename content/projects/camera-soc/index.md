@@ -3,16 +3,14 @@ title: Camera SoC
 featured: true
 weight: 10
 mark: CAM-SOC
-tagline: A full packaged camera, built around our own chip.
+tagline: A hand-held camera with specialized hardware to minimize software overload.
 summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsystem and image encoding on chip, with live display, photo capture to SD card and a gallery of previous shots.
 category: digital
-process_tag: "GF180MCU"
+process_tag: "W27-F27"
 concept: false
 topics: ["SoC Design", "Physical Design", "Image Processing"]
 info:
-  - { label: "Process", value: "GF180MCU PDK" }
-  - { label: "Tapeout", value: "wafer.space, targeting F27" }
-  - { label: "Toolchain", value: "" }
+  - { label: "Process / Tapeout", value: "GF180MCU PDK, wafer.space" }
 status: in-progress
 preview: block.jpg
 block: block.jpg
