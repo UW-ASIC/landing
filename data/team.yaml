@@ -10,6 +10,7 @@
 # project leads who aren't directors show under "Project leads".
 #
 #   project: the slug of the project they lead (a folder in content/projects/, e.g. "camera-soc").
+#            Use a list for several, e.g. [camera-soc, trading-engine].
 #            Optional; when set, they also appear as project lead on that project's row and page.
 #   degree:  e.g. "Computer Engineering"
 #   year:    e.g. "3B" (kept for reference; not shown on the site)
@@ -22,7 +23,7 @@
 
 people:
   # Directors
-  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "camera-soc", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
+  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: [camera-soc, trading-engine], degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
   - { name: "Matthew Chen", roles: [director], project: "tiny-tracer", degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
   - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/gerryjrchen/", email: "" }
   - { name: "William Park", roles: [director], project: "tiny-tracer", degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/parkwilliamy", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "w5park@uwaterloo.ca" }

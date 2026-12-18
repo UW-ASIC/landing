@@ -6,7 +6,8 @@
 {{- $all := slice -}}
 {{- range ($t.people | default slice) }}
   {{- $rs := slice }}{{ range .roles }}{{ $rs = $rs | append (index $lab . | default .) }}{{ end }}
-  {{- $pg := cond (ne (.project | default "") "") (site.GetPage (printf "/projects/%s" (.project | default ""))) nil }}
+  {{- $pj := .project | default "" }}{{ if reflect.IsSlice $pj }}{{ $pj = index ($pj | append "") 0 }}{{ end }}
+  {{- $pg := cond (ne $pj "") (site.GetPage (printf "/projects/%s" $pj)) nil }}
   {{- $q := merge . (dict "role" (delimit $rs " · ")) }}
   {{- /* project links show only for leads who are not directors */ -}}
   {{- if and (not site.Params.uwasic.hide.project_details) (not (or (in .roles "director") (in .roles "operations"))) }}{{ with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}{{ end }}

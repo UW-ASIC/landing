@@ -11,7 +11,6 @@ concept: false
 topics: ["FPGA Design", "Low Latency Datapath", "Networking"]
 info:
   - { label: "Board", value: "AMD Zynq UltraScale+ RFSoC 4x2" }
-  - { label: "Interface", value: "10G Ethernet, QSFP28" }
   - { label: "Toolchain", value: "AMD Vivado" }
 status: in-progress
 preview: block.jpg
