@@ -481,3 +481,16 @@ body:has(.dc-card) .foot-qr{display:none}
 .person-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;transition:text-decoration-color .15s,color .15s}
 .person-link:hover,.person-link:focus-visible{color:#fff;text-decoration-color:var(--red)}
 .so-p:target .so-name{color:var(--red)}
+
+/* "Play it in your browser" on a project row, opening the Dino simulator in a dialog while project pages are hidden */
+.row-links .row-play{background:none;border:0;padding:0;font:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);cursor:pointer}
+.row-links .row-play:first-child{color:var(--red)}
+.row-links .row-play:hover{text-decoration:underline;text-underline-offset:4px}
+.uw-simdlg{width:min(1100px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:20px;background:#0D0D0D;color:var(--ink);border:1px solid #2A2A2A;border-radius:8px;font-family:'Barlow',system-ui,sans-serif}
+.uw-simdlg::backdrop{background:rgba(0,0,0,.8)}
+.uw-simdlg .simdlg-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.uw-simdlg h2{font-size:clamp(20px,3vw,28px);margin:0}
+.uw-simdlg .sub{margin:0 0 14px;color:#A8A8A8;font-size:15px}
+.uw-simdlg .simdlg-x{background:#1C1C1C;border:1px solid #333;color:#E6E6E6;border-radius:6px;min-width:44px;height:40px;font:600 16px 'Barlow',sans-serif;cursor:pointer}
+.uw-simdlg .simdlg-x:hover{border-color:#5A5A5A;color:#fff}
+@media (max-width:600px){.uw-simdlg{width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:14px}}

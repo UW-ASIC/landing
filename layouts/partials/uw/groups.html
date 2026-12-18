@@ -9,4 +9,21 @@
 </section>
 {{- end }}
 {{- end -}}
-{{- if site.Params.uwasic.hide.project_details }}<script src="{{ "uw/zoom.js" | relURL }}" defer></script>{{ end -}}
+{{- if site.Params.uwasic.hide.project_details }}<script src="{{ "uw/zoom.js" | relURL }}" defer></script>
+{{- with where .pages "Params.sim" true }}{{ with index . 0 }}
+<dialog class="uw-simdlg" aria-labelledby="simdlg-t">
+  <div class="simdlg-head"><h2 id="simdlg-t">{{ .Title }}</h2><button type="button" class="simdlg-x" data-sim-close aria-label="Close">✕</button></div>
+  <p class="sub">The taped-out circuit, simulated gate by gate in your browser. Choose a checkpoint and press Skip to resume from that cycle. Choose 0 to restart.</p>
+  {{ partial "uw/sim.html" (dict "lazy" true) }}
+</dialog>
+<script>
+(() => {
+  const d = document.querySelector('.uw-simdlg');
+  window.uwSimPaused = () => !d.open;
+  document.querySelectorAll('[data-sim-open]').forEach(b => b.addEventListener('click', () => { d.showModal(); window.uwSimStart && window.uwSimStart(); }));
+  d.querySelector('[data-sim-close]').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+})();
+</script>
+{{- end }}{{ end }}
+{{- end -}}

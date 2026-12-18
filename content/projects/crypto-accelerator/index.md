@@ -13,6 +13,8 @@ info:
   - { label: "Process", value: "SkyWater SKY130 PDK" }
   - { label: "Algorithms", value: "AES, SHA-256" }
   - { label: "Toolchain", value: "Yosys, OpenROAD, Verilator, Cocotb" }
+# Tiny Tapeout 3D layout viewer for the taped-out chip
+viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttsky26a%2Ftt_um_uwasic_crypto%2Ftt_um_uwasic_crypto.oas&pdk=sky130A"
 status: taped-out
 preview: layout.jpg
 block: block.jpg
