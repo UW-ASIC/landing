@@ -467,6 +467,11 @@ body:has(.dc-card) .foot-qr{display:none}
 @media (max-width:340px){#uw-intro .uw-eyebrow{font-size:11px!important}}
 
 /* team: degree and year under each lead's role */
-.so-deg{padding:2px 0 0 17px;font-size:14px;color:#BDBDBD;line-height:1.35}
+.so-deg{font-size:14px;color:#BDBDBD;line-height:1.35}
+.so-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:17px;min-height:32px}
+.so-p:not(.so-ext .so-p) .so-meta{min-height:0;padding-top:8px}
 .so-deg.tba{color:#4E4E4E;font-style:italic}
 .so-ext .so-deg{display:none}
+.so-row{column-gap:32px}
+.so-p{flex-basis:310px}
+.so-foot .pl a{width:28px;height:28px}

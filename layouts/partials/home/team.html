@@ -28,9 +28,9 @@
           <li class="so-p{{ if not .name }} tba{{ end }}">
             <span class="so-name">{{ .name | default "Name TBA" }}</span>
             <span class="so-line" aria-hidden="true"></span>
-            <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}{{ $u := .url }}{{ with .proj }}<a class="so-proj" href="{{ $u }}">{{ . }}</a>{{ end }}</span>{{ partial "uw/links.html" . }}</span>
+            <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}{{ $u := .url }}{{ with .proj }}<a class="so-proj" href="{{ $u }}">{{ . }}</a>{{ end }}</span></span>
             {{- $dy := slice }}{{ with .degree }}{{ $dy = $dy | append . }}{{ end }}{{ with .year }}{{ $dy = $dy | append . }}{{ end }}
-            <span class="so-deg{{ if not $dy }} tba{{ end }}">{{ with $dy }}{{ delimit . " · " }}{{ else }}Degree · Year{{ end }}</span>
+            <span class="so-foot"><span class="so-deg{{ if not $dy }} tba{{ end }}">{{ with $dy }}{{ delimit . " · " }}{{ else }}Degree · Year{{ end }}</span>{{ partial "uw/links.html" . }}</span>
           </li>
           {{- end }}
         </ul>

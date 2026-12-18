@@ -13,6 +13,7 @@
 #            Optional; when set, they also appear as project lead on that project's row and page.
 #   degree:  e.g. "Computer Engineering"
 #   year:    e.g. "3B"
+#   github / linkedin / email: full profile URLs and an email address; each shows as an icon when filled in.
 # Leave a field empty ("") to hide it. An empty name shows as "Name TBA".
 #
 # Subteam leads still go on their project (content/projects/<slug>/index.md):
@@ -21,19 +22,19 @@
 
 people:
   # Directors
-  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "" }
-  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
-  - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "" }
-  - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
-  - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
-  - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "", github: "", linkedin: "" }
-  - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "" }
+  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "", email: "" }
+  - { name: "Matthew Chen", roles: [director, digital-lead], project: "tiny-tracer", degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
+  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "", email: "" }
+  - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/gerryjrchen/", email: "" }
+  - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "", email: "" }
+  - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "", email: "" }
+  - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "", github: "", linkedin: "https://www.linkedin.com/in/dgazizullin/", email: "" }
+  - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "", email: "" }
   # Project leads who aren't directors
-  - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "", linkedin: "" }
-  - { name: "Ethan Sun", roles: [analog-lead], project: "", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
+  - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "", linkedin: "", email: "" }
+  - { name: "Ethan Sun", roles: [analog-lead], project: "", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/sunezh/", email: "" }
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
 # Shown under "Advisors" only once at least one name is filled in.
 advisors:
-  - { name: "", affil: "", github: "", linkedin: "" }   # affil e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
+  - { name: "", affil: "", github: "", linkedin: "", email: "" }   # affil e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
