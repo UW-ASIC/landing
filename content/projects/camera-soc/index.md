@@ -6,7 +6,7 @@ mark: CAM-SOC
 tagline: A hand-held camera with specialized hardware to minimize software overload.
 summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsystem and image encoding on chip, with live display, photo capture to SD card and a gallery of previous shots.
 category: digital
-process_tag: "W27-F27"
+process_tag: "Winter 27 - Fall 27"
 concept: false
 topics: ["SoC Design", "Physical Design", "Image Processing"]
 info:
