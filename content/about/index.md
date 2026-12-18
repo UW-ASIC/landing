@@ -2,11 +2,11 @@
 title: About Us
 type: uwpage
 label: About
-lede: "Student-designed chips, from microarchitecture to bring-up."
-summary: "UWASIC is the University of Waterloo's student chip design team."
+lede: "The entire ASIC design, verification and test flow from microarchitecture to silicon bring-up, made accessible to students:"
+summary: "UWASIC is a student-led ASIC and FPGA design team at the University of Waterloo."
 ---
 
-UWASIC is the University of Waterloo's student chip design team. We run year-round ASIC and FPGA projects across digital and analog design, with research and architecture work before any RTL, then design, verification, integration and bring-up, all the way to taped-out silicon.
+UWASIC is a student-led design team dedicated to exploring the world of ASIC and FPGA design through seasonal and year-long projects in analog and digital circuit design. We're committed to training and enabling the next generation of engineers and builders, through projects inspired by novel technologies in the semiconductor industry and academia.
 
 Members range from undergrads to master's students. Project leads mentor newcomers through the full design cycle and train them on industry toolchains, so no prior chip design background is needed.
 
