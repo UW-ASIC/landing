@@ -8,7 +8,7 @@
   <h1>Projects</h1>
   <p class="lede">Our past tapeouts and FPGA systems, and the latest work in progress.</p>
 </header>
-{{ with .Content }}<div class="pg-body pg-intro">{{ . }}</div>{{ end }}
+{{ if not site.Params.uwasic.hide.project_details }}{{ with .Content }}<div class="pg-body pg-intro">{{ . }}</div>{{ end }}{{ end }}
 {{ partial "uw/groups.html" (dict "pages" .Pages.ByWeight) }}
 </div>
 {{ partial "uw/foot.html" . }}

@@ -2,6 +2,7 @@
      Variant A "bus": one routed wire runs down the gutter between text and work, taps each visual through a via,
      and jogs across the row rule with 45-degree chamfers to the next gutter. Context: dict "p" page, "code" (D01/A01), "flip" */ -}}
 {{- $p := .p -}}
+{{- $det := not site.Params.uwasic.hide.project_details -}}
 {{- $img := "" -}}
 {{- with $p.Params.preview }}{{ with $p.Resources.GetMatch . }}{{ $img = .Resize "1400x webp q85" }}{{ end }}{{ end -}}
 {{- $kind := "" -}}
@@ -10,7 +11,7 @@
 <article class="row{{ if .flip }} flip{{ end }}">
   <div class="row-text">
     <div class="row-label"><span class="row-n mono">{{ .code }}</span>{{ partial "uw/tags.html" $p }}</div>
-    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <h3>{{ if $det }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ else }}{{ $p.Title }}{{ end }}</h3>
     <p class="row-sub">{{ $p.Params.tagline }}</p>
     <p class="row-desc">{{ $p.RawSummary }}</p>
     {{ partial "uw/topics.html" $p }}
@@ -20,15 +21,18 @@
       <div class="lead"><dt>{{ if gt (len $leads) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $leads }}{{ range . }}{{ partial "uw/person-link.html" . }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
     </dl>
     <div class="row-links">
-      <a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>
-      {{ if $p.Params.sim }}<a href="{{ $p.RelPermalink }}#simh">Play it in your browser <span aria-hidden="true">▸</span></a>{{ end }}
+      {{ if $det }}<a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>{{ end }}
+      {{ if and $det $p.Params.sim }}<a href="{{ $p.RelPermalink }}#simh">Play it in your browser <span aria-hidden="true">▸</span></a>{{ end }}
       {{ range first 1 ($p.Params.links | default slice) }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
     </div>
   </div>
-  <a class="row-vis{{ if $sheet }} sheet{{ end }}" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}: {{ $kind }}">
+  {{ if $det }}<a class="row-vis{{ if $sheet }} sheet{{ end }}" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}: {{ $kind }}">
     <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}</span>
     <span class="row-read mono"><span>{{ $kind }}</span><span>{{ $p.Params.mark }}</span></span>
-  </a>
+  </a>{{ else }}<div class="row-vis{{ if $sheet }} sheet{{ end }}">
+    <span class="row-frame">{{ with $img }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $kind }} of {{ $p.Title }}" loading="lazy" decoding="async">{{ end }}</span>
+    <span class="row-read mono"><span>{{ $kind }}</span><span>{{ $p.Params.mark }}</span></span>
+  </div>{{ end }}
   <span class="bus" aria-hidden="true">
     <i class="bus-v"></i><i class="bus-tap"></i><i class="bus-via"></i><i class="bus-pin"></i>
     <span class="bus-jog"><svg class="j1" viewBox="0 0 16 16" width="16" height="16"><path d="M.5 0V1L15 15.5H16"/></svg><i></i><svg class="j2" viewBox="0 0 16 16" width="16" height="16"><path d="M0 .5H1L15.5 15V16"/></svg></span>

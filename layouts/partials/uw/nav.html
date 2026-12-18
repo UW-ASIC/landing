@@ -6,7 +6,9 @@
     </button>
     <div class="links" id="nav-links">
       {{- $cur := .RelPermalink }}
-      {{- range slice (dict "t" "Home" "u" site.Home.RelPermalink) (dict "t" "About Us" "p" "/about") (dict "t" "Projects" "p" "/projects") (dict "t" "Join the Team" "p" "/join") (dict "t" "Sponsors" "p" "/sponsors") (dict "t" "Contact" "p" "/contact") }}
+      {{- $items := slice (dict "t" "Home" "u" site.Home.RelPermalink) (dict "t" "Projects" "p" "/projects") (dict "t" "Join the Team" "p" "/join") (dict "t" "Sponsors" "p" "/sponsors") (dict "t" "Contact" "p" "/contact") }}
+      {{- if not site.Params.uwasic.hide.about_page }}{{ $items = slice (index $items 0) (dict "t" "About Us" "p" "/about") | append (after 1 $items) }}{{ end }}
+      {{- range $items }}
       {{- $u := .u }}{{ with .p }}{{ $u = (site.GetPage .).RelPermalink }}{{ end }}
       {{- $on := cond (eq $u site.Home.RelPermalink) (eq $cur $u) (hasPrefix $cur (strings.TrimSuffix ".html" $u)) }}
       <a href="{{ $u }}"{{ if $on }} aria-current="page"{{ end }}>{{ .t }}</a>

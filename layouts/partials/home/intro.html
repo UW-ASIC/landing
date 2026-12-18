@@ -116,7 +116,7 @@
 </div>
 </div>
 </div>
-<div class="uw-fact" id="uw-fact"><button type="button" class="uw-fact-btn" aria-expanded="false" aria-controls="uw-fact-note" aria-label="Fun fact about the Dino">i</button><div class="uw-fact-note" id="uw-fact-note" role="note" hidden><b>Fun fact:</b> the startup netlist (and this animation) commemorate the team's first tapeout, <a href="{{ (site.GetPage "/projects/dino").RelPermalink }}">the Dino Game</a> on Tiny Tapeout!</div></div></header>
+<div class="uw-fact" id="uw-fact"><button type="button" class="uw-fact-btn" aria-expanded="false" aria-controls="uw-fact-note" aria-label="Fun fact about the Dino">i</button><div class="uw-fact-note" id="uw-fact-note" role="note" hidden><b>Fun fact:</b> the startup netlist (and this animation) commemorate the team's first tapeout, {{ if site.Params.uwasic.hide.project_details }}the Dino Game{{ else }}<a href="{{ (site.GetPage "/projects/dino").RelPermalink }}">the Dino Game</a>{{ end }} on Tiny Tapeout!</div></div></header>
 <script>
 (function () {
   /* pin the 2400x840 artwork so the animated wordmark sits exactly on the HTML logo slot (wordmark origin in the

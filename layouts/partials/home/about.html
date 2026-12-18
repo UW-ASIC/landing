@@ -8,7 +8,7 @@
     </div>
     <div class="about-body">
       <p>UWASIC is a student-organized team dedicated to exploring the world of ASIC and FPGA design through seasonal and year-long projects in analog and digital circuit design. We&rsquo;re committed to training and enabling the next generation of engineers and builders, through projects inspired by novel technologies in the semiconductor industry and academia.</p>
-      <a class="more-link" href="{{ (site.GetPage "/about").RelPermalink }}">More about us <span aria-hidden="true">→</span></a>
+      {{ if not site.Params.uwasic.hide.about_page }}<a class="more-link" href="{{ (site.GetPage "/about").RelPermalink }}">More about us <span aria-hidden="true">→</span></a>{{ end }}
     </div>
     </div>
     {{ partial "uw/metrics.html" . }}

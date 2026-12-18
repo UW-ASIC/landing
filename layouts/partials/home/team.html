@@ -9,7 +9,7 @@
   {{- $pg := cond (ne (.project | default "") "") (site.GetPage (printf "/projects/%s" (.project | default ""))) nil }}
   {{- $q := merge . (dict "role" (delimit $rs " · ")) }}
   {{- /* project links show only for leads who are not directors */ -}}
-  {{- if not (or (in .roles "director") (in .roles "operations")) }}{{ with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}{{ end }}
+  {{- if and (not site.Params.uwasic.hide.project_details) (not (or (in .roles "director") (in .roles "operations"))) }}{{ with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}{{ end }}
   {{- $all = $all | append $q }}
 {{- end -}}
 <div class="uw uw-team" data-net="margin">

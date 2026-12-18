@@ -7,7 +7,7 @@
     </div>
     <nav class="foot-col" aria-label="Shortcuts">
       <p class="foot-h mono">Shortcuts</p>
-      <a href="{{ (site.GetPage "/about").RelPermalink }}">About Us</a>
+      {{ if not site.Params.uwasic.hide.about_page }}<a href="{{ (site.GetPage "/about").RelPermalink }}">About Us</a>{{ end }}
       <a href="{{ (site.GetPage "/projects").RelPermalink }}">Projects</a>
       <a href="{{ site.Home.RelPermalink }}#team">The team</a>
       <a href="{{ (site.GetPage "/join").RelPermalink }}">Join the Team</a>
