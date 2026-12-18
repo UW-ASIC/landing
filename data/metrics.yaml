@@ -2,7 +2,7 @@
 # Leave a value empty ("") to show "—". Two are counted from the project pages when left empty:
 #   active_projects -> projects with status: in-progress
 #   taped_out       -> projects with status: taped-out
-total_members: ""
+total_members: "110+"
 active_members: "40+"
 active_projects: ""
 taped_out: ""
