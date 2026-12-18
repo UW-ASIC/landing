@@ -20,15 +20,18 @@
 #     - { name: "Firstname Lastname", subteam: "ISP", github: "", linkedin: "" }
 
 people:
+  # Directors
+  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "" }
   - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
   - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [operations], degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
-  - { name: "", roles: [analog-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
+  - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "" }
+  - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
+  - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
+  - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "", github: "", linkedin: "" }
+  - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "" }
+  # Project leads who aren't directors
+  - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "", linkedin: "" }
+  - { name: "Ethan Sun", roles: [analog-lead], project: "", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "" }
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
 # Shown under "Advisors" only once at least one name is filled in.
