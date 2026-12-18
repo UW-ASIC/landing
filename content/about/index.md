@@ -6,7 +6,7 @@ lede: "The full ASIC design flow, made accessible to students."
 summary: "UWASIC is a student-led ASIC and FPGA design team at the University of Waterloo."
 ---
 
-UWASIC is a student-led design team dedicated to exploring the world of ASIC and FPGA design through seasonal and year-long projects in analog and digital circuit design. We're committed to training and enabling the next generation of engineers and builders, through projects inspired by novel technologies in the semiconductor industry and academia.
+UWASIC is a student-organized team dedicated to exploring the world of ASIC and FPGA design through seasonal and year-long projects in analog and digital circuit design. We're committed to training and enabling the next generation of engineers and builders, through projects inspired by novel technologies in the semiconductor industry and academia.
 
 Members range from undergrads to master's students. Project leads mentor newcomers through the full design cycle and train them on industry toolchains, so no prior chip design background is needed.
 
