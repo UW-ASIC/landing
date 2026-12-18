@@ -323,7 +323,7 @@ html.uwz-open{overflow:hidden}
 .so-lab{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A}
 .so-lab::before,.so-lab::after{content:"";flex:1;height:1px;background:#262626}
 .so-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 40px}
-.so-p{display:grid;grid-template-rows:auto 1px auto;flex:0 1 290px;min-width:0;text-align:left}
+.so-p{display:grid;grid-template-rows:auto 1px auto auto;flex:0 1 290px;min-width:0;text-align:left}
 /* the name, set on its signature line; the line runs the full field width */
 .so-name{align-self:end;min-height:calc(2 * 1.02em + 8px);display:flex;align-items:flex-end;padding:0 0 8px 2px;font:600 30px/1.02 'Barlow Condensed',sans-serif;color:#F2F2F2;overflow-wrap:break-word}
 .so-line{background:#6E6E6E}
@@ -465,3 +465,8 @@ body:has(.dc-card) .foot-qr{display:none}
    through the tops of the letters. Two lines ("UNIVERSITY OF" / "WATERLOO") end before the gate's output. */
 @media (max-width:600px){#uw-intro .uw-eyebrow{max-width:11em;line-height:1.5}}
 @media (max-width:340px){#uw-intro .uw-eyebrow{font-size:11px!important}}
+
+/* team: degree and year under each lead's role */
+.so-deg{padding:2px 0 0 17px;font-size:14px;color:#BDBDBD;line-height:1.35}
+.so-deg.tba{color:#4E4E4E;font-style:italic}
+.so-ext .so-deg{display:none}

@@ -16,7 +16,8 @@
     {{ partial "uw/topics.html" $p }}
     <dl class="row-facts">
       {{ partial "uw/info.html" (dict "p" $p "n" 3) }}
-      <div class="lead"><dt>{{ if gt (len ($p.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $p.Params.project_leads }}{{ range . }}<span>{{ .name | default "TBA" }}</span>{{ partial "uw/links.html" . }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
+      {{- $leads := partial "uw/leads.html" $p }}
+      <div class="lead"><dt>{{ if gt (len $leads) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $leads }}{{ range . }}<span>{{ .name | default "TBA" }}</span>{{ partial "uw/links.html" . }}{{ end }}{{ else }}<span class="lead-tba">TBA</span>{{ end }}</dd></div>
     </dl>
     <div class="row-links">
       <a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>

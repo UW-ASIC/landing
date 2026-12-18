@@ -21,7 +21,8 @@
     <h2 id="pi">Project information</h2>
     <dl class="ds-info2">
       {{ partial "uw/info.html" (dict "p" . "n" 0) }}
-      <div><dt>{{ if gt (len (.Params.project_leads | default slice)) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with .Params.project_leads }}{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}{{ $l.name | default "TBA" }} {{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">—</span>{{ end }}</dd></div>
+      {{- $leads := partial "uw/leads.html" . }}
+      <div><dt>{{ if gt (len $leads) 1 }}Project leads{{ else }}Project lead{{ end }}</dt><dd>{{ with $leads }}{{ range $i, $l := . }}{{ if $i }}<br>{{ end }}{{ $l.name | default "TBA" }} {{ partial "uw/links.html" $l }}{{ end }}{{ else }}<span class="lead-tba">—</span>{{ end }}</dd></div>
       {{ with .Params.subteam_leads }}<div class="wide"><dt>Subteam leads</dt><dd><ul class="ds-leads">{{ range . }}<li><span class="mono">{{ .subteam }}</span> {{ .name | default "TBA" }} {{ partial "uw/links.html" . }}</li>{{ end }}</ul></dd></div>{{ end }}
     </dl>
     {{ with .Params.links }}<div class="ds-links">{{ range . }}<a class="btn btn-ghost" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div>{{ end }}

@@ -1,36 +1,36 @@
-# UWASIC team, rendered by layouts/partials/home/team.html as a tapeout signoff sheet.
+# UWASIC leads, rendered by layouts/partials/home/team.html as a signoff sheet.
 # Hierarchy (Lead Info Session, F26): Directors -> Project lead(s), per project -> Subteam leads -> Members.
 #
-# Directors and advisors go here. Project leads and subteam leads go on their project
-# (content/projects/<slug>/index.md), and the Team section picks the project leads up from there:
-#   project_leads:
-#     - name: "Firstname Lastname"
-#       github: "https://github.com/..."
-#       linkedin: "https://www.linkedin.com/in/..."
-#   subteam_leads:
-#     - name: "Firstname Lastname"
-#       subteam: "ISP"            # the subteam they lead
-#       github: ""
-#       linkedin: ""
+# Each person is listed once, with every role they hold:
+#   director       -> "Director"
+#   operations     -> "Head of Operations"
+#   digital-lead   -> "Digital project lead"
+#   analog-lead    -> "Analog project lead"
+# Anyone with director or operations shows under "Directors" (with any lead role named on their line);
+# project leads who aren't directors show under "Project leads".
+#
+#   project: the slug of the project they lead (a folder in content/projects/, e.g. "camera-soc").
+#            Optional; when set, they also appear as project lead on that project's row and page.
+#   degree:  e.g. "Computer Engineering"
+#   year:    e.g. "3B"
 # Leave a field empty ("") to hide it. An empty name shows as "Name TBA".
+#
+# Subteam leads still go on their project (content/projects/<slug>/index.md):
+#   subteam_leads:
+#     - { name: "Firstname Lastname", subteam: "ISP", github: "", linkedin: "" }
 
-# Shown under "Directors". `role` defaults to "Director"; set it for other roles in this group.
-directors:
-  - name: ""
-    github: ""
-    linkedin: ""
-  - name: ""
-    github: ""
-    linkedin: ""
-  - name: ""
-    role: "Head of Operations"
-    github: ""
-    linkedin: ""
+people:
+  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [director, digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [director], degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [operations], degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [digital-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
+  - { name: "", roles: [analog-lead], project: "", degree: "", year: "", github: "", linkedin: "" }
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
 # Shown under "Advisors" only once at least one name is filled in.
 advisors:
-  - name: ""
-    affil: ""          # e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
-    github: ""
-    linkedin: ""
+  - { name: "", affil: "", github: "", linkedin: "" }   # affil e.g. "Faculty advisor, ECE" or "Alumnus, BASc 2024"
