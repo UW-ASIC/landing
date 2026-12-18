@@ -1,8 +1,8 @@
-{{- /* Team, set like a signed sheet: one list of leads (directors and Head of Operations first, then project leads),
+{{- /* Team, set like a signed sheet: one list of leads (directors and Operations Lead first, then project leads),
      each name on its own line with a mark. Every role a person holds is named on their line, with degree and year
      under it. Advisors below, quieter and dashed. Data: data/team.yaml (people, advisors). */ -}}
 {{- $t := hugo.Data.team -}}
-{{- $lab := dict "director" "Director" "operations" "Head of Operations" "digital-lead" "Digital project lead" "analog-lead" "Analog project lead" -}}
+{{- $lab := dict "director" "Director" "operations" "Operations Lead" "digital-lead" "Digital project lead" "analog-lead" "Analog project lead" -}}
 {{- $dirs := slice }}{{ $rest := slice -}}
 {{- range ($t.people | default slice) }}
   {{- $rs := slice }}{{ range .roles }}{{ $rs = $rs | append (index $lab . | default .) }}{{ end }}
@@ -20,7 +20,7 @@
     </div>
     <div class="so">
       <p class="so-doc mono"><span>UWASIC leads</span><span>{{ now.Year }}</span></p>
-      {{- /* one list: directors and Head of Operations first, then project leads, in data/team.yaml order */ -}}
+      {{- /* one list: directors and Operations Lead first, then project leads, in data/team.yaml order */ -}}
       {{- range $g := slice (dict "ps" ($dirs | append $rest)) }}{{ with $g.ps }}
       <div class="so-grp">
         <ul class="so-row" role="list" style="--k:{{ len . }}">

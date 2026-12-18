@@ -3,7 +3,7 @@
 #
 # Each person is listed once, with every role they hold:
 #   director       -> "Director"
-#   operations     -> "Head of Operations"
+#   operations     -> "Operations Lead"
 #   digital-lead   -> "Digital project lead"
 #   analog-lead    -> "Analog project lead"
 # Anyone with director or operations shows under "Directors" (with any lead role named on their line);
@@ -29,7 +29,8 @@ people:
   - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "" }
   - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/gusharov/", email: "" }
   - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "", github: "", linkedin: "https://www.linkedin.com/in/dgazizullin/", email: "" }
-  - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "", email: "" }
+  - { name: "Eric Su", roles: [director], degree: "Computer Engineering", year: "3rd year", github: "https://github.com/e24su", linkedin: "", email: "e24su@uwaterloo.ca" }
+  - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "", email: "leo@leoqi.ca" }
   # Project leads who aren't directors
   - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "https://github.com/ryan-uwaterloo", linkedin: "", email: "" }
   - { name: "Ethan Sun", roles: [analog-lead], project: "", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/sunezh/", email: "" }
