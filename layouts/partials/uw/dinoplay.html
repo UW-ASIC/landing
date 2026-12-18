@@ -1,0 +1,50 @@
+{{- /* Playable Dino Game chip: the taped-out RTL compiled to WebAssembly (static/uw/dino), with the chip's
+     internal registers shown live. Starts when window.uwDinoPlay.start() is called. */ -}}
+<div class="dp" id="dp">
+  <a class="dp-worker" href="{{ "uw/dino/worker.js" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-wasm" href="{{ "uw/dino/dino.wasm" | relURL }}" hidden tabindex="-1"></a>
+  <div class="dp-main">
+    <div class="dp-screen">
+      <canvas width="640" height="480" aria-label="The chip's VGA output"></canvas>
+      <div class="dp-msg" aria-live="polite">Loading the chip…</div>
+    </div>
+    <div class="dp-bar">
+      <button type="button" class="dp-btn dp-red" data-act="jump">Jump <kbd>Space</kbd></button>
+      <button type="button" class="dp-btn" data-act="duck">Duck <kbd>↓</kbd></button>
+      <label class="dp-auto"><input type="checkbox" checked> Autopilot</label>
+      <button type="button" class="dp-btn dp-ghost" data-act="reset">Reset chip</button>
+      <span class="dp-clock mono" title="Clock cycles simulated per second. The real chip runs at 25.175 MHz.">–</span>
+    </div>
+    <p class="dp-note">The chip's taped-out Verilog, simulated one clock cycle at a time and driven through an emulated Gamepad Pmod. Its output matched the gate netlist extracted from the chip's layout on every one of 3.78 million clock cycles we compared.</p>
+  </div>
+  <div class="dp-side">
+    <section class="dp-card">
+      <h3><span>Input</span><code>gamepad_pmod → ai_controller</code></h3>
+      <div class="dp-leds"><span data-led="up">up</span><span data-led="down">down</span><span data-led="start">start</span><em class="dp-mode">autopilot</em></div>
+    </section>
+    <section class="dp-card">
+      <h3><span>Game state</span><code>player_controller</code></h3>
+      <div class="dp-fsm">
+        <span data-st="0">RESTART</span><span data-st="1">JUMPING</span><span data-st="2">RUNNING1</span>
+        <span data-st="3">RUNNING2</span><span data-st="4">DUCKING</span><span data-st="5">GAME_OVER</span>
+      </div>
+    </section>
+    <section class="dp-card dp-phys">
+      <h3><span>Physics</span><code>player_physics</code></h3>
+      <div class="dp-gauge"><i></i></div>
+      <dl><div><dt>position</dt><dd class="mono" data-v="pos">0</dd></div><div><dt>velocity</dt><dd class="mono" data-v="vel">0</dd></div></dl>
+      <p>A jump loads velocity −7. Each 20 Hz physics tick moves the dino by its velocity and adds 1 to it (gravity) until it lands. Holding duck in the air drops it at +6.</p>
+    </section>
+    <section class="dp-card">
+      <h3><span>Obstacles</span><code>obstacles, lfsr</code></h3>
+      <div class="dp-track"><b class="dp-dino"></b><i data-ob="1"></i><i data-ob="2"></i></div>
+      <dl><div><dt>obstacle 1</dt><dd class="mono" data-v="o1">–</dd></div><div><dt>obstacle 2</dt><dd class="mono" data-v="o2">–</dd></div><div><dt>lfsr</dt><dd class="mono" data-v="rng">–</dd></div></dl>
+    </section>
+    <section class="dp-card dp-row">
+      <h3><span>Collision</span><code>crash</code></h3><span class="dp-crash" data-led="crash">crash</span>
+      <h3><span>Score</span><code>score</code></h3><span class="dp-score mono" data-v="score">00000</span>
+    </section>
+  </div>
+  <div class="dp-wave"><div class="dp-wave-h">Logic analyzer, one column per game tick <span class="mono"><i class="dp-k1"></i>position <i class="dp-k2"></i>velocity</span></div><canvas height="128"></canvas></div>
+</div>
+<script src="{{ "uw/dino/play.js" | relURL }}" defer></script>

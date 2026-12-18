@@ -46,10 +46,27 @@
   {{ with .RawSummary }}<section class="ds-sec ds-full" aria-labelledby="ds"><h2 id="ds">Description</h2><p class="ds-desc">{{ . }}</p></section>{{ end }}
 
   {{ if .Params.sim }}
+<section class="ds-sec ds-full" aria-labelledby="play">
+  <h2 id="play">Play it</h2>
+  {{ partial "uw/dinoplay.html" . }}
+  <script>
+  addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('dp');
+    new IntersectionObserver(([e]) => window.uwDinoPlay && (e.isIntersecting ? uwDinoPlay.start() : uwDinoPlay.stop())).observe(el);
+  });
+  </script>
+</section>
 <section class="ds-sec ds-full" aria-labelledby="simh">
-  <h2 id="simh">Run it</h2>
-  <p class="sub">The taped-out circuit, simulated gate by gate in your browser from its layout. Choose a checkpoint and press Skip to resume from that cycle. Choose 0 to restart.</p>
-  {{ partial "uw/sim.html" (dict "lazy" false) }}
+  <h2 id="simh">Watch the gates</h2>
+  <p class="sub">The netlist extracted from the chip's layout, simulated gate by gate. Every cell lights up as it switches. This is far slower than the chip, so the game crawls. Choose a checkpoint and press Skip to jump ahead.</p>
+  {{ partial "uw/sim.html" (dict "lazy" true) }}
+  <script>
+  addEventListener('DOMContentLoaded', () => {
+    let seen = false;
+    window.uwSimPaused = () => !seen;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && window.uwSimStart) uwSimStart(); }).observe(document.getElementById('simh').parentNode);
+  });
+  </script>
 </section>
 {{ end }}
 

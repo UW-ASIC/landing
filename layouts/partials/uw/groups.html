@@ -12,15 +12,36 @@
 {{- if site.Params.uwasic.hide.project_details }}<script src="{{ "uw/zoom.js" | relURL }}" defer></script>
 {{- with where .pages "Params.sim" true }}{{ with index . 0 }}
 <dialog class="uw-simdlg" aria-labelledby="simdlg-t">
-  <div class="simdlg-head"><h2 id="simdlg-t">{{ .Title }}</h2><button type="button" class="simdlg-x" data-sim-close aria-label="Close">✕</button></div>
-  <p class="sub">The taped-out circuit, simulated gate by gate in your browser. Choose a checkpoint and press Skip to resume from that cycle. Choose 0 to restart.</p>
-  {{ partial "uw/sim.html" (dict "lazy" true) }}
+  <div class="simdlg-head">
+    <h2 id="simdlg-t">{{ .Title }} chip</h2>
+    <div class="simdlg-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="play">Play</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="gates">Gate-level layout</button>
+    </div>
+    <button type="button" class="simdlg-x" data-sim-close aria-label="Close">✕</button>
+  </div>
+  <div class="simdlg-pane" data-pane="play">{{ partial "uw/dinoplay.html" . }}</div>
+  <div class="simdlg-pane" data-pane="gates" hidden>
+    <p class="sub">The netlist extracted from the chip's layout, simulated gate by gate. Every cell lights up as it switches. This is far slower than the chip, so the game crawls. Choose a checkpoint and press Skip to jump ahead.</p>
+    {{ partial "uw/sim.html" (dict "lazy" true) }}
+  </div>
 </dialog>
 <script>
 (() => {
   const d = document.querySelector('.uw-simdlg');
-  window.uwSimPaused = () => !d.open;
-  document.querySelectorAll('[data-sim-open]').forEach(b => b.addEventListener('click', () => { d.showModal(); window.uwSimStart && window.uwSimStart(); }));
+  const tabs = d.querySelectorAll('[data-tab]'), panes = d.querySelectorAll('[data-pane]');
+  let tab = 'play';
+  window.uwSimPaused = () => !d.open || tab !== 'gates';
+  const show = t => {
+    tab = t;
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+    panes.forEach(p => p.hidden = p.dataset.pane !== t);
+    if (t === 'gates') { window.uwDinoPlay && uwDinoPlay.stop(); window.uwSimStart && uwSimStart(); }
+    else window.uwDinoPlay && uwDinoPlay.start();
+  };
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  document.querySelectorAll('[data-sim-open]').forEach(b => b.addEventListener('click', () => { d.showModal(); show(tab); }));
+  d.addEventListener('close', () => window.uwDinoPlay && uwDinoPlay.stop());
   d.querySelector('[data-sim-close]').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 })();

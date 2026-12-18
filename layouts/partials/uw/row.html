@@ -22,7 +22,7 @@
     </dl>
     <div class="row-links">
       {{ if $det }}<a href="{{ $p.RelPermalink }}">Details <span aria-hidden="true">→</span></a>{{ end }}
-      {{ if $p.Params.sim }}{{ if $det }}<a href="{{ $p.RelPermalink }}#simh">Play it in your browser <span aria-hidden="true">▸</span></a>{{ else }}<button type="button" class="row-play" data-sim-open>Play it in your browser <span aria-hidden="true">▸</span></button>{{ end }}{{ end }}
+      {{ if $p.Params.sim }}{{ if $det }}<a href="{{ $p.RelPermalink }}#play">Play it in your browser <span aria-hidden="true">▸</span></a>{{ else }}<button type="button" class="row-play" data-sim-open>Play it in your browser <span aria-hidden="true">▸</span></button>{{ end }}{{ end }}
       {{ with $p.Params.viewer3d }}<a href="{{ . }}" target="_blank" rel="noopener">View the chip in 3D <span aria-hidden="true">↗</span></a>{{ end }}
       {{ range first 1 ($p.Params.links | default slice) }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
     </div>

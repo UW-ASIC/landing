@@ -494,3 +494,62 @@ body:has(.dc-card) .foot-qr{display:none}
 .uw-simdlg .simdlg-x{background:#1C1C1C;border:1px solid #333;color:#E6E6E6;border-radius:6px;min-width:44px;height:40px;font:600 16px 'Barlow',sans-serif;cursor:pointer}
 .uw-simdlg .simdlg-x:hover{border-color:#5A5A5A;color:#fff}
 @media (max-width:600px){.uw-simdlg{width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:14px}}
+
+/* Playable Dino chip (partials/uw/dinoplay.html) */
+.uw-simdlg{width:min(1280px,calc(100vw - 32px))}
+.uw-simdlg .simdlg-head{flex-wrap:wrap}
+.simdlg-tabs{display:flex;gap:4px;margin-right:auto;margin-left:16px}
+.simdlg-tabs button{background:none;border:1px solid #333;color:#BDBDBD;border-radius:6px;height:36px;padding:0 14px;font:600 15px 'Barlow',sans-serif;cursor:pointer}
+.simdlg-tabs button[aria-selected=true]{background:#1C1C1C;border-color:var(--red);color:#fff}
+.dp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;margin-top:10px}
+.dp-screen{position:relative;background:#000;border:1px solid #2A2A2A;border-radius:6px;overflow:hidden}
+.dp-screen canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;cursor:pointer;touch-action:none}
+.dp-msg{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:600 18px 'Barlow',sans-serif;color:#111;pointer-events:none}
+.dp-msg:empty{display:none}
+.dp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.dp-btn{background:#1C1C1C;border:1px solid #3A3A3A;color:#EDEDED;border-radius:6px;min-height:44px;padding:0 14px;font:600 15px 'Barlow',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;touch-action:none;user-select:none}
+.dp-btn:hover{border-color:#5A5A5A}
+.dp-btn.dp-red{background:var(--red);border-color:var(--red);color:#fff}
+.dp-btn kbd{font:500 11px 'JetBrains Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:3px;padding:1px 4px;opacity:.75}
+.dp-btn.dp-ghost{background:none}
+.dp-auto{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#CFCFCF;min-height:44px;cursor:pointer}
+.dp-auto input{accent-color:var(--red);width:18px;height:18px}
+.dp-clock{margin-left:auto;font-size:12.5px;color:#8A8A8A}
+.dp-note{font-size:13.5px;color:#8F8F8F;margin:10px 0 0;line-height:1.5}
+.dp-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dp-card{border:1px solid #262626;border-radius:6px;padding:10px 12px;background:#101010}
+.dp-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:600 15px 'Barlow',sans-serif;color:#EDEDED}
+.dp-card h3 code{font:400 11px 'JetBrains Mono',ui-monospace,monospace;color:#7A7A7A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-card p{margin:8px 0 0;font-size:13px;color:#8F8F8F;line-height:1.45}
+.dp-card dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
+.dp-card dl div{display:flex;gap:8px;align-items:baseline}
+.dp-card dt{font-size:12.5px;color:#8A8A8A}
+.dp-card dd{margin:0;font-size:13px;color:#EDEDED}
+.dp-leds{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dp-leds span,.dp-crash{font:500 12px 'JetBrains Mono',ui-monospace,monospace;color:#777;border:1px solid #333;border-radius:4px;padding:3px 8px;transition:background .08s,color .08s}
+.dp-leds span.on,.dp-crash.on{background:var(--red);border-color:var(--red);color:#fff}
+.dp-mode{font-style:normal;font-size:12.5px;color:#8A8A8A;margin-left:4px}
+.dp-fsm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dp-fsm span{font:500 11.5px 'JetBrains Mono',ui-monospace,monospace;text-align:center;color:#777;border:1px solid #333;border-radius:4px;padding:5px 2px}
+.dp-fsm span.on{background:#EDEDED;color:#111;border-color:#EDEDED}
+.dp-phys{display:grid;grid-template-columns:22px 1fr;column-gap:12px}
+.dp-phys h3{grid-column:1/-1}
+.dp-gauge{grid-row:span 2;position:relative;height:64px;border:1px solid #333;border-radius:3px;background:#0A0A0A}
+.dp-gauge i{position:absolute;left:2px;right:2px;bottom:2px;background:var(--red);border-radius:2px;max-height:calc(100% - 4px)}
+.dp-phys p{margin-top:6px}
+.dp-track{position:relative;height:22px;border-bottom:2px solid #444;margin:2px 0 10px}
+.dp-track i,.dp-track b{position:absolute;bottom:0;width:8px;height:16px;background:#EDEDED;border-radius:1px;transform:translateX(-50%);transition:opacity .2s}
+.dp-track i.bird{height:6px;bottom:10px}
+.dp-track b{left:3%;background:var(--red);width:10px;height:12px}
+.dp-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px}
+.dp-row h3{margin:0}
+.dp-crash{justify-self:start}
+.dp-score{font-size:18px;color:#EDEDED;letter-spacing:.06em}
+.dp-wave{grid-column:1/-1;border:1px solid #262626;border-radius:6px;padding:8px 12px 10px;background:#101010}
+.dp-wave-h{display:flex;justify-content:space-between;font-size:13px;color:#8F8F8F;margin-bottom:6px}
+.dp-wave canvas{display:block;width:100%}
+.simdlg-pane[hidden]{display:none}
+@media (max-width:900px){.dp{grid-template-columns:1fr}.dp-clock{margin-left:0;width:100%}}
+.dp-wave-h i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin:0 4px 0 10px}.dp-k1{background:#E6E6E6}.dp-k2{background:#5AA9E6}
+.uw-simdlg{padding:16px 20px}
+.dp-screen canvas{max-height:calc(100vh - 330px);width:auto;max-width:100%;margin:0 auto}
