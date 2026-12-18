@@ -23,10 +23,10 @@
 people:
   # Directors
   - { name: "Ada Mahdavi", roles: [director, digital-lead], project: "", degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
-  - { name: "Matthew Chen", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
+  - { name: "Matthew Chen", roles: [director], degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
   - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/gerryjrchen/", email: "" }
-  - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/parkwilliamy", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "w5park@uwaterloo.ca" }
-  - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/gusharov/", email: "" }
+  - { name: "William Park", roles: [director], degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/parkwilliamy", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "w5park@uwaterloo.ca" }
+  - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "3rd year", github: "", linkedin: "https://www.linkedin.com/in/gusharov/", email: "" }
   - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/dgazizullin/", email: "" }
   - { name: "Eric Su", roles: [director], degree: "Computer Engineering", year: "3rd year", github: "https://github.com/e24su", linkedin: "https://www.linkedin.com/in/eric-su-/", email: "e24su@uwaterloo.ca" }
   - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "", email: "leo@leoqi.ca" }
