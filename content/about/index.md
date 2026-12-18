@@ -2,7 +2,7 @@
 title: About Us
 type: uwpage
 label: About
-lede: "Chips and systems designed by students."
+lede: "The full ASIC design flow, made accessible to students."
 summary: "UWASIC is a student-led ASIC and FPGA design team at the University of Waterloo."
 ---
 
