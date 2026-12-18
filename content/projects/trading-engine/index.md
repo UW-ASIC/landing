@@ -3,8 +3,8 @@ title: Ethernet Trading Engine
 featured: true
 weight: 30
 mark: TRADE-10G
-tagline: A trading system designed to process Nasdaq market data over a 10G Ethernet UDP stack on custom FPGA hardware
-summary: Built around a custom 10G Ethernet datapath, made entirely from student-designed peripherals and IP. Next, it grows into a complete trading system that takes live Nasdaq market data over UDP and makes trading decisions in hardware, in real time.
+tagline: An FPGA trading system designed to process Nasdaq market data
+summary: Built around a custom 10G Ethernet datapath, made entirely from student-designed peripherals and IP. Expanded into a trading system that takes live Nasdaq market data over UDP and makes trading decisions in hardware with minimal latency.
 category: digital
 process_tag: "Winter 26 - Winter 27"
 concept: false
