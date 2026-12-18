@@ -8,8 +8,8 @@
   {{- $rs := slice }}{{ range .roles }}{{ $rs = $rs | append (index $lab . | default .) }}{{ end }}
   {{- $pg := cond (ne (.project | default "") "") (site.GetPage (printf "/projects/%s" (.project | default ""))) nil }}
   {{- $q := merge . (dict "role" (delimit $rs " · ")) }}
-  {{- with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}
-  {{- if or (in .roles "director") (in .roles "operations") }}{{ $dirs = $dirs | append $q }}{{ else }}{{ $rest = $rest | append $q }}{{ end }}
+  {{- /* the project link shows only under Project leads, never under Directors */ -}}
+  {{- if or (in .roles "director") (in .roles "operations") }}{{ $dirs = $dirs | append $q }}{{ else }}{{ with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}{{ $rest = $rest | append $q }}{{ end }}
 {{- end -}}
 <div class="uw uw-team" data-net="margin">
   <div class="wrap">
