@@ -1,4 +1,4 @@
-{{- /* Team, set like a signed sheet: Directors (incl. Head of Operations), then Project leads who aren't directors,
+{{- /* Team, set like a signed sheet: one list of leads (directors and Head of Operations first, then project leads),
      each name on its own line with a mark. Every role a person holds is named on their line, with degree and year
      under it. Advisors below, quieter and dashed. Data: data/team.yaml (people, advisors). */ -}}
 {{- $t := hugo.Data.team -}}
@@ -8,7 +8,7 @@
   {{- $rs := slice }}{{ range .roles }}{{ $rs = $rs | append (index $lab . | default .) }}{{ end }}
   {{- $pg := cond (ne (.project | default "") "") (site.GetPage (printf "/projects/%s" (.project | default ""))) nil }}
   {{- $q := merge . (dict "role" (delimit $rs " · ")) }}
-  {{- /* the project link shows only under Project leads, never under Directors */ -}}
+  {{- /* project links show only for leads who are not directors */ -}}
   {{- if or (in .roles "director") (in .roles "operations") }}{{ $dirs = $dirs | append $q }}{{ else }}{{ with $pg }}{{ $q = merge $q (dict "proj" .Title "url" .RelPermalink) }}{{ end }}{{ $rest = $rest | append $q }}{{ end }}
 {{- end -}}
 <div class="uw uw-team" data-net="margin">
@@ -20,9 +20,9 @@
     </div>
     <div class="so">
       <p class="so-doc mono"><span>UWASIC leads</span><span>{{ now.Year }}</span></p>
-      {{- range $g := slice (dict "lab" "Directors" "ps" $dirs) (dict "lab" "Project leads" "ps" $rest) }}{{ with $g.ps }}
+      {{- /* one list: directors and Head of Operations first, then project leads, in data/team.yaml order */ -}}
+      {{- range $g := slice (dict "ps" ($dirs | append $rest)) }}{{ with $g.ps }}
       <div class="so-grp">
-        <p class="so-lab mono">{{ $g.lab }}</p>
         <ul class="so-row" role="list" style="--k:{{ len . }}">
           {{- range . }}
           <li class="so-p{{ if not .name }} tba{{ end }}">
