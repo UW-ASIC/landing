@@ -3,7 +3,7 @@ title: Camera SoC
 featured: true
 weight: 10
 mark: CAM-SOC
-tagline: A camera system with specialized hardware to minimize software overload
+tagline: A camera system with specialized hardware to minimize software processing
 summary: Off-the-shelf sensor; everything else is ours. A custom ISP, CPU subsystem and image encoding on chip, with live display, photo capture to SD card and a gallery of previous shots.
 category: digital
 process_tag: "Winter 27 - Fall 27"
