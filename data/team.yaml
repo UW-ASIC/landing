@@ -29,7 +29,7 @@ people:
   - { name: "Gregory Usharov", roles: [director], degree: "Electrical Engineering", year: "3rd year", github: "", linkedin: "https://www.linkedin.com/in/gusharov/", email: "" }
   - { name: "Damir Gazizullin", roles: [director], degree: "Electrical Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/dgazizullin/", email: "" }
   - { name: "Eric Su", roles: [director], degree: "Computer Engineering", year: "3rd year", github: "https://github.com/e24su", linkedin: "https://www.linkedin.com/in/eric-su-/", email: "e24su@uwaterloo.ca" }
-  - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "https://github.com/ryan-uwaterloo", linkedin: "", email: "" }
+  - { name: "Ryan Ellis", roles: [digital-lead], project: "", degree: "Computer Engineering", year: "Master's", github: "https://github.com/ryan-uwaterloo", linkedin: "https://www.linkedin.com/in/ryandnellis/", email: "" }
   - { name: "Ethan Sun", roles: [analog-lead], project: "", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/sunezh/", email: "" }
   - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "", email: "leo@leoqi.ca" }
 
