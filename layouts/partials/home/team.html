@@ -26,7 +26,7 @@
       <div class="so-grp">
         <ul class="so-row" role="list" style="--k:{{ len . }}">
           {{- range . }}
-          <li class="so-p{{ if not .name }} tba{{ end }}">
+          <li class="so-p{{ if not .name }} tba{{ end }}"{{ with .name }} id="person-{{ . | urlize }}"{{ end }}>
             <span class="so-name">{{ .name | default "Name TBA" }}</span>
             <span class="so-line" aria-hidden="true"></span>
             <span class="so-meta"><span class="so-role mono"><i aria-hidden="true"></i>{{ .role }}{{ $u := .url }}{{ with .proj }}<a class="so-proj" href="{{ $u }}">{{ . }}</a>{{ end }}</span></span>

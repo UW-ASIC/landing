@@ -475,3 +475,8 @@ body:has(.dc-card) .foot-qr{display:none}
 .so-row{column-gap:32px}
 .so-p{flex-basis:310px}
 .so-foot .pl a{width:28px;height:28px}
+
+/* lead names link to their card in the team section */
+.person-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;transition:text-decoration-color .15s,color .15s}
+.person-link:hover,.person-link:focus-visible{color:#fff;text-decoration-color:var(--red)}
+.so-p:target .so-name{color:var(--red)}
