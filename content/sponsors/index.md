@@ -14,6 +14,8 @@ summary: "Sponsor or collaborate with UWASIC."
 
 {{< sponsor-cards >}}
 
+{{< hide >}}
+
 ## How sponsorship works
 
 {{< tba "The process from first contact to agreement, and what sponsors get." >}}
@@ -25,3 +27,5 @@ summary: "Sponsor or collaborate with UWASIC."
 ## Collaboration details
 
 {{< tba "How we work with companies, labs and other student teams on tapeouts, tools, talks and events." >}}
+
+{{< /hide >}}
