@@ -1,8 +1,7 @@
 ---
-title: Sponsors
+title: Sponsorship & Collaboration
 type: uwpage
-label: Sponsorship and collaboration
-lede: "Sponsors put student designs into silicon"
+label: Sponsors
 summary: "Sponsor or collaborate with UWASIC."
 ---
 
