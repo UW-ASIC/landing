@@ -17,6 +17,9 @@ viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-asset
 status: taped-out
 # working silicon: adds the "Chip validated" badge
 validated: true
+# leads who are no longer on the team (current members are set in data/team.yaml)
+project_leads:
+  - { name: "Roni Kant", linkedin: "https://www.linkedin.com/in/roni-kant/" }
 preview: layout.jpg
 # images in the project row slideshow, in order (first one shows first)
 slides: [layout.jpg, game.jpg]

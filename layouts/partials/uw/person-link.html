@@ -1,6 +1,6 @@
-{{- /* A lead's name. Links to their card in the home page team section when they are listed in data/team.yaml. Context: lead dict */ -}}
+{{- /* A lead's name. Links to their card in the home page team section when they are listed in data/team.yaml, otherwise to their LinkedIn if given. Context: lead dict */ -}}
 {{- $n := .name -}}
 {{- if $n -}}
 {{- $listed := where (hugo.Data.team.people | default slice) "name" $n -}}
-{{- if $listed }}<a class="person-link" href="{{ "/" | relURL }}#person-{{ $n | urlize }}">{{ $n }}</a>{{ else }}<span>{{ $n }}</span>{{ end -}}
+{{- if $listed }}<a class="person-link" href="{{ "/" | relURL }}#person-{{ $n | urlize }}">{{ $n }}</a>{{ else if .linkedin }}<a class="person-link" href="{{ .linkedin }}" target="_blank" rel="noopener">{{ $n }}</a>{{ else }}<span>{{ $n }}</span>{{ end -}}
 {{- else }}<span>TBA</span>{{ end -}}

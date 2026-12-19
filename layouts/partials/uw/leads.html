@@ -1,7 +1,8 @@
-{{- /* Project leads for one project page: its front-matter project_leads, plus anyone in data/team.yaml whose
-     `project` is (or, as a list, includes) this project's folder name. Returns a slice of people. */ -}}
+{{- /* Project leads for one project page: anyone in data/team.yaml whose
+     `project` is (or, as a list, includes) this project's folder name, then the page's front-matter project_leads (past members: { name, linkedin }). Returns a slice of people. */ -}}
 {{- $p := . -}}
 {{- $slug := $p.File.ContentBaseName -}}
-{{- $out := $p.Params.project_leads | default slice -}}
+{{- $out := slice -}}
 {{- range (hugo.Data.team.people | default slice) }}{{ $ps := cond (reflect.IsSlice .project) .project (slice .project) }}{{ if and .project (in $ps $slug) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- range ($p.Params.project_leads | default slice) }}{{ $out = $out | append . }}{{ end -}}
 {{- return $out -}}
