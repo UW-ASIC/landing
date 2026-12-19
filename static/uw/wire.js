@@ -331,6 +331,14 @@
   function rebuild() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; if (layoutKey() !== builtKey) build(); }); }
 
   function start() {
+    /* the gate's output wire stays hidden until the header's XOR lights up, so it never sits on top of the netlist
+       animation; tied to the gate's own animation, so it also waits while the intro is held (intro.html) */
+    var xr = hdr.querySelector('.xr'), an = xr && xr.getAnimations ? xr.getAnimations() : [];
+    if (!RM.matches && an.length) {
+      root.classList.add('uww-pre');
+      var show = function () { root.classList.remove('uww-pre'); };
+      Promise.all(an.map(function (a) { return a.finished; })).then(show, show);
+    }
     build();
     /* once fonts and images are in, route again if anything moved, then tell the intro it can start (see intro.html) */
     var loaded = new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
