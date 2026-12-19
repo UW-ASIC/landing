@@ -28,6 +28,7 @@ gallery:
 project_leads:
   - { name: "Ryan Ellis" }
   - { name: "Gerry Chen" }
+  - { name: "Damir Gazizullin" }
 links:
   - { label: GitHub, url: "https://github.com/UW-ASIC/Crypto-Digital-Top" }
 ---
