@@ -562,3 +562,6 @@ body:has(.dc-card) .foot-qr{display:none}
 @media (max-width:900px){.dp{grid-template-columns:1fr}.dp-layout{grid-column:auto}.dp-layout canvas{min-height:360px}}
 .dp-layout canvas{flex:none;aspect-ratio:161/226;min-height:0;height:auto}
 @media (max-width:900px){.dp-layout{grid-row:auto}.dp-layout canvas{max-height:70vh;width:auto;max-width:100%;margin:0 auto}}
+
+/* intro waits on its first frame until the page is ready (layouts/partials/home/intro.html) */
+#uw-intro.uw-hold, #uw-intro.uw-hold *{animation-play-state:paused!important}

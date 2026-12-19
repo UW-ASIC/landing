@@ -310,7 +310,10 @@
   }
   function kick() { if (!live && net) { live = true; requestAnimationFrame(tick); } }
 
+  var builtKey = '';
+  function layoutKey() { return [innerWidth, innerHeight, root.scrollWidth, root.scrollHeight, document.fonts ? document.fonts.status : ''].join(); }
   function build() {
+    builtKey = layoutKey();
     if (svg) svg.remove();
     var W = root.scrollWidth, H = root.scrollHeight;
     svg = el('svg', { 'class': 'uww-svg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
@@ -323,12 +326,20 @@
     sync();
   }
   var pend = false;
-  function rebuild() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; build(); }); }
+  /* routing reads a lot of layout, so skip rebuilds when nothing it depends on has moved (ResizeObserver fires on
+     observe, and load / font events arrive separately during the intro) */
+  function rebuild() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; if (layoutKey() !== builtKey) build(); }); }
 
   function start() {
     build();
-    addEventListener('load', rebuild);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+    /* once fonts and images are in, route again if anything moved, then tell the intro it can start (see intro.html) */
+    var loaded = new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
+    Promise.all([document.fonts && document.fonts.ready, loaded]).then(function () {
+      requestAnimationFrame(function () {
+        if (layoutKey() !== builtKey) build();
+        requestAnimationFrame(function () { document.dispatchEvent(new Event('uww-ready')); });
+      });
+    });
     addEventListener('scroll', sync, { passive: true });
     addEventListener('pageshow', sync);
     if (window.visualViewport) {

@@ -122,6 +122,11 @@
   /* pin the 2400x840 artwork so the animated wordmark sits exactly on the HTML logo slot (wordmark origin in the
      artwork: x 643.842, y 231.974, width 560 at scale 1) */
   var hdr = document.getElementById('uw-intro'); if (!hdr) return;
+  /* hold the intro on its first frame until fonts, images and the wire routing are done, so a slow first load
+     can't freeze the page halfway through the animation (released by wire.js, or after 3 s at most) */
+  hdr.classList.add('uw-hold');
+  var go = function () { hdr.classList.remove('uw-hold'); };
+  document.addEventListener('uww-ready', go, { once: true }); setTimeout(go, 3000);
   var art = hdr.querySelector('.uw-art'), slot = hdr.querySelector('.uw-logo-slot');
   function pin() {
     var h = hdr.getBoundingClientRect(), r = slot.getBoundingClientRect();
