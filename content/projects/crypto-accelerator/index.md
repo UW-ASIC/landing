@@ -3,15 +3,15 @@ title: Crypto Accelerator
 featured: true
 weight: 65
 mark: AES-SHA
-tagline: A scalable AES / SHA-256 encryption accelerator in silicon
-summary: A scalable cryptographic accelerator for AES and SHA-256 encryption, for IoT devices that need to cut CPU cycles and save energy. An exercise in logic optimization, with a big focus on control flow and arbitration logic.
+tagline: An AES-256 accelerator that encrypts straight from memory
+summary: "With just three memory addresses from the CPU, this fetches the key and text from external flash, encrypts them, and writes the result back on its own. Built around a shared data bus so more engines like SHA-256 can be added, and a single shared S-box to fit AES-256 into 8 Tiny Tapeout tiles!"
 category: digital
 process_tag: "SKY130"
 concept: false
 topics: ["Hardware Security", "Hashing Algorithms"]
 info:
   - { label: "Process", value: "SkyWater SKY130 PDK" }
-  - { label: "Algorithms", value: "AES, SHA-256" }
+  - { label: "Algorithms", value: "AES-256" }
   - { label: "Toolchain", value: "Yosys, OpenROAD, Verilator, Cocotb" }
 # Tiny Tapeout 3D layout viewer for the taped-out chip
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttsky26a%2Ftt_um_uwasic_crypto%2Ftt_um_uwasic_crypto.oas&pdk=sky130A"
