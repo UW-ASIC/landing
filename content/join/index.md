@@ -16,6 +16,7 @@ Members range from undergrads to master's students, and no prior chip design bac
 
 Every member joins a project and a subteam under its project lead. Projects run across digital design, from RTL to GDS and FPGA systems, and analog design, from schematic to layout and mixed-signal circuits. [See our projects]({{< relref "/projects" >}}).
 
+{{< hide >}}
 ## How onboarding works
 
 {{< tba "The onboarding steps after joining the Discord, and how new members are placed on a project." >}}
@@ -27,3 +28,4 @@ Every member joins a project and a subteam under its project lead. Projects run 
 ## FAQ
 
 {{< tba "Common questions from new members: time commitment, co-op terms, remote work." >}}
+{{< /hide >}}
