@@ -23,7 +23,7 @@
 
 people:
   # Directors
-  - { name: "Ada Mahdavi", roles: [director, digital-lead], project: [camera-soc, trading-engine], degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
+  - { name: "Ada Mahdavi", roles: [director], project: [camera-soc, trading-engine], degree: "Computer Engineering", year: "2nd year", github: "https://github.com/AdaMahdavi", linkedin: "https://www.linkedin.com/in/ada-mahdavi/", email: "ada.mahdavi@uwaterloo.ca" }
   - { name: "Matthew Chen", roles: [director], project: "tiny-tracer", degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/matthewychen", linkedin: "https://www.linkedin.com/in/matthewychen", email: "m483chen@uwaterloo.ca" }
   - { name: "Gerry Chen", roles: [director], degree: "Computer Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/gerryjrchen/", email: "" }
   - { name: "William Park", roles: [director], project: "tiny-tracer", degree: "Electrical Engineering", year: "3rd year", github: "https://github.com/parkwilliamy", linkedin: "https://www.linkedin.com/in/parkwilliamy/", email: "w5park@uwaterloo.ca" }
