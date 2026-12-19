@@ -6,7 +6,7 @@ mark: AES-SHA
 tagline: A hardware AES-256 engine that takes encryption off the CPU
 summary: "Built for IoT and embedded devices that need to keep their data secure without burning CPU cycles and battery on it. This takes over AES-256 encryption entirely, so the processor only has to point to the data and pick up the result, and is designed to take on more engines like SHA-256 hashing down the line!"
 category: digital
-process_tag: "SKY130"
+process_tag: "Summer 25 - Fall 26"
 concept: false
 topics: ["Hardware Security", "Hashing Algorithms"]
 info:
