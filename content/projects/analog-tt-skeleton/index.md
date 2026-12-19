@@ -11,7 +11,6 @@ topics: ["Analog Design", "Clocking", "Tapeout"]
 info:
   - { label: "Platform", value: "Tiny Tapeout" }
   - { label: "Blocks", value: "PLL, bandgap reference" }
-  - { label: "Process", value: "" }
 status: earlier
 preview: layout.jpg
 block: ""

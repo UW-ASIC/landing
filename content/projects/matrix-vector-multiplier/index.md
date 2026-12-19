@@ -12,7 +12,6 @@ topics: ["Analog Design", "Analog Compute", "Data Converters"]
 info:
   - { label: "Process", value: "SkyWater SKY130" }
   - { label: "Tapeout", value: "Tiny Tapeout, planned" }
-  - { label: "Toolchain", value: "" }
 status: in-progress
 preview: layout.jpg
 block: ""
