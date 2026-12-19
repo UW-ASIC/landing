@@ -4,7 +4,6 @@
   <a class="dc-qr" href="{{ $d }}" rel="noopener"><img src="{{ "uw/discord-qr.svg" | relURL }}" width="112" height="112" alt="QR code for the UWASIC Discord invite"></a>
   <div class="dc-t">
     <p class="dc-h">Scan to join our Discord</p>
-    <a class="dc-u mono" href="{{ $d }}" rel="noopener">{{ replace $d "https://" "" }}</a>
     {{- if .btn }}<a class="btn btn-red" href="{{ $d }}" rel="noopener">Join our Discord <span aria-hidden="true">↗</span></a>{{ end }}
   </div>
 </div>
