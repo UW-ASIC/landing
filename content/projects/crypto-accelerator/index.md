@@ -10,8 +10,7 @@ process_tag: "Summer 25 - Fall 26"
 concept: false
 topics: ["Hardware Security", "Hashing Algorithms"]
 info:
-  - { label: "Process", value: "SkyWater SKY130 PDK" }
-  - { label: "Algorithms", value: "AES-256" }
+  - { label: "Process / Tapeout", value: "SkyWater 130nm PDK, Tiny Tapeout, submitted S26" }
   - { label: "Toolchain", value: "Yosys, OpenROAD, Verilator, Cocotb" }
 # Tiny Tapeout 3D layout viewer for the taped-out chip
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttsky26a%2Ftt_um_uwasic_crypto%2Ftt_um_uwasic_crypto.oas&pdk=sky130A"
