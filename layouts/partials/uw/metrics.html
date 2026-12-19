@@ -1,10 +1,12 @@
-{{- /* Metrics bar: data/metrics.yaml; empty values show "—", two are counted from the project pages */ -}}
+{{- /* Metrics bar: data/metrics.yaml; empty values show "—", two are counted from the project pages; numbers count up when scrolled into view (static/uw/count.js) */ -}}
 {{- $m := hugo.Data.metrics | default dict -}}
 {{- $ps := (site.GetPage "/projects").Pages -}}
 {{- $tot := $m.total_projects | default (string (len $ps)) -}}
 {{- $to := $m.taped_out | default (string (len (where $ps "Params.status" "taped-out"))) -}}
 <dl class="metrics">
   {{- range slice (dict "k" "Total members" "v" $m.total_members) (dict "k" "Active semester members" "v" $m.active_members) (dict "k" "Total projects" "v" $tot) (dict "k" "Taped-out chips" "v" $to) }}
-  <div><dt>{{ .k }}</dt><dd{{ if not .v }} class="tba"{{ end }}>{{ .v | default "—" }}</dd></div>
+  {{- $n := findRE `^\d+` (string .v) 1 }}
+  <div><dt>{{ .k }}</dt><dd{{ if not .v }} class="tba"{{ end }}{{ with $n }} data-count="{{ index . 0 }}"{{ end }}>{{ .v | default "—" }}</dd></div>
   {{- end }}
 </dl>
+<script src="{{ "uw/count.js" | relURL }}" defer></script>
