@@ -4,7 +4,7 @@ featured: true
 weight: 65
 mark: DINO
 tagline: "The Chrome Dino game implemented on silicon. UWASIC's first chip!"
-summary: "Reads a gamepad Pmod for jump and duck, and drives VGA video and audio straight from the chip. With no gamepad connected, its built-in autoplayer takes over and plays on its own. Taped out through Tiny Tapeout, then validated and demoed on real silicon. See the game logic in detail and watch the chip play live with the button below!"
+summary: "With a gamepad Pmod registering player input, and VGA video and audio output driven straight from the chip, this also comes with an autoplayer mode that plays the game on its own when no gamepad is connected. Taped out through Tiny Tapeout, then validated and demoed on real silicon. You may see details on the game logic and the chip played live by clicking the button below!"
 category: digital
 process_tag: "Winter 25"
 concept: false
