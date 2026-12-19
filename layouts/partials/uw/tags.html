@@ -1,7 +1,8 @@
-{{- /* Project tags: status (in progress / finished), process (FPGA or PDK name), optional concept. Context: page */ -}}
+{{- /* Project tags: status (in progress / finished), process (FPGA or PDK name), optional concept; `validated: true` adds a "Chip validated" badge. Context: page */ -}}
 {{- $st := .Params.status -}}
 <span class="tags">
   <span class="st {{ if eq $st "in-progress" }}in-progress{{ else }}taped-out{{ end }}"><i></i>{{ if eq $st "in-progress" }}In progress{{ else }}Finished{{ end }}</span>
+  {{- if .Params.validated }}<span class="st validated"><i aria-hidden="true"></i>Chip validated</span>{{ end }}
   {{- with .Params.process_tag }}<span class="tag tag-proc{{ if eq . "FPGA" }} fpga{{ end }}">{{ . }}</span>{{ end }}
   {{- if .Params.concept }}<span class="tag tag-concept">Concept</span>{{ end }}
 </span>

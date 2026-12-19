@@ -1,7 +1,7 @@
 ---
 title: Dino Game
 featured: true
-weight: 65
+weight: 70
 mark: DINO
 tagline: "The Chrome Dino game implemented on silicon. UWASIC's first chip!"
 summary: "With a gamepad Pmod registering player input, and VGA video and audio output driven straight from the chip, this also comes with an autoplayer mode that plays the game on its own when no gamepad is connected. Taped out through Tiny Tapeout, then validated and demoed on real silicon. You may see details on the game logic and the chip played live by clicking the button below!"
@@ -15,6 +15,8 @@ info:
 # Tiny Tapeout 3D layout viewer for the taped-out chip
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttihp25a%2Ftt_um_uwasic_dinogame%2Ftt_um_uwasic_dinogame.oas&pdk=ihp-sg13g2"
 status: taped-out
+# working silicon: adds the "Chip validated" badge
+validated: true
 preview: layout.jpg
 # images in the project row slideshow, in order (first one shows first)
 slides: [layout.jpg, game.jpg]

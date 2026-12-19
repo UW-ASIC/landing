@@ -1,7 +1,7 @@
 ---
 title: Crypto Accelerator
 featured: true
-weight: 70
+weight: 65
 mark: AES-SHA
 tagline: A scalable AES / SHA-256 encryption accelerator in silicon
 summary: A scalable cryptographic accelerator for AES and SHA-256 encryption, for IoT devices that need to cut CPU cycles and save energy. An exercise in logic optimization, with a big focus on control flow and arbitration logic.

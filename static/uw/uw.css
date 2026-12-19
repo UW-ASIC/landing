@@ -583,3 +583,6 @@ body:has(.dc-card) .foot-qr{display:none}
 .slide-dot.on{background:var(--red);border-color:var(--red)}
 @media (pointer:coarse){.slide-btn{width:34px;height:30px}.slide-dot{width:10px;height:10px}}
 @media (prefers-reduced-motion:reduce){.row-frame .slide{transition:none}}
+
+/* "Chip validated" badge (partials/uw/tags.html): same pill as the status, with a check instead of the dot */
+.uw .st.validated i{width:10px;height:6px;border-radius:0;background:none;border-left:2px solid var(--sc);border-bottom:2px solid var(--sc);transform:translateY(-2px) rotate(-45deg)}
