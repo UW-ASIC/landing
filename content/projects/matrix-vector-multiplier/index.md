@@ -6,7 +6,7 @@ mark: MVM-CAP
 tagline: An analog matrix math engine that computes with capacitors instead of logic gates
 summary: A full signal chain of input DACs, sample-and-hold, a capacitor crossbar, SAR ADCs and StrongARM comparators.
 category: analog
-process_tag: "Fall 25"
+process_tag: "Summer 26 - Summer 27"
 concept: false
 topics: ["Analog Design", "Analog Compute", "Data Converters"]
 info:
