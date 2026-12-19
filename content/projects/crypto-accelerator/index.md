@@ -24,6 +24,10 @@ block_dark: true
 block_caption: Top level, with the AES and SHA cores on a shared data bus, the control unit and the memory interface between the host CPU and external memory.
 gallery:
   - { src: layout.jpg, caption: "Layout." }
+# lead order (current members still link to their team cards)
+project_leads:
+  - { name: "Ryan Ellis" }
+  - { name: "Gerry Chen" }
 links:
   - { label: GitHub, url: "https://github.com/UW-ASIC/Crypto-Digital-Top" }
 ---
