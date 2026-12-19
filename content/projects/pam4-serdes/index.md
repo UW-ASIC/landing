@@ -6,7 +6,7 @@ mark: PAM4-56G
 tagline: 64 lanes in, one 56 Gb/s stream out, and back again
 summary: A full PAM4 SerDes transceiver that turns 64 parallel lanes at 875 Mb/s into one 56 Gb/s stream. More than 40 circuit blocks, all designed by students, including transmit and receive equalization, a 14 GHz PLL and clock and data recovery.
 category: analog
-process_tag: "ASAP7"
+process_tag: "Summer 26 - Summer 27"
 concept: false
 topics: ["Mixed-Signal Design", "High-Speed SerDes", "Behavioural Modelling"]
 info:
