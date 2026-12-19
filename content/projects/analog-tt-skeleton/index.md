@@ -17,4 +17,7 @@ preview: layout.jpg
 block: ""
 gallery:
   - { src: layout.jpg, caption: "Layout." }
+# leads who are no longer on the team (current members are set in data/team.yaml)
+project_leads:
+  - { name: "Omar El-Sawy", linkedin: "https://www.linkedin.com/in/omar-el-sawy/" }
 ---

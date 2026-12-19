@@ -24,4 +24,7 @@ milestones:
   - { term: "Done", text: "Core-block schematics verified across corners and -40 °C to 125 °C", done: true }
   - { term: "Now", text: "Layout", done: false }
   - { term: "Next", text: "Tapeout on Tiny Tapeout", done: false }
+# leads who are no longer on the team (current members are set in data/team.yaml)
+project_leads:
+  - { name: "Omar El-Sawy", linkedin: "https://www.linkedin.com/in/omar-el-sawy/" }
 ---

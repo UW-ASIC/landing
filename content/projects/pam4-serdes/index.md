@@ -22,4 +22,7 @@ links:
 milestones:
   - { term: "F26", text: "Full-system Verilog-A model, error-free in simulation", done: true }
   - { term: "Now", text: "Transistor-level schematics and layout", done: false }
+# leads who are no longer on the team (current members are set in data/team.yaml)
+project_leads:
+  - { name: "Omar El-Sawy", linkedin: "https://www.linkedin.com/in/omar-el-sawy/" }
 ---
