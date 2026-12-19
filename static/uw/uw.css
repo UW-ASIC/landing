@@ -565,3 +565,5 @@ body:has(.dc-card) .foot-qr{display:none}
 
 /* intro waits on its first frame until the page is ready (layouts/partials/home/intro.html) */
 #uw-intro.uw-hold, #uw-intro.uw-hold *{animation-play-state:paused!important}
+/* phones: cards stack in a column, so the 310px basis above became a 310px height and spread each card out */
+@media (max-width:560px){.so-p,.so-ext .so-p{flex-basis:auto;align-content:start}.so-row{gap:22px}.so-name{font-size:27px}}
