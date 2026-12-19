@@ -16,7 +16,7 @@ Members range from undergrads to master's students, and no prior chip design bac
 
 ## What you'll work on
 
-New members may join a project and a subteam under its project lead. Projects run across digital design, from RTL to GDS and FPGA systems, and analog design, from schematic to layout and mixed-signal circuits. [See our projects]({{< relref "/projects" >}}). Various toolchain and methodology trainings may be offered alongside your project deliverables, to facilitate chances to contribute regardless of prior background.
+New members may join a project and a subteam under its project lead. Projects run across digital design, from RTL to GDS and FPGA systems, and analog design, from schematic to layout and mixed-signal circuits. [See our projects]({{< relref "/projects" >}}). Various toolchain and methodology trainings may be offered alongside your project deliverables, to facilitate chances to contribute regardless of prior experience.
 
 {{< hide >}}
 ## How onboarding works
