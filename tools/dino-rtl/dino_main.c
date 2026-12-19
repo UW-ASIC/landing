@@ -16,6 +16,15 @@ static uint64_t cycles;
 #define REC 12
 static uint32_t ring[RING * REC], ring_n, ev;
 EXPORT("ring") uint32_t *get_ring(void) { return ring; }
+/* every register's current value (two 32-bit words each), for loading the chip state into the layout's gate netlist */
+static uint32_t regbuf[NREG * 2];
+EXPORT("nregs") int nregs(void) { return NREG; }
+EXPORT("regs") uint32_t *get_regs(void) {
+  for (int k = 0; k < NREG; k++) { regbuf[2 * k] = (uint32_t)v[reg_var[k]]; regbuf[2 * k + 1] = (uint32_t)(v[reg_var[k]] >> 32); }
+  return regbuf;
+}
+static uint32_t last_ui;
+EXPORT("ui_in") uint32_t get_ui_in(void) { return last_ui; }
 EXPORT("ring_n") uint32_t get_ring_n(void) { return ring_n; }
 static int rst_cycles;
 static uint32_t last_uo, last_uio;
@@ -46,7 +55,8 @@ EXPORT("run") void run(int n) {
   for (int k = 0; k < n; k++) {
     SET_RST_N(rst_cycles > 0 ? 0 : 1);
     if (rst_cycles > 0) rst_cycles--;
-    SET_UI_IN(pmod_pins());
+    last_ui = pmod_pins();
+    SET_UI_IN(last_ui);
     eval();
     last_uo = (uint32_t)UO_OUT; last_uio = (uint32_t)UIO_OUT;
     if (probe(P_DISPLAY_ON)) {

@@ -5,7 +5,6 @@
   const $ = s => root.querySelector(s), $$ = s => root.querySelectorAll(s);
   const scr = $('.dp-screen canvas'), sctx = scr.getContext('2d');
   const msg = $('.dp-msg'), clockEl = $('.dp-clock'), auto = $('.dp-auto input'), mode = $('.dp-mode');
-  const wave = $('.dp-wave canvas'), wctx = wave.getContext('2d');
   const UP = 0x080, DOWN = 0x040, START = 0x100;            // Gamepad Pmod bits {b,y,select,start,up,down,...}
   const TYPES = ['empty', 'cactus ×3', 'cactus ×2', 'thick cactus', 'thick cactus', 'thin cactus', 'bird, low', 'bird, high'];
   let worker, started = false, held = 0, autopilot = true, hist = [];
@@ -20,21 +19,22 @@
   }
 
   function start() {
+    window.uwDinoLayout && uwDinoLayout.start();
     if (started) { send({ cmd: 'pause', on: false }); return; }
     started = true;
     const init = () => { worker.postMessage({ cmd: 'init', url: $('.dp-wasm').href }); pushPad(); };
     try {
       worker = new Worker($('.dp-worker').href);
-      worker.onmessage = ({ data }) => draw(data);
+      worker.onmessage = ({ data }) => { draw(data); window.uwDinoLayout && uwDinoLayout.feed(data); };
       worker.onerror = () => { worker.terminate(); inline().then(init); };
       init();
     } catch (_) { inline().then(init); }
   }
-  function stop() { send({ cmd: 'pause', on: true }); }
+  function stop() { send({ cmd: 'pause', on: true }); window.uwDinoLayout && uwDinoLayout.stop(); }
   // where workers are blocked, run the same script on the page
   async function inline() {
     const src = await (await fetch($('.dp-worker').href)).text();
-    const shim = { postMessage: d => draw(d) };
+    const shim = { postMessage: d => { draw(d); window.uwDinoLayout && uwDinoLayout.feed(d); } };
     new Function('self', src)(shim);
     worker = { postMessage: d => shim.onmessage({ data: d }), terminate() {} };
   }
@@ -87,38 +87,73 @@
     val('rng', rng.toString(2).padStart(8, '0'));
     const digits = []; for (let i = 4; i >= 0; i--) digits.push((score >> (i * 4)) & 15);
     val('score', digits.join(''));
-    drawWave();
-  }
-
-  function drawWave() {
-    const W = wave.clientWidth, H = wave.height, dpr = devicePixelRatio || 1;
-    if (wave.width !== Math.round(W * dpr)) { wave.width = Math.round(W * dpr); }
-    const Hc = H; wave.style.height = Hc + 'px';
-    wctx.setTransform(wave.width / W, 0, 0, 1, 0, 0);
-    wctx.clearRect(0, 0, W, Hc);
-    const rows = [['button up', r => r[9] & 16], ['jump_pulse', r => r[9] & 2], ['crash', r => r[9] & 1],
-                  ['game_over', r => r[9] & 8], ['game_start', r => r[9] & 4]];
-    const LW = 92, rowH = 16, n = Math.floor((W - LW) / 3), recs = hist.slice(-n), x0 = W - recs.length * 3;
-    wctx.font = '11px "JetBrains Mono", ui-monospace, monospace'; wctx.textBaseline = 'middle';
-    rows.forEach(([name, f], i) => {
-      const y = 4 + i * rowH, lo = y + 12, hi = y + 2;
-      wctx.fillStyle = '#8A8A8A'; wctx.fillText(name, 0, y + 7);
-      wctx.fillStyle = '#2E2E2E'; wctx.fillRect(LW, lo, W - LW, 1);
-      wctx.fillStyle = '#E5322D';
-      recs.forEach((r, k) => { if (!f(r)) return; const x = x0 + k * 3; if (x < LW) return; wctx.fillRect(x, hi, 3, lo - hi + 1); });
-    });
-    // analog traces: position (height) and velocity
-    const ay = 6 + rows.length * rowH + 4, ah = Hc - ay - 4;
-    wctx.fillStyle = '#8A8A8A'; wctx.fillText('position', 0, ay + 8); wctx.fillText('velocity', 0, ay + 22);
-    wctx.strokeStyle = '#2B2B2B'; wctx.beginPath(); wctx.moveTo(LW, ay + ah); wctx.lineTo(W, ay + ah); wctx.stroke();
-    const trace = (f, lo, hi, col) => {
-      wctx.strokeStyle = col; wctx.lineWidth = 1.5; wctx.beginPath();
-      recs.forEach((r, k) => { const x = Math.max(x0 + k * 3, LW), yy = ay + ah - (f(r) - lo) / (hi - lo) * ah; k ? wctx.lineTo(x, yy) : wctx.moveTo(x, yy); });
-      wctx.stroke();
-    };
-    trace(r => -sx(r[1], 6), 0, 28, '#E6E6E6');
-    trace(r => sx(r[2], 4), -7, 7, '#5AA9E6');
   }
 
   window.uwDinoPlay = { start, stop };
+})();
+
+/* Live layout: the chip's gate netlist (extracted from its GDS) drawn with sim.js. Each frame from the worker carries
+   every register value; layout-map.json says which layout gates hold which register bit, so those gates are set to
+   the live values, the netlist settles, then it runs real gate-level clock cycles until the next update. */
+(() => {
+  const root = document.getElementById('dp');
+  if (!root) return;
+  const $ = s => root.querySelector(s);
+  const canvas = $('.dp-layout canvas');
+  let sim, glsl, map, pins, started = false, pending = null, running = false, settledTick = 0;
+  const load = src => new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+
+  async function init() {
+    if (typeof SwissGL === 'undefined') await load($('.dp-l-gl').href);
+    if (typeof VGASimulator === 'undefined') await load($('.dp-l-sim').href);
+    glsl = SwissGL(canvas);
+    const [wasm, gds, m] = await Promise.all([
+      fetch($('.dp-l-gates').href).then(r => r.arrayBuffer()).then(b => WebAssembly.instantiate(b)),
+      fetch($('.dp-l-gds').href).then(r => r.json()),
+      fetch($('.dp-l-map').href).then(r => r.json())]);
+    sim = new VGASimulator(glsl, wasm);
+    sim.load_circuit(gds);
+    map = m; pins = gds.pins;
+    sim.main.set_signal(pins.ena, 1);
+    running = true;
+    glsl.loop(frame);
+  }
+
+  function apply(d) {
+    const { main } = sim, S = main.state;
+    // flatten register words into bits in register order
+    const bits = new Uint8Array(map.nbits);
+    for (let k = 0, o = 0; k < map.widths.length; k++) {
+      const lo = d.regs[2 * k], hi = d.regs[2 * k + 1];
+      for (let b = 0; b < map.widths[k]; b++, o++) bits[o] = b < 32 ? (lo >>> b) & 1 : (hi >>> (b - 32)) & 1;
+    }
+    // lower the clock first: with it high the output latches are transparent and would overwrite the loaded bits
+    main.set_signal(pins.clk, 0);
+    let guard = 0; while (main.run_wave() && guard++ < 10000);
+    for (let i = 0; i < map.gates.length; i += 3) {
+      const g = map.gates[i], v = bits[map.gates[i + 1]] ^ map.gates[i + 2];
+      if ((S[g] & 1) !== v) main.set_signal(g, v);
+    }
+    for (let i = 0; i < 8; i++) main.set_signal(pins[`ui_in[${i}]`], (d.ui >> i) & 1);
+    main.set_signal(pins.rst_n, 1);
+    guard = 0; while (main.run_wave() && guard++ < 10000);
+    guard = 0; while (main.update_all() && guard++ < 50);   // latches not reached by the wave above
+    sim.tick = 1000;           // even tick: the next step() raises the clock
+  }
+
+  function frame() {
+    if (!running || root.offsetParent === null) return;
+    if (pending) { apply(pending); pending = null; }
+    const t0 = performance.now();
+    let n = 0;
+    while (performance.now() - t0 < 6 && n < 20000) { for (let i = 0; i < 256; i++) sim.step(); n += 256; }
+    glsl.adjustCanvas();
+    sim.draw_circuit(n);
+  }
+
+  window.uwDinoLayout = {
+    start() { if (!started) { started = true; init().catch(e => { console.warn('layout view unavailable', e); $('.dp-layout').hidden = true; }); } else running = true; },
+    stop() { running = false; },
+    feed(d) { if (d.regs) pending = d; },
+  };
 })();

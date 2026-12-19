@@ -49,7 +49,8 @@ function loop() {
     if (n - readN > RING) readN = n - RING;
     const ring = new Uint32Array(ex.memory.buffer, ringPtr, RING * REC);
     for (; readN < n; readN++) { const o = (readN % RING) * REC; recs.push(Array.from(ring.subarray(o, o + REC))); }
-    self.postMessage({ fb, recs, mhz, cycles: cycles(), live: [ex.probe(3), ex.probe(4), ex.probe(5), ex.probe(6), ex.probe(7), ex.probe(8), ex.probe(9), ex.probe(22), ex.probe(20)] }, [fb.buffer]);
+    self.postMessage({ fb, recs, mhz, cycles: cycles(), live: [ex.probe(3), ex.probe(4), ex.probe(5), ex.probe(6), ex.probe(7), ex.probe(8), ex.probe(9), ex.probe(22), ex.probe(20)],
+      regs: new Uint32Array(ex.memory.buffer, ex.regs(), ex.nregs() * 2).slice(), ui: ex.ui_in() }, [fb.buffer]);
   }
   setTimeout(loop, ran ? 0 : 4);
 }

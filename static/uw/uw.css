@@ -545,11 +545,20 @@ body:has(.dc-card) .foot-qr{display:none}
 .dp-row h3{margin:0}
 .dp-crash{justify-self:start}
 .dp-score{font-size:18px;color:#EDEDED;letter-spacing:.06em}
-.dp-wave{grid-column:1/-1;border:1px solid #262626;border-radius:6px;padding:8px 12px 10px;background:#101010}
-.dp-wave-h{display:flex;justify-content:space-between;font-size:13px;color:#8F8F8F;margin-bottom:6px}
-.dp-wave canvas{display:block;width:100%}
 .simdlg-pane[hidden]{display:none}
 @media (max-width:900px){.dp{grid-template-columns:1fr}.dp-clock{margin-left:0;width:100%}}
-.dp-wave-h i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin:0 4px 0 10px}.dp-k1{background:#E6E6E6}.dp-k2{background:#5AA9E6}
 .uw-simdlg{padding:16px 20px}
-.dp-screen canvas{max-height:calc(100vh - 330px);width:auto;max-width:100%;margin:0 auto}
+.dp-screen canvas{max-height:calc(100vh - 260px);width:auto;max-width:100%;margin:0 auto}
+
+/* live layout column in the Dino player */
+.dp{grid-template-columns:minmax(0,1.5fr) minmax(200px,.7fr) minmax(280px,1fr)}
+.dp-layout{display:flex;flex-direction:column;border:1px solid #262626;border-radius:6px;background:#050505;padding:10px;min-width:0}
+.dp-layout[hidden]{display:none}
+.dp-layout-h{display:flex;justify-content:space-between;align-items:baseline;font:600 15px 'Barlow',sans-serif;color:#EDEDED;margin-bottom:6px}
+.dp-layout-h code{font:400 11px 'JetBrains Mono',ui-monospace,monospace;color:#E5322D}
+.dp-layout canvas{flex:1;width:100%;min-height:320px;display:block}
+.dp-layout p{margin:8px 0 0;font-size:12.5px;color:#8F8F8F;line-height:1.45}
+@media (max-width:1100px){.dp{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}.dp-layout{grid-column:2;grid-row:1/span 1}.dp-side{grid-column:1/-1}}
+@media (max-width:900px){.dp{grid-template-columns:1fr}.dp-layout{grid-column:auto}.dp-layout canvas{min-height:360px}}
+.dp-layout canvas{flex:none;aspect-ratio:161/226;min-height:0;height:auto}
+@media (max-width:900px){.dp-layout{grid-row:auto}.dp-layout canvas{max-height:70vh;width:auto;max-width:100%;margin:0 auto}}

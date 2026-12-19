@@ -3,6 +3,11 @@
 <div class="dp" id="dp">
   <a class="dp-worker" href="{{ "uw/dino/worker.js" | relURL }}" hidden tabindex="-1"></a>
   <a class="dp-wasm" href="{{ "uw/dino/dino.wasm" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-l-gl" href="{{ "swissgl.js" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-l-sim" href="{{ "sim.js" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-l-gates" href="{{ "gates.wasm" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-l-gds" href="{{ "gds/10_tt_um_uwasic_dinogame.json" | relURL }}" hidden tabindex="-1"></a>
+  <a class="dp-l-map" href="{{ "uw/dino/layout-map.json" | relURL }}" hidden tabindex="-1"></a>
   <div class="dp-main">
     <div class="dp-screen">
       <canvas width="640" height="480" aria-label="The chip's VGA output"></canvas>
@@ -16,6 +21,11 @@
       <span class="dp-clock mono" title="Clock cycles simulated per second. The real chip runs at 25.175 MHz.">–</span>
     </div>
     <p class="dp-note">The chip's taped-out Verilog, simulated one clock cycle at a time and driven through an emulated Gamepad Pmod. Its output matched the gate netlist extracted from the chip's layout on every one of 3.78 million clock cycles we compared.</p>
+  </div>
+  <div class="dp-layout">
+    <div class="dp-layout-h"><span>Layout</span><code>live</code></div>
+    <canvas aria-label="The chip's layout, with cells lighting up as they switch"></canvas>
+    <p>The chip's physical layout. Many times a second the game's register values are loaded into the layout's gate netlist, which then runs clock cycles of its own. Cells flash as they switch.</p>
   </div>
   <div class="dp-side">
     <section class="dp-card">
@@ -45,6 +55,5 @@
       <h3><span>Score</span><code>score</code></h3><span class="dp-score mono" data-v="score">00000</span>
     </section>
   </div>
-  <div class="dp-wave"><div class="dp-wave-h">Logic analyzer, one column per game tick <span class="mono"><i class="dp-k1"></i>position <i class="dp-k2"></i>velocity</span></div><canvas height="128"></canvas></div>
 </div>
 <script src="{{ "uw/dino/play.js" | relURL }}" defer></script>
