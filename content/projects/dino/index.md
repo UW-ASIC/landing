@@ -10,9 +10,8 @@ process_tag: "Winter 25"
 concept: false
 topics: ["Hardware Game Logic", "VGA"]
 info:
-  - { label: "Process", value: "IHP 130nm (Tiny Tapeout)" }
-  - { label: "Submitted", value: "W25" }
-  - { label: "Silicon", value: "Validated and demoed S26" }
+  - { label: "Process / Tapeout", value: "IHP 130nm PDK, Tiny Tapeout, submitted W25" }
+  - { label: "Bring-up", value: "Validated and demoed S26" }
 # Tiny Tapeout 3D layout viewer for the taped-out chip
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttihp25a%2Ftt_um_uwasic_dinogame%2Ftt_um_uwasic_dinogame.oas&pdk=ihp-sg13g2"
 status: taped-out
