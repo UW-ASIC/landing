@@ -1,6 +1,9 @@
 [build]
   command = "hugo --gc --minify -b $URL"
   publish = "public"
+  # Builds paused to save Netlify credits: "exit 0" cancels every build before it runs.
+  # Delete this line (and push) to turn deploys back on.
+  ignore = "exit 0"
 
 [build.environment]
   HUGO_VERSION = "0.172.3"
