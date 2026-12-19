@@ -1,5 +1,5 @@
 ---
-title: Crypto Accelerator
+title: Cryptographic Accelerator
 featured: true
 weight: 65
 mark: AES-SHA
