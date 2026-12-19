@@ -1,6 +1,7 @@
 # UWASIC site: social links (icons show in the nav and footer; an empty value hides that icon)
 uwasic:
   # Temporarily hidden while the content isn't ready. Set to false to bring them back; nothing is deleted.
+  # The hidden pages are also not built at all: see "cascade" at the end of hugo.yaml, and remove the matching entry there too.
   #   project_details: the "Details" links to each project's own page (and the links into those pages)
   #   about_page:      the About Us page links (nav, footer, "More about us")
   hide:

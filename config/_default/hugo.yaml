@@ -21,3 +21,13 @@ imaging:
     quality: 95
   anchor: smart
 timeout: 600000
+
+# Pages hidden for now (see uwasic.hide in params.yaml) are not built at all, so they
+# can't be opened by URL or show up in the sitemap. Project pages stay listed so their
+# rows still show on the home and projects pages. Delete an entry here (and set its
+# hide flag to false) to bring that page back.
+cascade:
+  - target: { path: "/about" }
+    build: { render: never, list: never }
+  - target: { path: "/projects/*" }
+    build: { render: never }
