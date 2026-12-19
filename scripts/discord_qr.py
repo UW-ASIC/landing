@@ -1,126 +1,271 @@
-"""Regenerate static/uw/discord-qr.svg from the Discord invite in config/_default/params.yaml.
+"""Regenerate static/uw/discord-qr.svg (the Discord invite QR) from the invite in config/_default/params.yaml.
+Run from anywhere:  python3 scripts/discord_qr.py
+Needs: pip install qrcode cairosvg opencv-contrib-python pillow numpy
+It tries all 8 QR masks, decodes each at the site's display sizes (104 and 136 px) and 400 px, plain, blurred and
+inverted, and keeps the most robust one; it prints whether every check passed. Check the output before committing.
 
-Design: UWASIC red on near-black. Data modules are square pads on a die grid (0.8 pad, 0.2 street);
-the finder eyes are a red seal ring and a centre pad drawn on the same grid; the XOR-gate favicon sits in
-the centre like a die in its package. Error correction is H; the cleared centre is 9x9 modules.
-
-The quiet zone in the file is one module: the site shows the code on a dark card, which continues it.
-
-Run from the repo root after changing the invite:  python3 scripts/discord_qr.py
-Needs `qrcode`. If `opencv-contrib-python` and `cairosvg` are installed it also tries all eight masks,
-decodes each one at the sizes the site uses (plain, blurred and inverted) and keeps the most robust.
+Design ("ROUTED"): the code is the die. Hard square tiles in deep red, the favicon's I/O ring of grey pads around it,
+and the XOR gate from static/favicon.svg wired by #FF2A1F leads to three red pads at the favicon's own positions.
 """
-import re
-import qrcode
 
-BG, RED, GREY, PLATE = "#0E0E0E", "#FF2A1F", "#3A3A3A", "#111"
-QUIET = 1        # quiet-zone modules inside the SVG
-CLEAR = 9        # cleared centre, in modules (odd so it centres); about a quarter of the drawn width
-PAD = 0.8        # pad size within each 1x1 module cell
-INSET = (1 - PAD) / 2
-OUT = "static/uw/discord-qr.svg"
+import re, sys, os, math
+import qrcode, cairosvg, cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 url = re.search(r'discord:\s*"([^"]+)"', open("config/_default/params.yaml").read()).group(1)
+GATE_D = re.search(r'id="path32"', open("static/favicon.svg").read()) and \
+    re.search(r'd="(M532 615[^"]+)"', open("static/favicon.svg").read()).group(1)
 
-
-def favicon():
-    """static/favicon.svg without the editor metadata and ids."""
-    body = re.search(r"<svg[^>]*>(.*)</svg>", open("static/favicon.svg").read(), re.S).group(1)
-    body = re.sub(r"<sodipodi:namedview.*?/>|<defs[^>]*/>|<metadata.*?</metadata>", "", body, flags=re.S)
-    body = re.sub(r'\s(?:inkscape|sodipodi):[\w-]+="[^"]*"', "", body)
-    body = re.sub(r'\sid="[^"]*"', "", body)
-    return re.sub(r">\s+<", "><", re.sub(r"\s+", " ", body)).strip()
+DIE, PADC, RED = "#111111", "#262626", "#FF2A1F"
 
 
 def f(v):
-    s = f"{v:.2f}".rstrip("0").rstrip(".")
-    return re.sub(r"^(-?)0\.", r"\1.", s)   # 0.8 -> .8
+    s = f"{v:.3f}".rstrip("0").rstrip(".")
+    return re.sub(r"^(-?)0\.", r"\1.", s) if s not in ("", "-0") else "0"
 
 
-def build(mask):
-    q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, border=0, mask_pattern=mask)
+EC = {"H": qrcode.constants.ERROR_CORRECT_H, "Q": qrcode.constants.ERROR_CORRECT_Q}
+EC_LEVEL = os.environ.get("QRZ_EC", "H")
+
+
+def matrix(mask):
+    q = qrcode.QRCode(error_correction=EC[EC_LEVEL], border=0, mask_pattern=mask)
     q.add_data(url)
     q.make(fit=True)
-    m = q.get_matrix()
-    n = len(m)
-    lo = (n - CLEAR) // 2
-    N = n + 2 * QUIET
+    return q.get_matrix()
 
-    def skip(x, y):  # finder patterns and the logo's square are drawn separately
-        return (x < 7 and y < 7) or (x >= n - 7 and y < 7) or (x < 7 and y >= n - 7) or \
-               (lo <= x < lo + CLEAR and lo <= y < lo + CLEAR)
 
-    # data pads: one path; after each z the pen is back at the pad's corner, so moves are whole modules
-    d, px, py = [], -QUIET, 0
+n = len(matrix(0))           # 33 (version 4-H)
+C = n / 2                    # 16.5, centre of the symbol in module units
+
+
+def is_finder(x, y):
+    return (x < 8 and y < 8) or (x >= n - 8 and y < 8) or (x < 8 and y >= n - 8)
+
+
+def is_align(x, y):
+    return n - 9 <= x <= n - 5 and n - 9 <= y <= n - 5
+
+
+def is_timing(x, y):
+    return (y == 6 or x == 6) and 8 <= max(x, y) <= n - 9
+
+
+def halo_cells(d, tx, ty, k, h):
+    """symbol modules touched by the gate glyph grown by h modules (a placed cell's keep-out halo)."""
+    S = 40                                     # raster px per module
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{n * S}" height="{n * S}" viewBox="0 0 {n} {n}">'
+           f'<path transform="translate({tx} {ty}) scale({k})" d="{d}" fill="#fff" fill-rule="nonzero" '
+           f'stroke="#fff" stroke-width="{2 * h / k}" stroke-linejoin="round"/></svg>')
+    a = cv2.imdecode(np.frombuffer(cairosvg.svg2png(bytestring=svg.encode(), background_color="#000"), np.uint8), 0)
+    return {(x, y) for y in range(n) for x in range(n)
+            if a[y * S + 2:(y + 1) * S - 2, x * S + 2:(x + 1) * S - 2].max() > 127}
+
+
+def is_format(x, y):
+    return (y == 8 and (x < 9 or x >= n - 8)) or (x == 8 and (y < 9 or y >= n - 8))
+
+
+def seg_dist(px, py, ax, ay, bx, by):
+    dx, dy = bx - ax, by - ay
+    t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - ax - t * dx, py - ay - t * dy)
+
+
+def poly_dist(px, py, pts):
+    return min(seg_dist(px, py, *pts[i], *pts[i + 1]) for i in range(len(pts) - 1))
+
+
+def build(cfg, mask):
+    m = matrix(mask)
+    margin, pad, gap = cfg["margin"], cfg["pad"], cfg["gap"]
+    O = margin + pad + gap               # code origin inside the tile
+    N = n + 2 * O
+    tile = cfg["tile"]
+    ins = (1 - tile) / 2
+
+    # ---- gate geometry (module units, symbol coordinates) -----------------------------------
+    clear = set()
+    leads = []
+    gate_svg = ""
+    if cfg.get("gate"):
+        k = cfg["gate_w"] / 528.0                 # glyph is 528 units wide, stroke 88 units
+        gh = 872 * k
+        gy0 = C - gh / 2 + cfg.get("gate_dy", 0)  # top of the output stub
+        tx, ty = C - 268 * k, gy0 + 86 * k
+        gate_svg = (f'<path transform="translate({f(O + tx)} {f(O + ty)}) scale({k:.6f})" fill="{RED}" '
+                    f'fill-rule="evenodd" d="{GATE_D}"/>')
+        if cfg.get("halo") is not None:
+            clear |= halo_cells(GATE_D, tx, ty, k, cfg["halo"])
+        else:
+            hw, hh = cfg["clear_w"], cfg["clear_h"]
+            x0, y0 = int(round(C - hw / 2)), int(round(gy0 + gh / 2 - hh / 2))
+            clear |= {(x, y) for y in range(y0, y0 + hh) for x in range(x0, x0 + hw)}
+        ytop, ybot = gy0, gy0 + gh
+        if cfg.get("leads"):
+            lx = (180 - 268) * k                  # input legs sit 1 stroke either side of centre
+            pin_top = -(gap + pad / 2)            # centre of the top / bottom ring pads (symbol coords)
+            pin_bot = n + gap + pad / 2
+            jog = cfg.get("jog", 4)
+            out = [(C, ytop + 0.05), (C, pin_top)]
+            inl = [(C + lx, ybot - 0.05), (C + lx, ybot + 1.0), (C - jog, ybot + 1.0 + (jog + lx)), (C - jog, pin_bot)]
+            inr = [(2 * C - x, y) for x, y in inl]
+            leads = [out, inl, inr]
+            r = cfg.get("street", 1.15)
+            for x in range(n):
+                for y in range(n):
+                    if any(poly_dist(x + .5, y + .5, p) < r for p in leads):
+                        clear.add((x, y))
+
+    # ---- data tiles ----------------------------------------------------------------------------
+    finder_tiles = cfg["finders"] == "tiles"
+    dpath, fpath, vias = [], [], []
     for y in range(n):
         for x in range(n):
-            if m[y][x] and not skip(x, y):
-                d.append(f"M{f(x + QUIET + INSET)} {f(y + QUIET + INSET)}" if not d else f"m{x - px} {y - py}")
-                d.append(f"h{f(PAD)}v{f(PAD)}h-{f(PAD)}z")
-                px, py = x, y
+            if not m[y][x] or (x, y) in clear and not (is_finder(x, y) or is_align(x, y) or is_format(x, y)
+                                                     or is_timing(x, y)):
+                continue
+            rect = f"M{f(O + x + ins)} {f(O + y + ins)}h{f(tile)}v{f(tile)}h-{f(tile)}z"
+            if (x, y) in clear and is_timing(x, y) and leads:   # a timing module under a lead becomes a via
+                vias.append(rect)
+                continue
+            if is_finder(x, y) and not finder_tiles:
+                continue
+            (fpath if is_finder(x, y) else dpath).append(rect)
 
-    # finder eyes on the same grid: seal ring (outer edge and hole on pad edges) and a 3x3 centre pad
-    eyes = []
-    r, s = 0.5, 7 - 2 * INSET
-    for ex, ey in ((0, 0), (n - 7, 0), (0, n - 7)):
-        X, Y = ex + QUIET + INSET, ey + QUIET + INSET
-        a, h = f(s - 2 * r), f(s - 2 * PAD)
-        eyes.append(f"M{f(X + r)} {f(Y)}h{a}a{r} {r} 0 0 1 {r} {r}v{a}a{r} {r} 0 0 1-{r} {r}h-{a}"
-                    f"a{r} {r} 0 0 1-{r}-{r}v-{a}a{r} {r} 0 0 1 {r}-{r}z"
-                    f"M{f(X + PAD)} {f(Y + PAD)}v{h}h{h}v-{h}z")
-    pupils = "".join(f'<rect x="{f(ex + QUIET + 2 + INSET)}" y="{f(ey + QUIET + 2 + INSET)}" width="{f(3 - 2 * INSET)}" '
-                     f'height="{f(3 - 2 * INSET)}" rx=".25"/>' for ex, ey in ((0, 0), (n - 7, 0), (0, n - 7)))
+    eyes = ""
+    if not finder_tiles:                  # solid, sharp, square eyes; pin-1 chamfer on the top-left one
+        ch = cfg.get("pin1", 0)
+        parts = []
+        for ex, ey in ((0, 0), (n - 7, 0), (0, n - 7)):
+            X, Y = O + ex + ins, O + ey + ins
+            s = 7 - 2 * ins
+            # outer square
+            if ch and (ex, ey) == (0, 0):
+                parts.append(f"M{f(X + ch)} {f(Y)}H{f(X + s)}V{f(Y + s)}H{f(X)}V{f(Y + ch)}z")
+            else:
+                parts.append(f"M{f(X)} {f(Y)}H{f(X + s)}V{f(Y + s)}H{f(X)}z")
+            a, b = O + ex + 1 - ins, O + ey + 1 - ins   # inner hole spans modules 1..5 (+seam)
+            w = 5 + 2 * ins
+            parts.append(f"M{f(a)} {f(b)}v{f(w)}h{f(w)}v-{f(w)}z")
+            parts.append(f"M{f(O + ex + 2 + ins)} {f(O + ey + 2 + ins)}h{f(3 - 2 * ins)}v{f(3 - 2 * ins)}h-{f(3 - 2 * ins)}z")
+        eyes = f'<path fill="{cfg["finder_col"]}" fill-rule="evenodd" d="{"".join(parts)}"/>'
 
-    # centre: a package plate with a grey edge, the favicon cropped to its pin ring
-    p0, ps = lo + QUIET + 0.5, CLEAR - 1
-    logo = (f'<rect x="{f(p0)}" y="{f(p0)}" width="{ps}" height="{ps}" rx=".5" fill="{PLATE}" stroke="{GREY}" stroke-width=".3"/>'
-            f'<svg x="{f(p0)}" y="{f(p0)}" width="{ps}" height="{ps}" viewBox="80 80 840 840">{favicon()}</svg>')
+    # ---- I/O pad ring --------------------------------------------------------------------------
+    ring = ""
+    if cfg.get("ring"):
+        red_pads = set()
+        if cfg.get("leads") or cfg.get("red_pads"):
+            jog = cfg.get("jog", 4)
+            red_pads = {("t", C), ("b", C - jog), ("b", C + jog)}
+        grey, red = [], []
+        for side in "tblr":
+            for i in range(7):
+                c = C + (i - 3) * cfg.get("pitch", 4)
+                if side == "t":
+                    x, y = O + c - pad / 2, margin
+                elif side == "b":
+                    x, y = O + c - pad / 2, N - margin - pad
+                elif side == "l":
+                    x, y = margin, O + c - pad / 2
+                else:
+                    x, y = N - margin - pad, O + c - pad / 2
+                rect = f"M{f(x)} {f(y)}h{f(pad)}v{f(pad)}h-{f(pad)}z"
+                (red if (side, c) in red_pads else grey).append(rect)
+        ring = f'<path fill="{cfg.get("pad_col", PADC)}" d="{"".join(grey)}"/>'
+        if red:
+            ring += f'<path fill="{RED}" d="{"".join(red)}"/>'
 
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {N} {N}">'
-            f'<title>UWASIC Discord: {url}</title>'
-            f'<rect width="{N}" height="{N}" fill="{BG}"/>'
-            f'<g fill="{RED}"><path d="{"".join(d)}"/><path fill-rule="evenodd" d="{"".join(eyes)}"/>{pupils}</g>'
-            f'{logo}</svg>\n'), m, n, lo
+    lead_svg = ""
+    if leads:
+        lw = cfg.get("lead_w", 0.5)
+        ds = "".join("M" + "L".join(f"{f(O + x)} {f(O + y)}" for x, y in p) for p in leads)
+        lead_svg = (f'<path fill="none" stroke="{RED}" stroke-width="{f(lw)}" stroke-linejoin="miter" '
+                    f'stroke-miterlimit="10" d="{ds}"/>')
+
+    frame = ""
+    if cfg.get("frame"):                   # hero-box hairline: die seal ring with chamfered pin-1 corner
+        fi, fw, ch = cfg["frame"]
+        a, b = fi, N - fi
+        frame = (f'<path fill="none" stroke="{cfg.get("frame_col", "#2C2C2C")}" stroke-width="{f(fw)}" '
+                 f'd="M{f(a + ch)} {f(a)}H{f(b)}V{f(b)}H{f(a)}V{f(a + ch)}z"/>')
+
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(N)} {f(N)}" shape-rendering="geometricPrecision">'
+           f'<title>Join the UWASIC Discord: {url}</title>'
+           f'<rect width="{f(N)}" height="{f(N)}" fill="{DIE}"/>{frame}{ring}'
+           f'<path fill="{cfg["data_col"]}" d="{"".join(dpath)}"/>'
+           + (f'<path fill="{cfg["finder_col"]}" d="{"".join(fpath)}"/>' if fpath else "")
+           + f'{eyes}{lead_svg}'
+           + (f'<path fill="{RED}" d="{"".join(vias)}"/>' if vias else "") + f'{gate_svg}</svg>\n')
+    return svg, len(clear)
 
 
-def decode_checks(svg):
-    """(required checks passed, required total, extra checks passed) or None without opencv/cairosvg."""
-    try:
-        import cairosvg, cv2, numpy as np
-    except ImportError:
-        return None
-    we, qd = cv2.wechat_qrcode_WeChatQRCode(), cv2.QRCodeDetector()
-    req = extra = total = 0
-    for px in (96, 104, 112, 120, 136, 160, 400):
-        png = cairosvg.svg2png(bytestring=svg.encode(), output_width=px, output_height=px)
-        img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
-        pad = max(8, px // 8)
-        img = cv2.copyMakeBorder(img, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=(14, 14, 14))
-        blur = cv2.GaussianBlur(img, (5, 5), 1.5)
-        if px in (104, 136, 400):   # what the site needs: WeChat plain/blurred, either polarity; OpenCV inverted
-            for ok in (url in we.detectAndDecode(img)[0], url in we.detectAndDecode(255 - img)[0],
-                       url in we.detectAndDecode(blur)[0], url in we.detectAndDecode(255 - blur)[0],
-                       qd.detectAndDecode(255 - img)[0] == url):
-                req += ok
-                total += 1
-        for im in (img, blur, cv2.GaussianBlur(img, (5, 5), 1.8)):   # margin: nearby sizes, heavier blur
-            extra += (url in we.detectAndDecode(255 - im)[0]) + (qd.detectAndDecode(255 - im)[0] == url)
-    return req, total, extra
+BASE = dict(margin=0.3, pad=1.0, gap=0.6, tile=0.94, finders="solid", ring=True, pad_col="#2C2C2C", jog=4)
+GATE = dict(gate=True, gate_w=7, halo=1.0)   # glyph stroke = 7/6 module
+DEEP = "#BC2018"          # brand red at ~72 % on the die: the core recedes, signal stays #FF2A1F
+CONCEPTS = {
+    "1": ("DIE: full-red tile core, I/O pad ring, gate in a keep-out",
+          dict(BASE, **GATE, data_col=RED, finder_col=RED)),
+    "2": ("SIGNAL: core in deep red, only the gate is #FF2A1F",
+          dict(BASE, **GATE, data_col=DEEP, finder_col=DEEP)),
+    "3": ("ROUTED: the favicon at QR scale, gate wired to 3 pads",
+          dict(BASE, **GATE, data_col=DEEP, finder_col=DEEP, leads=True, lead_w=0.45, street=1.0)),
+}
+
+we, qd = cv2.wechat_qrcode_WeChatQRCode(), cv2.QRCodeDetector()
 
 
-best = None
-for mask in range(8):
-    svg, m, n, lo = build(mask)
-    lost = sum(m[y][x] for y in range(lo, lo + CLEAR) for x in range(lo, lo + CLEAR))
-    checks = decode_checks(svg)
-    key = (checks[0], checks[2], -lost) if checks else (0, 0, -lost)   # fallback: fewest modules under the logo
-    if best is None or key > best[0]:
-        best = (key, mask, svg, n, checks)
+def png(svg, px):
+    return cv2.imdecode(np.frombuffer(cairosvg.svg2png(bytestring=svg.encode(), output_width=px, output_height=px),
+                                      np.uint8), cv2.IMREAD_COLOR)
 
-key, mask, svg, n, checks = best
-open(OUT, "w").write(svg)
-print(f"{url}: version {(n - 17) // 4}-H, {n} modules, mask {mask}, centre {CLEAR}x{CLEAR}, {len(svg)} bytes -> {OUT}")
-if checks:
-    print(f"decode checks: {checks[0]}/{checks[1]} required" + ("" if checks[0] == checks[1] else "  ** NOT ALL PASSING **"))
-else:
-    print("opencv/cairosvg not installed: mask chosen by fewest modules under the logo, decode not verified")
+
+def checks(svg):
+    """per size: WeChat plain, WeChat inverted, WeChat 5x5 s1.5 blur (plain or inverted), QRCodeDetector inverted."""
+    res = {}
+    for px in (104, 136, 400):
+        img = png(svg, px)
+        p = max(8, px // 8)
+        img = cv2.copyMakeBorder(img, p, p, p, p, cv2.BORDER_CONSTANT, value=(17, 17, 17))
+        b = cv2.GaussianBlur(img, (5, 5), 1.5)
+        wb, wbi = we.detectAndDecode(b)[0], we.detectAndDecode(255 - b)[0]
+        res[px] = dict(we=list(we.detectAndDecode(img)[0]) == [url],
+                       we_inv=list(we.detectAndDecode(255 - img)[0]) == [url],
+                       we_blur=list(wb) == [url], we_blur_inv=list(wbi) == [url],
+                       qd_inv=qd.detectAndDecode(255 - img)[0] == url)
+    return res
+
+
+def margin_score(svg):
+    ok = 0
+    for px in (92, 104, 112, 120, 136, 160):
+        img = png(svg, px)
+        img = cv2.copyMakeBorder(img, 14, 14, 14, 14, cv2.BORDER_CONSTANT, value=(17, 17, 17))
+        for im in (img, cv2.GaussianBlur(img, (5, 5), 1.5), cv2.GaussianBlur(img, (5, 5), 2.0)):
+            ok += (list(we.detectAndDecode(im)[0]) == [url]) + (list(we.detectAndDecode(255 - im)[0]) == [url]) + \
+                  (qd.detectAndDecode(255 - im)[0] == url)
+    return ok
+
+
+def card(svg):
+    c = np.full((136 + 48, 136 + 48, 3), 17, np.uint8)
+    c[24:160, 24:160] = png(svg, 136)
+    return cv2.resize(c, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
+
+
+if __name__ == "__main__":
+    desc, cfg = CONCEPTS["3"]
+    best = None
+    for mask in range(8):
+        svg, ncl = build(cfg, mask)
+        c = checks(svg)
+        req = sum(v for r in c.values() for v in r.values())
+        key = (req, margin_score(svg))
+        if best is None or key > best[0]:
+            best = (key, mask, svg, c)
+    (req, mar), mask, svg, c = best
+    open("static/uw/discord-qr.svg", "w").write(svg)
+    fails = [f"{name}@{px}" for px, r in c.items() for name, v in r.items() if not v]
+    print(f"{url}: mask {mask}, required checks {req}/15, stress margin {mar}/54, {len(svg)} bytes, "
+          f"{'FAILS: ' + ', '.join(fails) if fails else 'all pass'}")
