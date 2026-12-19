@@ -3,8 +3,8 @@ title: Crypto Accelerator
 featured: true
 weight: 65
 mark: AES-SHA
-tagline: An AES-256 accelerator that encrypts straight from memory
-summary: "With just three memory addresses from the CPU, this fetches the key and text from external flash, encrypts them, and writes the result back on its own. Built around a shared data bus so more engines like SHA-256 can be added, and a single shared S-box to fit AES-256 into 8 Tiny Tapeout tiles!"
+tagline: A hardware AES-256 engine that takes encryption off the CPU
+summary: "Built for IoT and embedded devices that need to keep their data secure without burning CPU cycles and battery on it. This takes over AES-256 encryption entirely, so the processor only has to point to the data and pick up the result, and is designed to take on more engines like SHA-256 hashing down the line!"
 category: digital
 process_tag: "SKY130"
 concept: false
