@@ -26,4 +26,5 @@ milestones:
 project_leads:
   - { name: "Omar El-Sawy", linkedin: "https://www.linkedin.com/in/omar-el-sawy/" }
   - { name: "David Gao", linkedin: "https://www.linkedin.com/in/david-q-gao/" }
+  - { name: "Ethan Sun" }
 ---
