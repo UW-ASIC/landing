@@ -2,15 +2,17 @@
 title: Join the Team
 type: uwpage
 label: Join
-lede: "Students with a background in digital hardware and ASIC design, or just curious to explore it through our projects, are encouraged to join the Discord and complete the onboarding"
+lede: "Waterloo students with a background in digital hardware and ASIC design, or just curious to explore it through our projects, are encouraged to join the Discord and complete the onboarding"
 summary: "How to join UWASIC."
 ---
 
 {{< discord >}}
 
+{{< hide >}}
 ## Who can join
 
 Members range from undergrads to master's students, and no prior chip design background is needed. Project leads mentor newcomers through the full design cycle and train them on industry toolchains.
+{{< /hide >}}
 
 ## What you'll work on
 
