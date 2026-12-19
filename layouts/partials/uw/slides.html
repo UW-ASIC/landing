@@ -1,0 +1,35 @@
+{{- /* Image slideshow for a project: the visuals named in front matter `slides:` (file names in the project folder,
+     in order), falling back to `preview`. Labels come from the file name; override with `slide_labels: {block.jpg: "..."}`. One slide shows at a time; arrows, dots, swipe and a slow auto-advance are
+     wired up by static/uw/slides.js. With one image it is a plain picture.
+     Light block diagrams sit on a printed sheet; dark ones (block_dark: true) and other diagrams are fitted, not cropped.
+     Context: dict "p" page, "href" link for the picture (or ""), "zoom" bool (open the full-size viewer on click) */ -}}
+{{- $p := .p -}}
+{{- $names := $p.Params.slides | default (slice $p.Params.preview) -}}
+{{- $kinds := dict "block.jpg" "Block diagram" "layout.jpg" "Layout" "render.jpg" "Render" "game.jpg" "Gameplay" "uarch.jpg" "Microarchitecture" -}}
+{{- $slides := slice -}}
+{{- range $names -}}
+  {{- with $p.Resources.GetMatch . -}}
+    {{- $kind := index ($p.Params.slide_labels | default dict) .Name | default (index $kinds .Name) | default "Image" -}}
+    {{- $style := "" -}}
+    {{- if eq .Name "block.jpg" }}{{ $style = cond (eq $p.Params.block_dark true) "fit" "sheet" }}{{ end -}}
+    {{- $slides = $slides | append (dict "img" (.Resize "1400x webp q85") "full" (cond (gt .Width 2400) (.Resize "2400x webp q90") .) "kind" $kind "style" $style) -}}
+  {{- end -}}
+{{- end -}}
+{{- $n := len $slides -}}
+<div class="row-vis{{ if gt $n 1 }} has-slides{{ end }}"{{ if gt $n 1 }} data-slides{{ end }}>
+  {{ if .href }}<a class="row-frame" href="{{ .href }}" aria-label="{{ $p.Title }}">{{ else }}<span class="row-frame">{{ end }}
+    {{- range $i, $s := $slides }}
+    <img class="slide{{ with $s.style }} {{ . }}{{ end }}{{ if not $i }} on{{ end }}" src="{{ $s.img.RelPermalink }}" width="{{ $s.img.Width }}" height="{{ $s.img.Height }}" alt="{{ $s.kind }} of {{ $p.Title }}" data-kind="{{ $s.kind }}" loading="lazy" decoding="async"{{ if $.zoom }} data-full="{{ $s.full.RelPermalink }}"{{ end }}{{ if $i }} aria-hidden="true"{{ end }}>
+    {{- end }}
+  {{ if .href }}</a>{{ else }}</span>{{ end }}
+  <span class="row-read mono">
+    <span class="slide-kind">{{ with index $slides 0 }}{{ .kind }}{{ end }}</span>
+    {{- if gt $n 1 }}
+    <span class="slide-nav">
+      <button type="button" class="slide-btn" data-dir="-1" aria-label="Previous image">&#8249;</button>
+      <span class="slide-dots">{{ range $i, $s := $slides }}<button type="button" class="slide-dot{{ if not $i }} on{{ end }}" data-i="{{ $i }}" aria-label="{{ $s.kind }}"></button>{{ end }}</span>
+      <button type="button" class="slide-btn" data-dir="1" aria-label="Next image">&#8250;</button>
+    </span>
+    {{- else }}<span>{{ $p.Params.mark }}</span>{{ end }}
+  </span>
+</div>

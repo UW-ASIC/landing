@@ -17,6 +17,9 @@ info:
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttsky26a%2Ftt_um_uwasic_crypto%2Ftt_um_uwasic_crypto.oas&pdk=sky130A"
 status: taped-out
 preview: layout.jpg
+# images in the project row slideshow, in order (first one shows first)
+slides: [layout.jpg, block.jpg]
+slide_labels: { block.jpg: "Microarchitecture" }
 block: block.jpg
 block_dark: true
 block_caption: Top level, with the AES and SHA cores on a shared data bus, the control unit and the memory interface between the host CPU and external memory.

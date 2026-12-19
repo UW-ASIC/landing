@@ -567,3 +567,19 @@ body:has(.dc-card) .foot-qr{display:none}
 #uw-intro.uw-hold, #uw-intro.uw-hold *{animation-play-state:paused!important}
 /* phones: cards stack in a column, so the 310px basis above became a 310px height and spread each card out */
 @media (max-width:560px){.so-p,.so-ext .so-p{flex-basis:auto;align-content:start}.so-row{gap:22px}.so-name{font-size:27px}}
+
+/* project image slideshow (partials/uw/slides.html) */
+.row-frame{position:relative;touch-action:pan-y}
+.row-frame .slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease,transform .6s ease}
+.row-frame .slide.on{opacity:1}
+.row-frame .slide.sheet{inset:clamp(16px,2.4vw,30px);width:calc(100% - 2 * clamp(16px,2.4vw,30px));height:calc(100% - 2 * clamp(16px,2.4vw,30px));object-fit:contain;background:#F4F4F0;border-radius:2px;box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);padding:clamp(8px,1.2vw,14px);box-sizing:border-box}
+.row-frame .slide.fit{object-fit:contain;padding:clamp(10px,1.6vw,20px);box-sizing:border-box}
+.row-vis:hover .row-frame .slide.sheet,.row-vis:hover .row-frame .slide.fit{transform:none}
+.slide-nav{display:inline-flex;align-items:center;gap:6px}
+.slide-btn{background:none;border:1px solid #333;color:#CFCFCF;border-radius:3px;width:26px;height:22px;line-height:18px;font:500 16px 'Barlow',sans-serif;cursor:pointer;padding:0}
+.slide-btn:hover{border-color:var(--red);color:#fff}
+.slide-dots{display:inline-flex;gap:5px}
+.slide-dot{width:8px;height:8px;padding:0;border:1px solid #555;background:transparent;border-radius:1px;cursor:pointer}
+.slide-dot.on{background:var(--red);border-color:var(--red)}
+@media (pointer:coarse){.slide-btn{width:34px;height:30px}.slide-dot{width:10px;height:10px}}
+@media (prefers-reduced-motion:reduce){.row-frame .slide{transition:none}}

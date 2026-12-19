@@ -17,6 +17,8 @@ info:
 viewer3d: "https://gds-viewer.tinytapeout.com/?model=https%3A%2F%2Fshuttle-assets.tinytapeout.com%2Fttihp25a%2Ftt_um_uwasic_dinogame%2Ftt_um_uwasic_dinogame.oas&pdk=ihp-sg13g2"
 status: taped-out
 preview: layout.jpg
+# images in the project row slideshow, in order (first one shows first)
+slides: [layout.jpg, game.jpg]
 block: block.jpg
 block_caption: Game architecture, with the game state and player physics, obstacle and background managers, sprite ROMs and renderers, collision detection, and the VGA, audio and controller interfaces.
 sim: true

@@ -14,6 +14,8 @@ info:
   - { label: "Toolchain", value: "Yosys, OpenROAD, Verilator, Cocotb" }
 status: in-progress
 preview: render.jpg
+# images in the project row slideshow, in order (first one shows first)
+slides: [render.jpg, block.jpg]
 block: block.jpg
 block_dark: true
 block_caption: Architecture, with the ray tracing unit, execution unit and functional units (ALU, multiplier, CORDIC, LUT), the SRAM scene data and the accumulator.

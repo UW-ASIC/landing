@@ -9,6 +9,7 @@
 </section>
 {{- end }}
 {{- end -}}
+<script src="{{ "uw/slides.js" | relURL }}" defer></script>
 {{- if site.Params.uwasic.hide.project_details }}<script src="{{ "uw/zoom.js" | relURL }}" defer></script>
 {{- with where .pages "Params.sim" true }}{{ with index . 0 }}
 <dialog class="uw-simdlg" aria-labelledby="simdlg-t">
