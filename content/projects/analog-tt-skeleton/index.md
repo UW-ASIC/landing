@@ -20,4 +20,5 @@ gallery:
 # leads who are no longer on the team (current members are set in data/team.yaml)
 project_leads:
   - { name: "Omar El-Sawy", linkedin: "https://www.linkedin.com/in/omar-el-sawy/" }
+  - { name: "David Gao", linkedin: "https://www.linkedin.com/in/david-q-gao/" }
 ---
