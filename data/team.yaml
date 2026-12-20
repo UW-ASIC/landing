@@ -31,7 +31,7 @@ people:
   - { name: "Damir Gazizullin", roles: [director], project: [dino, crypto-accelerator], degree: "Electrical Engineering", year: "4th year", github: "", linkedin: "https://www.linkedin.com/in/dgazizullin/", email: "dgazizul@uwaterloo.ca", website: "https://damirg.com/" }
   - { name: "Eric Su", roles: [director], degree: "Computer Engineering", year: "3rd year", github: "https://github.com/e24su", linkedin: "https://www.linkedin.com/in/eric-su-/", email: "e24su@uwaterloo.ca" }
   - { name: "Ryan Ellis", roles: [digital-lead], project: [crypto-accelerator, camera-soc], degree: "Computer Engineering (MASc)", year: "Master's", github: "https://github.com/ryan-uwaterloo", linkedin: "https://www.linkedin.com/in/ryandnellis/", email: "ryan.ellis@uwaterloo.ca" }
-  - { name: "Ethan Sun", roles: [analog-lead], project: "pam4-serdes", degree: "Electrical Engineering", year: "2nd year", github: "", linkedin: "https://www.linkedin.com/in/sunezh/", email: "" }
+  - { name: "Ethan Sun", roles: [analog-lead], project: "pam4-serdes", degree: "Electrical Engineering", year: "2nd year", github: "https://github.com/sunezh", linkedin: "https://www.linkedin.com/in/sunezh/", email: "e58sun@uwaterloo.ca" }
   - { name: "Leo Qi", roles: [operations], degree: "Computer Engineering", year: "4th year", github: "https://github.com/leozqi", linkedin: "https://www.linkedin.com/in/leozqi/", email: "leo@leoqi.ca" }
 
 # Advisors: alumni and faculty who give external feedback; not part of the active team.
